@@ -87,6 +87,23 @@ function createPlanner(profile, data) {
   // A number that grows with time, so semesters can be compared.
   const termIndex = ({ term, year }) => year * 3 + TERM_ORDER.indexOf(term);
 
+  // The student's first semester at BYU (Goals Profile), e.g. 'F-2027'.
+  // BYU has Winter, Spring, Summer and Fall; month = when it starts.
+  const BYU_TERMS = { W: ['Winter', 1], SP: ['Spring', 5], SU: ['Summer', 7], F: ['Fall', 9] };
+  const BYUH_START_MONTH = { W: 1, S: 5, F: 9 };
+  function transferTerm() {
+    const m = /^(W|SP|SU|F)-(\d{4})$/.exec(profile.transferTerm || '');
+    if (!m) return null;
+    const [name, month] = BYU_TERMS[m[1]];
+    return { code: m[1], year: Number(m[2]), month, label: `${name} ${m[2]}` };
+  }
+
+  // A BYU–Hawaii semester is planned only if it starts before the BYU one does.
+  function beforeTransfer(t) {
+    const tr = transferTerm();
+    return !tr || t.year * 12 + BYUH_START_MONTH[t.term] < tr.year * 12 + tr.month;
+  }
+
   // Expected graduation month -> the semester that ends then (approximate).
   function graduationTerm() {
     const m = Number(profile.graduation.month);
@@ -258,7 +275,10 @@ function createPlanner(profile, data) {
     }
 
     const anyTerm = Object.values(settings.terms).some(Boolean);
+    let stoppedAtTransfer = false;
     while (anyTerm && placedAt.size < queue.length && attended < MAX_SEMESTERS) {
+      // Students who transfer stop planning BYU–Hawaii classes when they start at BYU.
+      if (!beforeTransfer(t)) { stoppedAtTransfer = true; break; }
       if (settings.terms[t.term]) {
         const semNum = attended;
         // Assume each earlier semester adds a full load (major + minor classes) toward class standing.
@@ -291,11 +311,17 @@ function createPlanner(profile, data) {
     // Drop empty semesters at the end.
     while (semesters.length && !semesters[semesters.length - 1].courses.length) semesters.pop();
 
-    const unplaced = queue.filter((n) => !placedAt.has(norm(n.code)));
-    return { semesters, notes, unplaced, total: needs.length };
+    // Classes not placed: either they don't fit before the student transfers
+    // (leftAtTransfer), or they couldn't be placed at all (unplaced).
+    const remaining = queue.filter((n) => !placedAt.has(norm(n.code)));
+    return {
+      semesters, notes, total: needs.length,
+      unplaced: stoppedAtTransfer ? [] : remaining,
+      leftAtTransfer: stoppedAtTransfer ? remaining : []
+    };
   }
 
 
 
-  return { buildPlan, chooseOneGroups, courseInfo, graduationTerm, termIndex, termName, firstPlanTerm, nextTerm, gradeRank };
+  return { buildPlan, chooseOneGroups, courseInfo, graduationTerm, transferTerm, beforeTransfer, termIndex, termName, firstPlanTerm, nextTerm, gradeRank };
 }

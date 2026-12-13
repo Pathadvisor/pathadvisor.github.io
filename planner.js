@@ -25,8 +25,11 @@ function el(tag, className, text) {
 
 function render() {
   const settings = profile.plannerSettings;
-  const { semesters, notes, unplaced, total } = planner.buildPlan();
-  const grad = planner.graduationTerm();
+  const { semesters, notes, unplaced, leftAtTransfer, total } = planner.buildPlan();
+  const transfer = planner.transferTerm();
+  // Students who transfer graduate from BYU, so the BYU–Hawaii plan isn't
+  // compared with their graduation date.
+  const grad = transfer ? null : planner.graduationTerm();
 
   // --- Alerts ---
   const alerts = $('alerts');
@@ -39,6 +42,11 @@ function render() {
     alerts.append(notice('warning',
       `This plan finishes in ${planner.termName(last.term)} ${last.year}, after your expected graduation (${planner.termName(grad.term)} ${grad.year}). Try more credits per semester or attending more semesters, and talk to your advisor.`));
   }
+  if (leftAtTransfer.length) {
+    alerts.append(notice('',
+      `Your plan stops before ${transfer.label}, when you start at BYU. These ${leftAtTransfer.length} BYU–Hawaii requirements don't fit before then. At BYU you'll meet requirements under BYU's rules instead, so check with BYU advisement:`,
+      leftAtTransfer.map((n) => `${n.code} · ${n.title}`)));
+  }
   if (unplaced.length) {
     alerts.append(notice('warning', 'These classes couldn\'t be placed in the next ' + MAX_SEMESTERS + ' semesters. Check their prerequisites and when they\'re offered:',
       unplaced.map((n) => `${n.code} · ${n.title}`)));
@@ -49,7 +57,7 @@ function render() {
   // --- Semesters ---
   const plan = $('plan');
   plan.innerHTML = '';
-  if (!semesters.length && !unplaced.length) {
+  if (!semesters.length && !unplaced.length && !leftAtTransfer.length) {
     const done = el('div', 'card');
     done.append(el('h3', '', 'Nothing left to plan'), el('p', '', 'Every requirement this planner covers is already complete. Nice work! Confirm with your advisor.'));
     plan.append(done);
@@ -86,6 +94,7 @@ function render() {
   // --- Summary ---
   $('summary-remaining').textContent = String(total);
   $('summary-finish').textContent = last ? `${planner.termName(last.term)} ${last.year}` : (total ? '–' : 'Done');
+  $('summary-finish-label').textContent = transfer ? 'Last BYU–Hawaii semester' : 'Planned finish';
 }
 
 function notice(kind, text, items) {
