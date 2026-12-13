@@ -1,8 +1,9 @@
 /* =========================================================
    Semester Planner page
    Shows the plan from planner-engine.js and saves the settings.
-   Uses: profile-store.js, planner-engine.js and
-   data/byuh-requirements.json (official BYU–Hawaii catalog data).
+   Uses: profile-store.js, planner-engine.js, cost-engine.js,
+   data/byuh-requirements.json (official BYU–Hawaii catalog data)
+   and data/semester-costs.json (official tuition and costs).
    ========================================================= */
 
 const DATA_URL = 'data/byuh-requirements.json';
@@ -11,6 +12,8 @@ const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
 let data = null;
 let planner = null;   // created once the data has loaded
+let costData = null;
+let costs = null;     // cost estimator (cost-engine.js)
 
 /* ---------------------------------------------------------
    1. Show it on the page
@@ -69,6 +72,7 @@ function render() {
     const head = el('div', 'semester-head');
     head.append(el('h3', '', `${planner.termName(s.term)} ${s.year}`), el('span', 'semester-credits', `${s.credits} credits`));
     card.append(head);
+    card.append(el('p', 'semester-cost', `Estimated cost: ${formatMoney(costs.byuhSemester(s.term).total)}`));
     if (late) card.append(el('p', 'hint', 'After your expected graduation'));
 
     if (!s.courses.length) {
@@ -95,6 +99,62 @@ function render() {
   $('summary-remaining').textContent = String(total);
   $('summary-finish').textContent = last ? `${planner.termName(last.term)} ${last.year}` : (total ? '–' : 'Done');
   $('summary-finish-label').textContent = transfer ? 'Last BYU–Hawaii semester' : 'Planned finish';
+  $('summary-cost').textContent = semesters.length ? formatMoney(costs.planCost(semesters)) : '–';
+
+  renderCosts(semesters, transfer);
+}
+
+// The "Semester costs" card: what one semester costs, the plan's total,
+// and what one extra semester costs (including income given up).
+function renderCosts(semesters, transfer) {
+  const box = $('cost-details');
+  box.innerHTML = '';
+  const fw = costs.byuhSemester('F');
+  const sp = costs.byuhSemester('S');
+  const credits = profile.plannerSettings.creditsPerSemester;
+
+  const table = el('table', 'compare cost-table');
+  const head = el('thead');
+  const hr = el('tr');
+  ['', 'Fall or Winter', 'Spring'].forEach((t) => hr.append(el('th', '', t)));
+  head.append(hr);
+  const body = el('tbody');
+  const row = (label, a, b, strong) => {
+    const tr = el('tr');
+    tr.append(el(strong ? 'th' : 'td', '', label), el('td', '', formatMoney(a)), el('td', '', formatMoney(b)));
+    if (strong) tr.className = 'is-total';
+    body.append(tr);
+  };
+  row(`Tuition (${credits} credits)`, fw.tuition, sp.tuition);
+  row('Food, housing, books and other costs', fw.living, sp.living);
+  row('One BYU–Hawaii semester', fw.total, sp.total, true);
+  table.append(head, body);
+  const wrap = el('div', 'table-wrap');
+  wrap.append(table);
+  box.append(wrap);
+
+  const list = el('ul', 'cost-list');
+  if (semesters.length) {
+    list.append(el('li', '', `This plan's ${semesters.length} BYU–Hawaii semester${semesters.length === 1 ? '' : 's'}: about ${formatMoney(costs.planCost(semesters))} in all.`));
+  }
+  if (transfer) {
+    list.append(el('li', '', `Each Fall or Winter semester at BYU: about ${formatMoney(costs.byuSemester().total)}` +
+      (costs.settings().living === 'family' ? ' (BYU doesn\'t publish a living-with-family estimate, so this uses its off-campus one).' : '.')));
+  }
+  list.append(el('li', '',
+    `Each extra Fall or Winter semester costs about ${formatMoney(fw.total)}, and you'd start full-time work about 4 months later: about ${formatMoney(costs.lostIncome('F'))} of income given up.`));
+  list.append(el('li', '',
+    `Each extra Spring semester costs about ${formatMoney(sp.total)}, plus about ${formatMoney(costs.lostIncome('S'))} of income given up (about 2 months).`));
+  box.append(list);
+}
+
+function fillCostSettings() {
+  const s = costs.settings();
+  $('tuitionRate').value = s.tuitionRate;
+  $('living').value = s.living;
+  $('salary').value = s.salary || '';
+  $('salary').placeholder = String(costData.salary.amount);
+  $('salary-hint').textContent = `Used to estimate income given up by finishing later. Leave blank to use ${formatMoney(costData.salary.amount)}, the ${costData.salary.label}.`;
 }
 
 function notice(kind, text, items) {
@@ -179,6 +239,20 @@ $('mathPlacement').addEventListener('change', () => {
 });
 
 
+$('cost-form').addEventListener('submit', (e) => e.preventDefault());
+['tuitionRate', 'living'].forEach((id) => {
+  $(id).addEventListener('change', () => {
+    profile.costSettings[id] = $(id).value;
+    saveAndRender();
+  });
+});
+$('salary').addEventListener('change', () => {
+  const n = Math.round(Number($('salary').value));
+  profile.costSettings.salary = n > 0 ? n : null;   // blank or 0 = use the BYU Marriott average
+  $('salary').value = profile.costSettings.salary || '';
+  saveAndRender();
+});
+
 /* ---------------------------------------------------------
    3. Start: load the official data, then draw the plan
    --------------------------------------------------------- */
@@ -196,10 +270,13 @@ const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url
 Promise.all([
   getJSON(DATA_URL),
   getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json')
+  getJSON('data/byu-marriott-prerequisites.json'),
+  getJSON('data/semester-costs.json')
 ])
-  .then(([json, equivalencies, marriott]) => {
+  .then(([json, equivalencies, marriott, costJson]) => {
     data = json;
+    costData = costJson;
+    costs = createCostEstimator(profile, costData);
     planner = createPlanner(profile, data, { transferValue: transferValue(profile, { equivalencies, marriott }) });
     if (!data.majors[profile.major]) {
       showSetup('Pick your major on the Goals Profile, then come back here to see your plan. Add the classes you\'ve already taken there too, so they\'re left out of the plan.');
@@ -216,8 +293,17 @@ Promise.all([
         a.href = url;
         links.append(a);
       });
+    const costLinks = $('cost-sources');
+    Object.entries(costData._about.sources).forEach(([key, url], i) => {
+      if (i) costLinks.append(', ');
+      const a = el('a', '', { byuhCostOfAttendance: 'BYU–Hawaii cost of attendance', byuTuition: 'BYU tuition',
+        byuCostOfAttendance: 'BYU cost of attendance', marriottFactSheet: 'BYU Marriott fact sheet' }[key] || key);
+      a.href = url;
+      costLinks.append(a);
+    });
     $('planner').hidden = false;
     fillSettings();
+    fillCostSettings();
     render();
   })
   .catch(() => {

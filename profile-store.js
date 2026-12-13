@@ -31,6 +31,11 @@ const AdvisorProfile = (() => {
       transferSettings: {             // used by the transfer check
         byuProgram: ''                // BYU Marriott program they plan to apply to ('' = based on their major)
       },
+      costSettings: {                 // used for semester cost estimates
+        tuitionRate: 'member',        // 'member' (Church member rate) | 'nonMember'
+        living: 'onCampus',           // 'onCampus' | 'offCampus' | 'family'
+        salary: null                  // expected starting salary; null = BYU Marriott average
+      },
       updatedAt: null
     };
   }
@@ -40,6 +45,7 @@ const AdvisorProfile = (() => {
     const profile = { ...blank(), ...saved };
     profile.plannerSettings = { ...blank().plannerSettings, ...(saved.plannerSettings || {}) };
     profile.transferSettings = { ...blank().transferSettings, ...(saved.transferSettings || {}) };
+    profile.costSettings = { ...blank().costSettings, ...(saved.costSettings || {}) };
     // Version 1 listed "Finance" as a major. At BYU–Hawaii, Finance is a
     // concentration inside Business Management.
     if (profile.major === 'Finance') {

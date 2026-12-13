@@ -1,0 +1,68 @@
+{
+  "_about": {
+    "description": "Official 2026–27 tuition and cost-of-attendance figures for BYU–Hawaii and BYU (Provo), and BYU Marriott's average undergraduate starting salary. Copied from the official pages below. Not sample data. All amounts are US dollars per semester unless noted.",
+    "retrieved": "2026-12-13",
+    "sources": {
+      "byuhCostOfAttendance": "https://financialaid.byuh.edu/COA_2026.2027",
+      "byuTuition": "https://enrollment.byu.edu/tuition",
+      "byuCostOfAttendance": "https://enrollment.byu.edu/cost-of-attendance",
+      "marriottFactSheet": "https://marriott.byu.edu/news/fact"
+    },
+    "howToRead": {
+      "member / nonMember": "Tuition for members of The Church of Jesus Christ of Latter-day Saints / for students who are not members.",
+      "foodHousing": "[low, high] range, as the source gives it.",
+      "byu living": "BYU lists living costs for two semesters (Fall + Winter); the numbers here are half of BYU's figures. BYU gives on-campus and off-campus estimates only.",
+      "monthsPerSemester": "The app's own estimate of how long each semester delays starting full-time work. Not from an official source."
+    }
+  },
+
+  "byuh": {
+    "name": "BYU–Hawaii",
+    "year": "2026–27",
+    "source": "byuhCostOfAttendance",
+    "tuition": {
+      "FW": { "fullTimeCredits": 12, "member": 3516, "nonMember": 7032, "perCredit": { "member": 293, "nonMember": 586 } },
+      "S":  { "fullTimeCredits": 8,  "member": 2344, "nonMember": 4688, "perCredit": { "member": 293, "nonMember": 586 } }
+    },
+    "living": {
+      "onCampus":  { "foodHousing": [3242, 4344], "books": 400, "personal": 500, "transportation": 300 },
+      "offCampus": { "foodHousing": [5200, 6200], "books": 400, "personal": 700, "transportation": 1200 },
+      "family":    { "foodHousing": [1200, 1800], "books": 400, "personal": 400, "transportation": 900 }
+    },
+    "notes": [
+      "BYU–Hawaii's cost sheet lists the same living costs for a Spring semester as for Fall or Winter.",
+      "Additional expenses such as class fees and loan fees are not included."
+    ]
+  },
+
+  "byu": {
+    "name": "BYU",
+    "year": "2026–27",
+    "source": "byuTuition",
+    "livingSource": "byuCostOfAttendance",
+    "tuition": {
+      "FW": { "fullTimeCredits": 12, "member": 3548, "nonMember": 7096,
+              "partTime": { "fromCredits": 9, "member": 3372, "nonMember": 6744 },
+              "perCredit": { "member": 376, "nonMember": 752 } },
+      "SPSU": { "fullTimeCredits": 6, "member": 1774, "nonMember": 3548,
+                "partTime": { "fromCredits": 4.5, "member": 1686, "nonMember": 3372 },
+                "perCredit": { "member": 376, "nonMember": 752 } }
+    },
+    "living": {
+      "onCampus":  { "foodHousing": [5600, 5600], "books": 208, "personal": 1044, "transportation": 1304 },
+      "offCampus": { "foodHousing": [6052, 6052], "books": 208, "personal": 1480, "transportation": 1856 }
+    },
+    "notes": [
+      "BYU doesn't publish a living-with-family estimate, so its off-campus estimate is used for that choice.",
+      "Loan fees are not included."
+    ]
+  },
+
+  "salary": {
+    "amount": 75170,
+    "label": "BYU Marriott Class of 2026 average undergraduate starting salary",
+    "source": "marriottFactSheet"
+  },
+
+  "monthsPerSemester": { "F": 4, "W": 4, "S": 2 }
+}
