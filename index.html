@@ -14,6 +14,10 @@
       <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Your Goals Profile</h1>
       <p class="intro">Tell us where you are and where you're headed. Everything saves automatically in this browser.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html" aria-current="page">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+      </nav>
     </div>
   </header>
 
@@ -52,9 +56,19 @@
           <select id="major" name="major">
             <option value="">Choose your major</option>
             <option value="Accounting">Accounting</option>
-            <option value="Finance">Finance</option>
             <option value="Business Management">Business Management</option>
           </select>
+        </div>
+
+        <div class="field" id="concentration-field" hidden>
+          <label for="concentration">Concentration</label>
+          <select id="concentration" name="concentration" aria-describedby="concentration-hint">
+            <option value="">Choose a concentration</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Supply Chain Management">Supply Chain Management</option>
+          </select>
+          <p class="hint" id="concentration-hint">At BYU–Hawaii, Finance is a concentration within Business Management.</p>
         </div>
 
         <div class="field">
@@ -62,14 +76,14 @@
           <input id="transferSchool" name="transferSchool" type="text">
         </div>
 
-        <div class="field">
+        <div class="field full-width">
           <label for="careerGoal">Career goal</label>
           <input id="careerGoal" name="careerGoal" type="text" maxlength="120"
                  aria-describedby="careerGoal-hint">
           <p class="hint" id="careerGoal-hint">For example: Audit at a Big 4 firm</p>
         </div>
 
-        <fieldset class="field">
+        <fieldset class="field full-width">
           <legend>Expected graduation</legend>
           <div class="row">
             <div>
@@ -158,6 +172,7 @@
     </div>
   </footer>
 
+  <script src="profile-store.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

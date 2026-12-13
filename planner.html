@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semester Planner · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Semester Planner</h1>
+      <p class="intro">A semester-by-semester plan for your remaining BYU–Hawaii requirements, with prerequisites in order.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html" aria-current="page">Semester Planner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Summary: updated by planner.js -->
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Plan summary</h2>
+      <div class="stat">
+        <span class="stat-number" id="summary-remaining">–</span>
+        <span class="stat-label">Classes left</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="summary-finish">–</span>
+        <span class="stat-label">Planned finish</span>
+      </div>
+    </section>
+
+    <!-- Shown when the profile is missing a major, or data can't load -->
+    <section class="card" id="setup-needed" hidden>
+      <h2>First, finish your Goals Profile</h2>
+      <p id="setup-message"></p>
+      <a class="btn btn-primary btn-link" href="index.html">Go to Goals Profile</a>
+    </section>
+
+    <div id="planner" hidden>
+      <!-- Settings -->
+      <section class="card" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Plan settings</h2>
+        <p class="hint settings-intro">Planning for <strong id="plan-for"></strong>. Change your major on the Goals Profile.</p>
+
+        <form id="settings-form" novalidate>
+          <div class="field">
+            <label for="creditsPerSemester">Most credits per semester</label>
+            <input id="creditsPerSemester" type="number" inputmode="numeric" min="3" max="24" step="1"
+                   aria-describedby="credits-hint">
+            <p class="hint" id="credits-hint">Your choice. Leave room for minor and elective classes, which this plan doesn't include yet.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Semesters I plan to attend</legend>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="term-F"> Fall</label>
+              <label class="check"><input type="checkbox" id="term-W"> Winter</label>
+              <label class="check"><input type="checkbox" id="term-S"> Spring</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" id="mathPlacement">
+              I scored 24+ on ACT Math or 590+ on SAT Math</label>
+            <p class="hint">If not, the plan adds MATH 107 before statistics and economics (unless you've taken MATH 107 or MATH 110).</p>
+          </div>
+
+          <div id="choices"></div>
+        </form>
+      </section>
+
+      <!-- Alerts -->
+      <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
+        <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
+        <div id="alerts"></div>
+      </section>
+
+      <!-- The plan -->
+      <section aria-labelledby="plan-heading">
+        <h2 id="plan-heading" class="visually-hidden">Your plan</h2>
+        <div id="plan"></div>
+      </section>
+
+      <!-- What isn't included, and sources -->
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About this plan</h2>
+        <ul>
+          <li>It includes your major, BYU–Hawaii's core classes (Holokai Foundations, English, math) and religion classes.</li>
+          <li><strong>Not included yet:</strong> your two minors or certificates, and electives to reach 120 credits.</li>
+          <li>It does <strong>not</strong> check what transfers to BYU Provo. That's the Transfer Check, coming next.</li>
+          <li>Class offerings change. Always confirm your plan with your academic advisor and the class schedule.</li>
+        </ul>
+        <p class="sources">Requirements from the official BYU–Hawaii catalog (retrieved <span id="retrieved"></span>):
+          <span id="source-links"></span></p>
+      </section>
+    </div>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>
