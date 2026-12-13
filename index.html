@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goals Profile · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Your Goals Profile</h1>
+      <p class="intro">Tell us where you are and where you're headed. Everything saves automatically in this browser.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Summary: updated by app.js -->
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <div class="stat">
+        <span class="stat-number" id="summary-credits">0</span>
+        <span class="stat-label">Credits completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="summary-classes">0</span>
+        <span class="stat-label">Classes entered</span>
+      </div>
+    </section>
+
+    <!-- About you and your goals -->
+    <section class="card" aria-labelledby="goals-heading">
+      <h2 id="goals-heading">About you</h2>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="currentSchool">Current school</label>
+          <input id="currentSchool" name="currentSchool" type="text">
+        </div>
+
+        <div class="field">
+          <label for="major">Major</label>
+          <select id="major" name="major">
+            <option value="">Choose your major</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Finance">Finance</option>
+            <option value="Business Management">Business Management</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="transferSchool">Transfer school</label>
+          <input id="transferSchool" name="transferSchool" type="text">
+        </div>
+
+        <div class="field">
+          <label for="careerGoal">Career goal</label>
+          <input id="careerGoal" name="careerGoal" type="text" maxlength="120"
+                 aria-describedby="careerGoal-hint">
+          <p class="hint" id="careerGoal-hint">For example: Audit at a Big 4 firm</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Expected graduation</legend>
+          <div class="row">
+            <div>
+              <label for="gradMonth">Month</label>
+              <select id="gradMonth" name="gradMonth">
+                <option value="">Month</option>
+              </select>
+            </div>
+            <div>
+              <label for="gradYear">Year</label>
+              <select id="gradYear" name="gradYear">
+                <option value="">Year</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Classes already taken -->
+    <section class="card" aria-labelledby="classes-heading">
+      <h2 id="classes-heading">Classes already taken</h2>
+
+      <p class="empty" id="classes-empty">No classes yet. Add your first one below.</p>
+      <ul class="class-list" id="class-list"></ul>
+
+      <form id="class-form" class="class-form" novalidate>
+        <h3 id="class-form-heading">Add a class</h3>
+
+        <div class="row">
+          <div class="field">
+            <label for="classCode">Course code</label>
+            <input id="classCode" name="code" type="text" required
+                   aria-describedby="classCode-hint">
+            <p class="hint" id="classCode-hint">As it appears on your transcript</p>
+          </div>
+          <div class="field">
+            <label for="classCredits">Credits</label>
+            <input id="classCredits" name="credits" type="number" inputmode="decimal"
+                   min="0" max="12" step="0.5" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="className">Course name</label>
+          <input id="className" name="name" type="text" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="classGrade">Grade</label>
+            <select id="classGrade" name="grade">
+              <option value="">Choose</option>
+              <option>A</option><option>A-</option>
+              <option>B+</option><option>B</option><option>B-</option>
+              <option>C+</option><option>C</option><option>C-</option>
+              <option>D+</option><option>D</option><option>D-</option>
+              <option>E</option>
+              <option value="P">P (Pass)</option>
+              <option value="In progress">In progress</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="classSemester">Semester taken</label>
+            <input id="classSemester" name="semester" type="text"
+                   aria-describedby="classSemester-hint">
+            <p class="hint" id="classSemester-hint">For example: Fall 2025</p>
+          </div>
+        </div>
+
+        <p class="error" id="class-error" role="alert"></p>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="class-submit">Add class</button>
+          <button type="button" class="btn btn-secondary" id="class-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

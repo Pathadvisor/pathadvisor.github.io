@@ -1,0 +1,14 @@
+# data/
+
+Course and transfer data will live here as JSON files when we build the
+semester planner and transfer check.
+
+Rules for this folder:
+- Data must come from official sources (BYU–Hawaii and BYU Provo catalogs and
+  transfer guides). Record the source and date for each file.
+- Never invent course numbers, requirements or transfer rules.
+- Any made-up example data must be clearly labeled as SAMPLE DATA, both in the
+  file name (for example `sample-courses.json`) and inside the file.
+
+The student's own profile is not stored here. It's saved in their browser
+under the key `advisorProfile` (see `app.js`).

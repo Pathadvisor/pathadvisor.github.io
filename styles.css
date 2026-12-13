@@ -1,0 +1,234 @@
+/* =========================================================
+   Goals Profile styles
+   Written "phone first": the base rules are for small screens,
+   and the @media block at the bottom adjusts for wider screens.
+   ========================================================= */
+
+/* ---- Colors and sizes, in one place so they're easy to change ---- */
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1c2430;        /* dark gray: high contrast on white */
+  --color-muted: #4a5568;       /* still passes contrast for small text */
+  --color-primary: #1f4e79;     /* deep blue */
+  --color-primary-dark: #163a5b;
+  --color-border: #c9d1dc;
+  --color-focus: #f2a900;       /* gold focus ring, easy to spot */
+  --color-error: #b3261e;
+
+  --radius: 12px;
+  --tap: 48px;                  /* minimum height for anything you tap */
+  --space: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;         /* 17px: comfortable to read on phones */
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space);
+}
+
+/* ---- Accessibility helpers ---- */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px; top: -60px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip-link:focus { top: 8px; }
+
+/* A clear outline whenever you move around with the keyboard */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Header ---- */
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 28px 0 56px;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+h1 { margin: 4px 0 8px; font-size: 1.75rem; line-height: 1.2; }
+.intro { margin: 0; }
+
+/* ---- Summary box (overlaps the header a little) ---- */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: -36px;
+}
+.stat {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.stat-label { font-size: 0.9375rem; color: var(--color-muted); }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 20px var(--space);
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+h2 { margin: 0 0 16px; font-size: 1.375rem; }
+h3 { margin: 0 0 12px; font-size: 1.125rem; }
+
+/* ---- Form fields ---- */
+.field { margin: 0 0 16px; }
+fieldset.field { border: 0; padding: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+fieldset label { font-weight: 400; color: var(--color-muted); }
+
+input, select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+}
+input:focus, select:focus { border-color: var(--color-primary); }
+input[aria-invalid="true"] { border-color: var(--color-error); }
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Side-by-side fields; on phones they stay side by side only when short */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.row > .field { margin-bottom: 16px; }
+
+/* ---- Buttons ---- */
+.btn {
+  min-height: var(--tap);
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+}
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); }
+.btn-secondary { background: var(--color-surface); color: var(--color-primary); }
+.btn-small { min-height: 44px; padding: 6px 14px; font-size: 0.9375rem; }
+.btn-danger { border-color: var(--color-error); color: var(--color-error); background: var(--color-surface); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions .btn { flex: 1 1 140px; }
+
+.error {
+  color: var(--color-error);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.error:empty { display: none; }
+
+/* ---- Class list ---- */
+.empty { color: var(--color-muted); margin: 0 0 16px; }
+.class-list { list-style: none; margin: 0 0 20px; padding: 0; }
+.class-item {
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.class-item.is-editing { border-color: var(--color-primary); background: #eef4fa; }
+.class-title { margin: 0; font-weight: 700; }
+.class-title .code { color: var(--color-primary); }
+.class-meta { margin: 4px 0 12px; color: var(--color-muted); font-size: 0.9375rem; }
+.class-buttons { display: flex; gap: 10px; }
+
+.class-form {
+  border-top: 1.5px solid var(--color-border);
+  padding-top: 20px;
+}
+
+/* ---- Save message and footer ---- */
+.save-status {
+  min-height: 1.5em;
+  margin: 16px 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+.site-footer {
+  padding: 24px 0 40px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---- Very narrow phones: stack paired fields ---- */
+@media (max-width: 360px) {
+  .row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---- Laptops and tablets ---- */
+@media (min-width: 768px) {
+  h1 { font-size: 2.25rem; }
+  .card { padding: 28px 32px; }
+  #profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  /* Career goal and graduation get the full width */
+  #profile-form .field:nth-child(5),
+  #profile-form fieldset { grid-column: 1 / -1; }
+}
