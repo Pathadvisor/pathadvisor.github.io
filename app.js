@@ -25,19 +25,9 @@ for (let y = thisYear - 1; y <= thisYear + 8; y++) {
   $('gradYear').add(new Option(String(y), String(y)));
 }
 
-// Fill the "First semester at BYU" dropdown with the next few years of
-// BYU semesters and terms (Winter, Spring, Summer, Fall).
-// Only semesters that haven't started yet are listed, plus an older saved choice.
-const BYU_TERMS = [['W', 'Winter', 1], ['SP', 'Spring', 5], ['SU', 'Summer', 7], ['F', 'Fall', 9]];
-const thisMonth = new Date().getMonth() + 1;
-for (let y = thisYear; y <= thisYear + 5; y++) {
-  BYU_TERMS.forEach(([code, name, month]) => {
-    const value = `${code}-${y}`;
-    if (y > thisYear || month > thisMonth || value === profile.transferTerm) {
-      $('transferTerm').add(new Option(`${name} ${y}`, value));
-    }
-  });
-}
+// Fill the "First semester at BYU" dropdown (upcoming BYU semesters).
+AdvisorProfile.byuTermOptions(profile.transferTerm)
+  .forEach((o) => $('transferTerm').add(new Option(o.label, o.value)));
 
 // Put saved answers back into the form.
 function fillProfileForm() {

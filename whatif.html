@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What If · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>What If</h1>
+      <p class="intro">Try a change and compare it with your plan now. Nothing is saved unless you choose to use it.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="whatif.html" aria-current="page">What If</a>
+        <a href="ask.html">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="load-error" hidden>
+      <h2>Couldn't load the plan data</h2>
+      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+    </section>
+
+    <div id="whatif" hidden>
+      <section class="card" aria-labelledby="try-heading">
+        <h2 id="try-heading">1. Try a change</h2>
+        <form id="whatif-form" novalidate>
+          <div class="field">
+            <label for="wi-major">Major</label>
+            <select id="wi-major"><option value="">Choose a major</option></select>
+          </div>
+          <div class="field" id="wi-concentration-field" hidden>
+            <label for="wi-concentration">Concentration</label>
+            <select id="wi-concentration"><option value="">Choose a concentration</option></select>
+          </div>
+          <div class="field">
+            <label for="wi-credits">Most credits per semester</label>
+            <input id="wi-credits" type="number" inputmode="numeric" min="3" max="24" step="1">
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="wi-spring"> Attend Spring semesters</label>
+          </div>
+          <div class="field">
+            <label for="wi-transfer">First semester at BYU</label>
+            <select id="wi-transfer"><option value="">Not transferring / not sure</option></select>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">2. Compare</h2>
+        <p class="hint" id="changes-summary"></p>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">What</th><th scope="col">Now</th><th scope="col">What if</th></tr>
+            </thead>
+            <tbody id="compare-rows"></tbody>
+          </table>
+        </div>
+        <p class="hint">Highlighted rows are different. Dates and credits are estimates from the same rules as the other pages.</p>
+
+        <details class="whatif-plan">
+          <summary>See the what-if semester plan</summary>
+          <div id="whatif-plan"></div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="use-plan">Use this plan</button>
+          <button type="button" class="btn btn-secondary" id="start-over">Start over</button>
+        </div>
+        <p class="copy-status" id="use-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About What If</h2>
+        <ul>
+          <li>"Use this plan" changes your Goals Profile and planner settings. Every other page then uses it.</li>
+          <li>Minors and costs aren't included yet.</li>
+          <li>Before you change your major or transfer date for real, talk with your BYU–Hawaii academic advisor.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer-engine.js"></script>
+  <script src="career-engine.js"></script>
+  <script src="whatif.js"></script>
+</body>
+</html>

@@ -83,7 +83,23 @@ const AdvisorProfile = (() => {
   // The program the student picked on the Transfer Check, or the matching one.
   const byuProgram = (profile) => profile.transferSettings.byuProgram || defaultProgram(profile);
 
-  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram };
+  // Choices for "First semester at BYU": BYU semesters and terms for the
+  // next five years that haven't started yet, plus a saved choice that has.
+  function byuTermOptions(saved, today = new Date()) {
+    const year = today.getFullYear();
+    const month = today.getMonth() + 1;
+    const terms = [['W', 'Winter', 1], ['SP', 'Spring', 5], ['SU', 'Summer', 7], ['F', 'Fall', 9]];
+    const options = [];
+    for (let y = year; y <= year + 5; y++) {
+      terms.forEach(([code, name, start]) => {
+        const value = `${code}-${y}`;
+        if (y > year || start > month || value === saved) options.push({ value, label: `${name} ${y}` });
+      });
+    }
+    return options;
+  }
+
+  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions };
 })();
 
 window.AdvisorProfile = AdvisorProfile;

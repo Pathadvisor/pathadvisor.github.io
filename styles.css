@@ -355,6 +355,21 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 .preview-field { margin-top: 20px; }
 .copy-status { font-weight: 600; color: var(--color-primary); margin: 8px 0 0; min-height: 1.5em; }
 
+/* ---- What If ---- */
+.table-wrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.compare th, .compare td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+.compare thead th { font-size: 0.875rem; color: var(--color-muted); }
+.compare tbody th { font-weight: 600; width: 42%; }
+.compare tr.is-changed { background: #eef4fa; }
+.compare tr.is-changed td:last-child { font-weight: 700; color: var(--color-primary); }
+.compare td.is-warn { color: #a15c00; font-weight: 700; }
+.whatif-plan { margin: 16px 0; }
+.whatif-plan summary { cursor: pointer; font-weight: 600; color: var(--color-primary); min-height: var(--tap); display: flex; align-items: center; }
+.whatif-semesters { margin: 8px 0; padding-left: 20px; }
+.whatif-semesters li { margin-bottom: 6px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
 /* ---- Very narrow phones: stack paired fields ---- */
 @media (max-width: 360px) {
   .row { grid-template-columns: 1fr; gap: 0; }
