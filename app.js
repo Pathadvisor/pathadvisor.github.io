@@ -1,66 +1,11 @@
 /* =========================================================
-   Goals Profile
-   - Saves everything in the browser (localStorage) under one key.
-   - Later features (semester planner, transfer check) can read
-     the same saved profile with AdvisorProfile.load().
+   Goals Profile page
+   - The saving/loading code lives in profile-store.js, which
+     this page and the semester planner both use.
    ========================================================= */
 
 /* ---------------------------------------------------------
-   1. The saved profile: one object, one place to read/write it
-   --------------------------------------------------------- */
-
-const AdvisorProfile = (() => {
-  // The name of the "drawer" in the browser where the profile lives.
-  const STORAGE_KEY = 'advisorProfile';
-
-  // What a brand-new profile looks like. Every saved profile has this shape.
-  function blank() {
-    return {
-      version: 1,                     // bump this if the shape ever changes
-      name: '',
-      currentSchool: 'BYU–Hawaii',
-      major: '',                      // 'Accounting' | 'Finance' | 'Business Management'
-      transferSchool: 'BYU Provo',
-      careerGoal: '',
-      graduation: { month: '', year: '' },  // month is '1'–'12'
-      classesTaken: [],               // list of { id, code, name, credits, grade, semester }
-      updatedAt: null
-    };
-  }
-
-  function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      // Merge with a blank profile so missing fields always exist.
-      return saved ? { ...blank(), ...saved } : blank();
-    } catch {
-      return blank();               // saved data was unreadable: start fresh
-    }
-  }
-
-  function save(profile) {
-    profile.updatedAt = new Date().toISOString();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-  }
-
-  // Grades that don't count toward "credits completed".
-  const NOT_COMPLETED = ['In progress', 'E'];
-
-  function creditsCompleted(profile) {
-    return profile.classesTaken
-      .filter((c) => !NOT_COMPLETED.includes(c.grade))
-      .reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
-  }
-
-  return { STORAGE_KEY, load, save, creditsCompleted };
-})();
-
-// Make it easy for other pages/scripts to reach later on.
-window.AdvisorProfile = AdvisorProfile;
-
-
-/* ---------------------------------------------------------
-   2. Page setup
+   1. Page setup
    --------------------------------------------------------- */
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
@@ -85,6 +30,8 @@ function fillProfileForm() {
   $('name').value = profile.name;
   $('currentSchool').value = profile.currentSchool;
   $('major').value = profile.major;
+  $('concentration').value = profile.concentration;
+  showConcentration();
   $('transferSchool').value = profile.transferSchool;
   $('careerGoal').value = profile.careerGoal;
   $('gradMonth').value = profile.graduation.month;
@@ -117,11 +64,19 @@ profileForm.addEventListener('input', () => {
   profile.name = $('name').value.trim();
   profile.currentSchool = $('currentSchool').value.trim();
   profile.major = $('major').value;
+  showConcentration();
+  // Only Business Management has concentrations.
+  profile.concentration = profile.major === 'Business Management' ? $('concentration').value : '';
   profile.transferSchool = $('transferSchool').value.trim();
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
   persist();
 });
+
+// The Concentration dropdown only appears for Business Management.
+function showConcentration() {
+  $('concentration-field').hidden = $('major').value !== 'Business Management';
+}
 
 // Pressing Enter in a text box shouldn't reload the page.
 profileForm.addEventListener('submit', (e) => e.preventDefault());

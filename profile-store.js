@@ -1,0 +1,74 @@
+/* =========================================================
+   Saved profile (shared by every page)
+   - Everything is stored in the browser (localStorage) under
+     one key, "advisorProfile".
+   - Any page can read it with AdvisorProfile.load().
+   ========================================================= */
+
+const AdvisorProfile = (() => {
+  // The name of the "drawer" in the browser where the profile lives.
+  const STORAGE_KEY = 'advisorProfile';
+
+  // What a brand-new profile looks like. Every saved profile has this shape.
+  function blank() {
+    return {
+      version: 2,                     // bump this if the shape ever changes
+      name: '',
+      currentSchool: 'BYU–Hawaii',
+      major: '',                      // 'Accounting' | 'Business Management'
+      concentration: '',              // Business Management only: 'Finance' | 'Marketing' | 'Supply Chain Management'
+      transferSchool: 'BYU Provo',
+      careerGoal: '',
+      graduation: { month: '', year: '' },  // month is '1'–'12'
+      classesTaken: [],               // list of { id, code, name, credits, grade, semester }
+      plannerSettings: {              // used by the semester planner
+        creditsPerSemester: 15,
+        terms: { F: true, W: true, S: true },   // which semesters the student plans to attend
+        mathPlacement: false,         // ACT math 24+ or SAT math 590+
+        choices: {}                   // "choose one" group label -> chosen course code
+      },
+      updatedAt: null
+    };
+  }
+
+  // Older saved profiles are upgraded to the current shape here.
+  function upgrade(saved) {
+    const profile = { ...blank(), ...saved };
+    profile.plannerSettings = { ...blank().plannerSettings, ...(saved.plannerSettings || {}) };
+    // Version 1 listed "Finance" as a major. At BYU–Hawaii, Finance is a
+    // concentration inside Business Management.
+    if (profile.major === 'Finance') {
+      profile.major = 'Business Management';
+      profile.concentration = 'Finance';
+    }
+    profile.version = 2;
+    return profile;
+  }
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved ? upgrade(saved) : blank();
+    } catch {
+      return blank();               // saved data was unreadable: start fresh
+    }
+  }
+
+  function save(profile) {
+    profile.updatedAt = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  }
+
+  // Grades that don't count toward "credits completed".
+  const NOT_COMPLETED = ['In progress', 'E'];
+
+  function creditsCompleted(profile) {
+    return profile.classesTaken
+      .filter((c) => !NOT_COMPLETED.includes(c.grade))
+      .reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
+  }
+
+  return { STORAGE_KEY, load, save, creditsCompleted };
+})();
+
+window.AdvisorProfile = AdvisorProfile;

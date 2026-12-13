@@ -214,6 +214,89 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
   text-align: center;
 }
 
+/* ---- Navigation between pages ---- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+.site-nav a[aria-current="page"] { background: #fff; color: var(--color-primary); border-color: #fff; }
+.site-nav a:hover { border-color: #fff; }
+
+/* ---- Semester planner ---- */
+.checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  font-weight: 400;
+  margin: 0;
+}
+.check input { width: 22px; height: 22px; min-height: 0; margin: 0; flex: none; }
+
+.notice {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  border-left: 5px solid var(--color-primary);
+  background: #eef4fa;
+}
+.notice.warning { border-left-color: #a15c00; background: #fff6e5; }
+.notice ul { margin: 6px 0 0; padding-left: 20px; }
+.notice p { margin: 0; }
+
+.semester { margin-top: 16px; }
+.semester-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.semester-head h3 { margin: 0; }
+.semester-credits { color: var(--color-muted); font-weight: 600; white-space: nowrap; }
+.semester.is-late { border: 2px solid #a15c00; }
+
+.course-list { list-style: none; margin: 0; padding: 0; }
+.course {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.course:first-child { border-top: 0; }
+.course-code { font-weight: 700; color: var(--color-primary); }
+.course-note { display: block; font-size: 0.875rem; color: var(--color-muted); }
+.course-credits { white-space: nowrap; color: var(--color-muted); }
+.tag {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fff6e5;
+  color: #7a4500;
+  margin-left: 6px;
+}
+.btn-link { display: inline-flex; align-items: center; text-decoration: none; }
+.settings-intro { margin: -8px 0 16px; }
+.sources { font-size: 0.9375rem; }
+.sources a { color: var(--color-primary); }
+
 /* ---- Very narrow phones: stack paired fields ---- */
 @media (max-width: 360px) {
   .row { grid-template-columns: 1fr; gap: 0; }
@@ -229,6 +312,5 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
     column-gap: 20px;
   }
   /* Career goal and graduation get the full width */
-  #profile-form .field:nth-child(5),
-  #profile-form fieldset { grid-column: 1 / -1; }
+  #profile-form .full-width { grid-column: 1 / -1; }
 }

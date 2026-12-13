@@ -1,0 +1,274 @@
+{
+  "_about": {
+    "description": "BYU–Hawaii degree requirements used by the semester planner. Copied from the official BYU–Hawaii catalog. Not sample data.",
+    "school": "BYU–Hawaii",
+    "retrieved": "2026-12-13",
+    "sources": {
+      "accounting": "https://catalog.byuh.edu/accounting-bs",
+      "businessManagement": "https://catalog.byuh.edu/business-management-bs",
+      "university": "https://catalog.byuh.edu/curriculum-requirements",
+      "religion": "https://catalog.byuh.edu/religious-education",
+      "coursePages": "https://catalog.byuh.edu/<course-code>, e.g. https://catalog.byuh.edu/math-107 and https://catalog.byuh.edu/course/engl-315"
+    },
+    "howToRead": {
+      "offered": "Semesters the catalog lists: F = Fall, W = Winter, S = Spring. null = not listed in the catalog; check the class schedule.",
+      "prereqs": "A list of requirements that must ALL be met. Each requirement is a list of options; ANY one option meets it. An option is a course (with an optional minimum grade) or a placement test.",
+      "minGrade": "Lowest grade that counts. Missing = any passing grade.",
+      "minCredits": "Credits the student must already have (class standing).",
+      "schedulable": "false = listed only as an alternative prerequisite; the planner never adds it to a plan."
+    },
+    "catalogNotes": [
+      "The University Requirements page lists the first-semester course as 'STDEV 101 Holokai Foundations (2)', but the same page also mentions 'STDEV 100R class – Holokai Foundations'. Confirm the course number with an advisor.",
+      "No catalog course page was found for ENGL 101, REL 275 or STDEV 101, so their offering semesters are unknown (null). Credits come from the requirements pages.",
+      "REL 121 and REL 122 are offered 'Variable' semesters, stored as null."
+    ]
+  },
+
+  "terms": ["F", "W", "S"],
+  "termNames": { "F": "Fall", "W": "Winter", "S": "Spring" },
+
+  "placementTests": {
+    "math": "Score 24 on the Math section of the ACT or 590 on the Math section of the SAT"
+  },
+
+  "courses": {
+    "BUSM 186": { "title": "Foundations of Data Analytics", "credits": 3, "offered": ["F", "W", "S"], "prereqs": [] },
+    "ACCT 200": { "title": "Principles of Accounting I", "credits": 3, "offered": ["F", "W", "S"], "prereqs": [] },
+    "ACCT 210": { "title": "Principles of Accounting II", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ACCT 200", "minGrade": "B" }]] },
+    "MATH 107": { "title": "Quantitative Reasoning", "credits": 3, "offered": ["F", "W", "S"], "prereqs": [] },
+    "MATH 110": { "title": "College Algebra", "credits": 3, "offered": ["F", "W", "S"], "prereqs": [],
+      "note": "Catalog lists the prerequisite as 'Intermediate algebra background'." },
+    "MATH 121": { "title": "Principles of Statistics", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "MATH 107" }, { "course": "MATH 110" }, { "test": "math" }]] },
+    "ECON 200": { "title": "Principles of Microeconomics", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "MATH 107" }, { "course": "MATH 110" }, { "test": "math" }]] },
+    "ECON 201": { "title": "Principles of Macroeconomics", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "MATH 107" }, { "course": "MATH 110" }, { "test": "math" }]] },
+
+    "BUSM 301": { "title": "Business Finance", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ACCT 200", "minGrade": "C-" }], [{ "course": "MATH 121", "minGrade": "C-" }], [{ "course": "BUSM 186", "minGrade": "C-" }]] },
+    "BUSM 304": { "title": "Principles of Marketing Management", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "BUSM 320", "minGrade": "C-" }]] },
+    "BUSM 310": { "title": "Principles of Management", "credits": 3, "offered": ["F", "W", "S"], "prereqs": [] },
+    "BUSM 320": { "title": "Business Communication", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ENGL 101" }]] },
+    "BUSM 342": { "title": "Business Law and Ethics", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ENGL 101" }]] },
+    "BUSM 361": { "title": "Business Analytics and Operations", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "BUSM 186" }]] },
+    "BUSM 499": { "title": "Strategic Management", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ECON 200" }], [{ "course": "ECON 201" }], [{ "course": "BUSM 301" }], [{ "course": "BUSM 304" }], [{ "course": "BUSM 310" }], [{ "course": "BUSM 361" }]] },
+
+    "CS 250": { "title": "Database Applications", "credits": 3, "offered": ["F", "W"], "prereqs": [] },
+    "CS 311": { "title": "Systems Engineering", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "CS 101" }], [{ "course": "CS 250" }]],
+      "schedulable": false,
+      "note":"Only listed here because it is an alternative prerequisite for ACCT 365. The planner does not schedule it." },
+
+    "ACCT 301": { "title": "Intermediate Accounting I", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "ACCT 200", "minGrade": "B" }], [{ "course": "ACCT 210", "minGrade": "B-" }]] },
+    "ACCT 302": { "title": "Intermediate Accounting II", "credits": 3, "offered": ["W", "S"],
+      "prereqs": [[{ "course": "ACCT 301", "minGrade": "C-" }]] },
+    "ACCT 312": { "title": "Managerial Accounting", "credits": 3, "offered": ["F", "S"],
+      "prereqs": [[{ "course": "ACCT 200", "minGrade": "B" }], [{ "course": "ACCT 210", "minGrade": "B-" }]] },
+    "ACCT 321": { "title": "Federal Taxation I", "credits": 3, "offered": ["W", "S"],
+      "prereqs": [[{ "course": "ACCT 301", "minGrade": "C-" }]] },
+    "ACCT 356": { "title": "Accounting Information Systems", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "ACCT 301", "minGrade": "C-" }]] },
+    "ACCT 365": { "title": "Auditing", "credits": 3, "offered": ["W", "S"],
+      "prereqs": [[{ "course": "ACCT 301", "minGrade": "C-" }], [{ "course": "ACCT 356", "minGrade": "C-" }, { "course": "CS 311" }]] },
+    "ACCT 386": { "title": "Data Analytics for Accountants", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "ACCT 301", "minGrade": "C-" }]] },
+    "ACCT 440": { "title": "International Accounting and Accounting Research", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "ACCT 302", "minGrade": "C-" }], [{ "course": "BUSM 301" }]] },
+
+    "FIN 360": { "title": "Corporate Financial Statement Analysis", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 301", "minGrade": "B-" }]] },
+    "FIN 370": { "title": "Risk Management", "credits": 3, "offered": ["F", "W"], "prereqs": [[{ "course": "FIN 360" }]] },
+    "FIN 432": { "title": "International Finance", "credits": 3, "offered": ["F", "W"], "prereqs": [[{ "course": "FIN 360" }]] },
+    "FIN 410": { "title": "Investments", "credits": 3, "offered": ["W"], "prereqs": [[{ "course": "FIN 360" }]] },
+    "ECON 353": { "title": "Money, Banking and Business", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "ECON 200" }], [{ "course": "ECON 201" }], [{ "course": "MATH 121" }]] },
+
+    "BUSM 421": { "title": "Integrated Marketing Communications", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 304", "minGrade": "B-" }]] },
+    "BUSM 422": { "title": "Marketing Research", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 304", "minGrade": "B-" }], [{ "course": "MATH 121", "minGrade": "C-" }, { "course": "PSYC 205", "minGrade": "C-" }]] },
+    "BUSM 429": { "title": "Digital Marketing and Analysis", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 304", "minGrade": "B-" }], [{ "course": "BUSM 421" }]] },
+    "BUSM 411R": { "title": "Digital Marketing Agency", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "BUSM 304", "minGrade": "B-" }], [{ "course": "BUSM 421" }]] },
+    "BUSM 460R": { "title": "Marketing Projects", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "BUSM 304", "minGrade": "B-" }]] },
+
+    "BUSM 371": { "title": "Supply Chain Management", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 361", "minGrade": "B-" }]] },
+    "BUSM 381": { "title": "Global Logistics Management", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 361", "minGrade": "B-" }, { "course": "ENTR 101" }]] },
+    "BUSM 391": { "title": "Project Management", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 361", "minGrade": "B-" }]] },
+    "BUSM 410": { "title": "Advanced Analytics and Big Data", "credits": 3, "offered": ["F", "W"],
+      "prereqs": [[{ "course": "BUSM 361", "minGrade": "C-" }]] },
+    "BUSM 461": { "title": "Lean Six Sigma (Process Improvement)", "credits": 3, "offered": ["S"],
+      "prereqs": [[{ "course": "BUSM 361", "minGrade": "B-" }]] },
+
+    "STDEV 101": { "title": "Holokai Foundations", "credits": 2, "offered": null, "prereqs": [], "firstSemester": true },
+    "ENGL 101": { "title": "Communication in Writing, Speaking, and Reading", "credits": 3, "offered": null, "prereqs": [] },
+    "ENGL 315": { "title": "Topics for Advanced Writing and Analysis", "credits": 3, "offered": ["F", "W", "S"],
+      "prereqs": [[{ "course": "ENGL 101" }]], "minCredits": 60 },
+
+    "REL 200": { "title": "The Eternal Family", "credits": 2, "offered": ["F", "W", "S"], "prereqs": [], "religion": true },
+    "REL 225": { "title": "Foundations of the Restoration", "credits": 2, "offered": ["F", "W", "S"], "prereqs": [], "religion": true },
+    "REL 250": { "title": "Jesus Christ and the Everlasting Gospel", "credits": 2, "offered": ["F", "W", "S"], "prereqs": [], "religion": true },
+    "REL 275": { "title": "The Teachings and Doctrine of the Book of Mormon", "credits": 2, "offered": null, "prereqs": [], "religion": true },
+    "REL 121": { "title": "Book of Mormon I", "credits": 2, "offered": null, "prereqs": [], "religion": true },
+    "REL 122": { "title": "Book of Mormon II", "credits": 2, "offered": null, "prereqs": [], "religion": true }
+  },
+
+  "majors": {
+    "Accounting": {
+      "name": "Accounting (BS)",
+      "source": "https://catalog.byuh.edu/accounting-bs",
+      "majorCredits": 54,
+      "groups": [
+        { "label": "Required Accounting Foundation Courses",
+          "courses": [
+            { "course": "BUSM 186", "minGrade": "C-" },
+            { "course": "ACCT 200", "minGrade": "B" },
+            { "course": "ACCT 210", "minGrade": "B-" },
+            { "course": "MATH 121", "minGrade": "C-" },
+            { "course": "ECON 200", "minGrade": "C-" },
+            { "course": "ECON 201", "minGrade": "C-" }
+          ] },
+        { "label": "Required Business Courses",
+          "courses": [
+            { "course": "BUSM 301", "minGrade": "C-" },
+            { "course": "BUSM 320", "minGrade": "C-" },
+            { "course": "BUSM 342", "minGrade": "C-" }
+          ] },
+        { "label": "Elective Business/CS/FIN Course (complete 1)",
+          "chooseOne": [
+            { "course": "CS 250", "minGrade": "C-" },
+            { "course": "FIN 360", "minGrade": "C-" },
+            { "course": "BUSM 361", "minGrade": "C-" }
+          ] },
+        { "label": "Required Accounting Courses",
+          "courses": [
+            { "course": "ACCT 301", "minGrade": "C-" },
+            { "course": "ACCT 302", "minGrade": "C-" },
+            { "course": "ACCT 312", "minGrade": "C-" },
+            { "course": "ACCT 321", "minGrade": "C-" },
+            { "course": "ACCT 356", "minGrade": "C-" },
+            { "course": "ACCT 365", "minGrade": "C-" },
+            { "course": "ACCT 386", "minGrade": "C-" },
+            { "course": "ACCT 440", "minGrade": "C-" }
+          ] }
+      ],
+      "rules": [
+        "ACCT 200 must be completed with a B or better and ACCT 210 with a B- or better.",
+        "No more than one D grade may be applied towards the major. Other grades must be C- or better.",
+        "One retake is allowed per class, but only two classes on the major requirement sheet may be repeated."
+      ]
+    },
+
+    "Business Management": {
+      "name": "Business Management (BS)",
+      "source": "https://catalog.byuh.edu/business-management-bs",
+      "majorCredits": 48,
+      "groups": [
+        { "label": "Business Prerequisites",
+          "courses": [
+            { "course": "BUSM 186", "minGrade": "C-" },
+            { "course": "ACCT 200", "minGrade": "C-" },
+            { "course": "ECON 200", "minGrade": "C-" },
+            { "course": "ECON 201", "minGrade": "C-" },
+            { "course": "MATH 121", "minGrade": "C-" }
+          ] },
+        { "label": "Business Foundations",
+          "courses": [
+            { "course": "BUSM 301" },
+            { "course": "BUSM 304" },
+            { "course": "BUSM 310" },
+            { "course": "BUSM 320" },
+            { "course": "BUSM 342" },
+            { "course": "BUSM 361" },
+            { "course": "BUSM 499" }
+          ] }
+      ],
+      "concentrations": {
+        "Finance": {
+          "gradeRules": [{ "course": "BUSM 301", "minGrade": "B-" }],
+          "groups": [
+            { "label": "Finance Concentration: Required Courses",
+              "courses": [{ "course": "FIN 360" }, { "course": "FIN 370" }, { "course": "FIN 432" }] },
+            { "label": "Finance Concentration: Elective (select one)",
+              "chooseOne": [{ "course": "ECON 353" }, { "course": "FIN 410" }] }
+          ] },
+        "Marketing": {
+          "gradeRules": [{ "course": "BUSM 304", "minGrade": "B-" }],
+          "groups": [
+            { "label": "Marketing Concentration: Required Courses",
+              "courses": [{ "course": "BUSM 421" }, { "course": "BUSM 422" }, { "course": "BUSM 429" }] },
+            { "label": "Marketing Concentration: Elective (select one)",
+              "chooseOne": [{ "course": "BUSM 411R" }, { "course": "BUSM 460R" }] }
+          ] },
+        "Supply Chain Management": {
+          "gradeRules": [{ "course": "BUSM 361", "minGrade": "B-" }],
+          "groups": [
+            { "label": "Supply Chain Concentration: Required Courses",
+              "courses": [{ "course": "BUSM 371" }, { "course": "BUSM 381" }, { "course": "BUSM 391" }] },
+            { "label": "Supply Chain Concentration: Elective",
+              "chooseOne": [{ "course": "BUSM 410" }, { "course": "BUSM 461" }] }
+          ] }
+      },
+      "rules": [
+        "No more than one D grade may be applied towards the major.",
+        "All Business prerequisites must be C- or better.",
+        "Only one retake is allowed across all the business prerequisites. No more than two retakes are allowed across all major coursework."
+      ]
+    }
+  },
+
+  "university": {
+    "source": "https://catalog.byuh.edu/curriculum-requirements",
+    "totalCredits": 120,
+    "groups": [
+      { "label": "Holokai Foundations (first semester)", "courses": [{ "course": "STDEV 101" }] },
+      { "label": "Reading/Writing/Speaking", "courses": [{ "course": "ENGL 101" }] },
+      { "label": "Advanced Writing", "courses": [{ "course": "ENGL 315" }],
+        "note": "ENGL 316 or an approved senior seminar also counts for some programs, but not for these majors." },
+      { "label": "Mathematics requirement",
+        "satisfiedBy": ["MATH 121", "BIOL 340", "PSYC 205", "POSC 300", "POSC 304", "MATH 212", "MATH 213", "MATH 119", "MATH 111", "MATH 107", "CS 205"],
+        "note": "Both business majors already require MATH 121, which meets this requirement." }
+    ],
+    "notPlanned": [
+      "Two minors or certificates from the other two Holokai categories (24–30 credits)",
+      "Electives needed to reach 120 total credits"
+    ]
+  },
+
+  "religion": {
+    "source": "https://catalog.byuh.edu/religious-education",
+    "totalCredits": 14,
+    "maxClassesPerSemester": 1,
+    "cornerstones": [
+      { "label": "REL 200 The Eternal Family", "anyOf": [["REL 200"]] },
+      { "label": "REL 225 Foundations of the Restoration", "anyOf": [["REL 225"]] },
+      { "label": "REL 250 Jesus Christ and the Everlasting Gospel", "anyOf": [["REL 250"]] },
+      { "label": "REL 275 The Teachings and Doctrine of the Book of Mormon", "anyOf": [["REL 275"], ["REL 121", "REL 122"]] }
+    ],
+    "electives": {
+      "count": 3,
+      "creditsEach": 2,
+      "scriptureMinimum": 1,
+      "scripture": ["REL 121", "REL 122", "REL 211", "REL 212", "REL 301", "REL 302", "REL 304", "REL 324", "REL 325", "REL 327", "REL 354", "REL 391R"],
+      "other": ["REL 100", "REL 261", "REL 333", "REL 341", "REL 342", "REL 345", "REL 346", "REL 351", "REL 390R", "REL 431", "REL 471", "REL 480"]
+    },
+    "rules": [
+      "Students may generally register for only one religion class per semester (advisors can grant exceptions).",
+      "No more than 6 religion credits per academic year.",
+      "Students who transfer in 30 or more non-CES credits may need fewer religion credits (12 for 30–59, 8 for 60+)."
+    ]
+  }
+}
