@@ -69,12 +69,17 @@ function takenPart() {
 }
 
 function planPart() {
-  const { semesters, notes, unplaced } = planner.buildPlan();
+  const { semesters, notes, unplaced, leftAtTransfer } = planner.buildPlan();
   const lines = semesters.map((s) =>
     `${planner.termName(s.term)} ${s.year} (${s.credits} credits): ` +
     s.courses.map((c) => `${c.code} ${c.title}${c.retake ? ' (retake)' : ''}`).join('; '));
-  if (!lines.length) lines.push('No classes left to plan.');
+  if (!lines.length) lines.push(leftAtTransfer.length ? 'No BYU–Hawaii semesters left before I transfer.' : 'No classes left to plan.');
+  const transferTerm = planner.transferTerm();
+  if (transferTerm) lines.push(`The plan stops before ${transferTerm.label}, when I start at BYU.`);
   const flags = [...notes, ...unplaced.map((n) => `${n.code} couldn't be placed in the plan.`)];
+  if (leftAtTransfer.length) {
+    flags.push(`These BYU–Hawaii requirements don't fit before I transfer, so I'll meet them under BYU's rules instead: ${leftAtTransfer.map((n) => n.code).join(', ')}.`);
+  }
   const text = section('MY BYU–HAWAII SEMESTER PLAN (estimate from the app\'s planner, using the BYU–Hawaii catalog)', lines);
   return flags.length ? text + '\n' + section('Things the planner says to check', flags) : text;
 }

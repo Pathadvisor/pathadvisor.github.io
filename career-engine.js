@@ -19,7 +19,6 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
 
   // When each semester starts (month number), used only to put steps in order.
   const BYUH_TERM_MONTH = { W: 1, S: 5, F: 9 };
-  const BYU_TERMS = { W: ['Winter', 1], SP: ['Spring', 5], SU: ['Summer', 7], F: ['Fall', 9] };
 
 
   /* ---------------------------------------------------------
@@ -30,13 +29,6 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
   const sortKey = (p) => p.year * 12 + p.month;
   const byuhSemester = ({ term, year }) =>
     ({ year, month: BYUH_TERM_MONTH[term], label: `${planner.termName(term)} ${year}` });
-
-  function parseTransferTerm(value) {
-    const m = /^(W|SP|SU|F)-(\d{4})$/.exec(value || '');
-    if (!m) return null;
-    const [name, month] = BYU_TERMS[m[1]];
-    return { code: m[1], year: Number(m[2]), month, label: `${name} ${m[2]}` };
-  }
 
   // "The last business day of June": the last weekday of June.
   function lastBusinessDayOfJune(year) {
@@ -58,7 +50,7 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
     const creditsNow = profile.classesTaken
       .filter((c) => c.grade !== 'E')
       .reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
-    const transfer = parseTransferTerm(profile.transferTerm);
+    const transfer = planner.transferTerm();
 
     // BYU–Hawaii semesters still ahead (only the ones the student plans to attend),
     // stopping when they transfer. Assumes a full credit load each semester.
@@ -67,7 +59,7 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
     let credits = creditsNow;
     for (let i = 0; i < 18 && semesters.length < 12; i++) {
       const point = byuhSemester(t);
-      if (transfer && sortKey(point) >= sortKey(transfer)) break;
+      if (!planner.beforeTransfer(t)) break;   // same rule as the semester planner
       if (settings.terms[t.term]) {
         semesters.push({ ...point, creditsAtStart: credits });
         credits += limit;
