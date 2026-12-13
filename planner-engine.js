@@ -22,7 +22,10 @@ const TERM_ORDER = ['W', 'S', 'F'];    // order of semesters within a calendar y
 // "acct 200", "ACCT200" and "ACCT-200" all become "ACCT200".
 const normCode = (code) => String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-function createPlanner(profile, data) {
+// options.transferValue (optional): a function from transfer-engine.js that
+// says how much each class is worth at BYU. Used only when the student has
+// a first semester at BYU, to put those classes first.
+function createPlanner(profile, data, options = {}) {
   const norm = normCode;
 
   /* ---------------------------------------------------------
@@ -250,8 +253,23 @@ function createPlanner(profile, data) {
       depthMemo.set(n.code, d);
       return d;
     };
+    // Students who transfer: classes worth more at BYU go first, and so do
+    // the classes that lead to them (a class gets the highest value of
+    // anything it unlocks, so prerequisites are never left behind).
+    const value = options.transferValue && transferTerm() ? options.transferValue : null;
+    const worthMemo = new Map();
+    const worth = (n) => {
+      if (!value) return 0;
+      if (worthMemo.has(n.code)) return worthMemo.get(n.code);
+      worthMemo.set(n.code, 0);   // guards against loops
+      const w = Math.max(value(n), ...unlocks(n).map(worth));
+      worthMemo.set(n.code, w);
+      return w;
+    };
+
     const queue = [...needs].sort((a, b) =>
-      (b.firstSemester ? 1 : 0) - (a.firstSemester ? 1 : 0) || depth(b) - depth(a) || a.code.localeCompare(b.code));
+      (b.firstSemester ? 1 : 0) - (a.firstSemester ? 1 : 0) || worth(b) - worth(a) ||
+      depth(b) - depth(a) || a.code.localeCompare(b.code));
 
     // Credits now: completed + in progress (those finish before the plan starts).
     const startCredits = profile.classesTaken

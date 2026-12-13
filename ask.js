@@ -75,7 +75,7 @@ function planPart() {
     s.courses.map((c) => `${c.code} ${c.title}${c.retake ? ' (retake)' : ''}`).join('; '));
   if (!lines.length) lines.push(leftAtTransfer.length ? 'No BYU–Hawaii semesters left before I transfer.' : 'No classes left to plan.');
   const transferTerm = planner.transferTerm();
-  if (transferTerm) lines.push(`The plan stops before ${transferTerm.label}, when I start at BYU.`);
+  if (transferTerm) lines.push(`The plan stops before ${transferTerm.label}, when I start at BYU, and puts classes that count at BYU first (based on BYU's transfer records).`);
   const flags = [...notes, ...unplaced.map((n) => `${n.code} couldn't be placed in the plan.`)];
   if (leftAtTransfer.length) {
     flags.push(`These BYU–Hawaii requirements don't fit before I transfer, so I'll meet them under BYU's rules instead: ${leftAtTransfer.map((n) => n.code).join(', ')}.`);
@@ -266,7 +266,9 @@ Promise.all([
     equivalencies = eq;
     marriott = mar;
     career = car;
-    if (requirements.majors[profile.major]) planner = createPlanner(profile, requirements);
+    if (requirements.majors[profile.major]) {
+      planner = createPlanner(profile, requirements, { transferValue: transferValue(profile, { equivalencies, marriott }) });
+    }
     transfer = createTransferCheck(profile, { equivalencies, marriott, planner });
     timeline = createCareerTimeline(profile, { career, marriott, planner: planner || createPlanner(profile, requirements) });
     $('ask').hidden = false;

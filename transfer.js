@@ -156,7 +156,9 @@ Promise.all([
     requirements = req;
     equivalencies = eq;
     marriott = mar;
-    if (requirements.majors[profile.major]) planner = createPlanner(profile, requirements);
+    if (requirements.majors[profile.major]) {
+      planner = createPlanner(profile, requirements, { transferValue: transferValue(profile, { equivalencies, marriott }) });
+    }
     transfer = createTransferCheck(profile, { equivalencies, marriott, planner });
     $('retrieved').textContent = equivalencies._about.retrieved;
     $('transfer').hidden = false;
