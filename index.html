@@ -18,6 +18,7 @@
         <a href="index.html" aria-current="page">Goals Profile</a>
         <a href="planner.html">Semester Planner</a>
         <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
       </nav>
     </div>
   </header>
@@ -75,6 +76,14 @@
         <div class="field">
           <label for="transferSchool">Transfer school</label>
           <input id="transferSchool" name="transferSchool" type="text">
+        </div>
+
+        <div class="field">
+          <label for="transferTerm">First semester at BYU</label>
+          <select id="transferTerm" name="transferTerm" aria-describedby="transferTerm-hint">
+            <option value="">Not sure yet</option>
+          </select>
+          <p class="hint" id="transferTerm-hint">When you plan to start at your transfer school. Used by the Career Timeline.</p>
         </div>
 
         <div class="field full-width">
