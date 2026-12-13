@@ -38,6 +38,10 @@
         <span class="stat-number" id="summary-finish">–</span>
         <span class="stat-label" id="summary-finish-label">Planned finish</span>
       </div>
+      <div class="stat stat-wide">
+        <span class="stat-number" id="summary-cost">–</span>
+        <span class="stat-label">Estimated cost at BYU–Hawaii</span>
+      </div>
     </section>
 
     <!-- Shown when the profile is missing a major, or data can't load -->
@@ -92,6 +96,37 @@
         <div id="plan"></div>
       </section>
 
+      <!-- Costs: filled in by planner.js using cost-engine.js -->
+      <section class="card" aria-labelledby="costs-heading">
+        <h2 id="costs-heading">Semester costs</h2>
+        <form id="cost-form" novalidate>
+          <div class="field">
+            <label for="tuitionRate">Tuition rate</label>
+            <select id="tuitionRate" aria-describedby="rate-hint">
+              <option value="member">Church member rate</option>
+              <option value="nonMember">Not a Church member</option>
+            </select>
+            <p class="hint" id="rate-hint">BYU–Hawaii and BYU charge members of The Church of Jesus Christ of Latter-day Saints half the tuition other students pay.</p>
+          </div>
+          <div class="field">
+            <label for="living">Where I live</label>
+            <select id="living">
+              <option value="onCampus">On campus</option>
+              <option value="offCampus">Off campus</option>
+              <option value="family">With family</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="salary">Expected starting salary</label>
+            <input id="salary" type="number" inputmode="numeric" min="0" step="1000" aria-describedby="salary-hint">
+            <p class="hint" id="salary-hint"></p>
+          </div>
+        </form>
+        <div id="cost-details"></div>
+        <p class="hint">Estimates from official 2026–27 figures. Not included: class fees, loan fees, scholarships and grants. Prices usually rise each year.</p>
+        <p class="sources">Sources: <span id="cost-sources"></span></p>
+      </section>
+
       <!-- What isn't included, and sources -->
       <section class="card" aria-labelledby="about-heading">
         <h2 id="about-heading">About this plan</h2>
@@ -118,6 +153,7 @@
   <script src="profile-store.js"></script>
   <script src="planner-engine.js"></script>
   <script src="transfer-engine.js"></script>
+  <script src="cost-engine.js"></script>
   <script src="planner.js"></script>
 </body>
 </html>

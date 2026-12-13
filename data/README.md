@@ -19,6 +19,10 @@ Files:
 - `career-timeline.json`: official career, internship and BYU Marriott
   application facts with sources, plus general tips marked `"type": "tip"`
   (career timeline).
+- `semester-costs.json`: official 2026–27 tuition and cost-of-attendance
+  figures for BYU–Hawaii and BYU, and BYU Marriott's average undergraduate
+  starting salary (semester costs). Update it each year when new figures
+  come out.
 
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).

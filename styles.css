@@ -364,6 +364,16 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 .compare tr.is-changed { background: #eef4fa; }
 .compare tr.is-changed td:last-child { font-weight: 700; color: var(--color-primary); }
 .compare td.is-warn { color: #a15c00; font-weight: 700; }
+
+/* Semester costs */
+.summary .stat-wide { grid-column: 1 / -1; }
+.semester-cost { margin: 4px 0 8px; color: var(--color-muted); font-size: 0.9375rem; }
+.cost-table tbody td:first-child { width: 42%; }
+.compare tr.is-total th, .compare tr.is-total td { font-weight: 700; }
+.cost-list { margin: 16px 0 8px; padding-left: 1.25rem; }
+.cost-list li { margin-bottom: 6px; }
+.cost-summary { font-weight: 600; margin: 12px 0 4px; }
+.cost-summary:empty { display: none; }
 .whatif-plan { margin: 16px 0; }
 .whatif-plan summary { cursor: pointer; font-weight: 600; color: var(--color-primary); min-height: var(--tap); display: flex; align-items: center; }
 .whatif-semesters { margin: 8px 0; padding-left: 20px; }

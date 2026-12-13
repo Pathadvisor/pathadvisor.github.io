@@ -9,12 +9,13 @@
 
 const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
-let requirements, equivalencies, marriott, career;
+let requirements, equivalencies, marriott, career, costData;
 
 // The rows of the comparison, in order (analyze() returns values in this order).
 const ROW_LABELS = [
   'Last BYU–Hawaii semester',
   'BYU–Hawaii semesters left',
+  'Estimated cost at BYU–Hawaii',
   'Requirements left for BYU',
   'Planned classes that count at BYU',
   'Finishes by expected graduation',
@@ -73,6 +74,8 @@ function analyze(p) {
   const transfer = createTransferCheck(p, { equivalencies, marriott, planner });
   const planned = transfer.plannedItems();
   const dates = createCareerTimeline(p, { career, marriott, planner }).keyDates();
+  const costs = createCostEstimator(p, costData);
+  const cost = costs.planCost(plan.semesters);
 
   const last = plan.semesters[plan.semesters.length - 1];
   const grad = planner.graduationTerm();
@@ -80,10 +83,11 @@ function analyze(p) {
   const semesterName = (s) => `${planner.termName(s.term)} ${s.year}`;
 
   return {
-    planner, plan,
+    planner, plan, costs, cost, last, transferring,
     rows: [
       { value: last ? semesterName(last) : '–' },
       { value: String(plan.semesters.length) },
+      { value: formatMoney(cost) },
       { value: transferring ? String(plan.leftAtTransfer.length) : '–' },
       { value: planned.length ? `${planned.filter((i) => i.result.status === 'counts').length} of ${planned.length}` : '–' },
       { value: transferring || !grad || !last ? '–' : (planner.termIndex(last) <= planner.termIndex(grad) ? 'Yes' : 'No'),
@@ -131,6 +135,8 @@ function render() {
     body.append(tr);
   });
 
+  $('cost-summary').textContent = now && next ? costDifference(now, next) : '';
+
   // The what-if semester plan.
   const box = $('whatif-plan');
   box.innerHTML = '';
@@ -150,6 +156,30 @@ function render() {
   if (next.plan.leftAtTransfer.length) {
     box.append(el('p', 'hint', 'Left for BYU: ' + next.plan.leftAtTransfer.map((n) => n.code).join(', ')));
   }
+}
+
+
+// The cost difference in words, plus income gained or given up by
+// finishing earlier or later (only when neither plan transfers, because
+// a transferring student's finish date depends on BYU).
+function costDifference(now, next) {
+  const diff = [next.cost[0] - now.cost[0], next.cost[1] - now.cost[1]];
+  if (!diff[0] && !diff[1]) return '';
+  const more = diff[0] + diff[1] > 0;
+  const size = diff.map((n) => Math.abs(n)).sort((x, y) => x - y);   // [smaller, larger]
+  let text = `The what-if costs about ${formatMoney(size)} ${more ? 'more' : 'less'} at BYU–Hawaii.`;
+  if (!now.transferring && !next.transferring && now.last && next.last) {
+    const months = next.costs.finishKey(next.last) - now.costs.finishKey(now.last);
+    if (months) {
+      const income = formatMoney(next.costs.incomeForMonths(Math.abs(months)));
+      text += months > 0
+        ? ` You'd also finish about ${months} months later: about ${income} of income given up.`
+        : ` You'd also finish about ${-months} months sooner: about ${income} more income from starting work earlier.`;
+    }
+  } else if (next.transferring) {
+    text += ' Semesters at BYU cost extra (see the Semester Planner).';
+  }
+  return text;
 }
 
 
@@ -215,9 +245,11 @@ Promise.all([
   getJSON('data/byuh-requirements.json'),
   getJSON('data/byu-transfer-equivalencies.json'),
   getJSON('data/byu-marriott-prerequisites.json'),
-  getJSON('data/career-timeline.json')
+  getJSON('data/career-timeline.json'),
+  getJSON('data/semester-costs.json')
 ])
-  .then(([req, eq, mar, car]) => {
+  .then(([req, eq, mar, car, cst]) => {
+    costData = cst;
     requirements = req;
     equivalencies = eq;
     marriott = mar;
