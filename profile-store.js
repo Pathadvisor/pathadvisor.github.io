@@ -27,6 +27,9 @@ const AdvisorProfile = (() => {
         mathPlacement: false,         // ACT math 24+ or SAT math 590+
         choices: {}                   // "choose one" group label -> chosen course code
       },
+      transferSettings: {             // used by the transfer check
+        byuProgram: ''                // BYU Marriott program they plan to apply to ('' = based on their major)
+      },
       updatedAt: null
     };
   }
@@ -35,6 +38,7 @@ const AdvisorProfile = (() => {
   function upgrade(saved) {
     const profile = { ...blank(), ...saved };
     profile.plannerSettings = { ...blank().plannerSettings, ...(saved.plannerSettings || {}) };
+    profile.transferSettings = { ...blank().transferSettings, ...(saved.transferSettings || {}) };
     // Version 1 listed "Finance" as a major. At BYU–Hawaii, Finance is a
     // concentration inside Business Management.
     if (profile.major === 'Finance') {

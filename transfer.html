@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfer Check · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Transfer Check</h1>
+      <p class="intro">How your BYU–Hawaii classes count at BYU Provo, based on BYU's official transfer records.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html" aria-current="page">Transfer Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Summary: updated by transfer.js -->
+    <section class="summary summary-3" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <div class="stat">
+        <span class="stat-number status-counts-text" id="summary-counts">–</span>
+        <span class="stat-label">Count</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number status-maybe-text" id="summary-maybe">–</span>
+        <span class="stat-label">Maybe</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number status-no-text" id="summary-no">–</span>
+        <span class="stat-label">Don't count</span>
+      </div>
+    </section>
+
+    <!-- Shown if the data can't load -->
+    <section class="card" id="load-error" hidden>
+      <h2>Couldn't load transfer data</h2>
+      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+    </section>
+
+    <div id="transfer" hidden>
+      <section class="card" aria-labelledby="key-heading">
+        <h2 id="key-heading">What the labels mean</h2>
+        <ul class="key">
+          <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
+          <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
+          <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
+        </ul>
+        <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
+      </section>
+
+      <!-- BYU Marriott admission prerequisites -->
+      <section class="card" aria-labelledby="marriott-heading">
+        <h2 id="marriott-heading">BYU Marriott admission prerequisites</h2>
+        <div class="field">
+          <label for="byuProgram">BYU program you plan to apply to</label>
+          <select id="byuProgram" aria-describedby="byuProgram-hint"></select>
+          <p class="hint" id="byuProgram-hint">Business majors at BYU are limited-enrollment programs in the BYU Marriott School of Business.</p>
+        </div>
+        <div id="marriott"></div>
+      </section>
+
+      <!-- Classes already taken -->
+      <section class="card" aria-labelledby="taken-heading">
+        <h2 id="taken-heading">Classes you've taken</h2>
+        <div id="taken"></div>
+      </section>
+
+      <!-- Classes in the semester plan -->
+      <section class="card" aria-labelledby="planned-heading">
+        <h2 id="planned-heading">Classes in your semester plan</h2>
+        <p class="hint" id="planned-hint">From your <a href="planner.html">Semester Planner</a>, checked for the semester you'd take each class.</p>
+        <div id="planned"></div>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About this check</h2>
+        <ul>
+          <li>BYU's transfer records are for planning and can change. BYU makes the final decision when it evaluates your transcript.</li>
+          <li>Whether an elective-credit class can fill a <strong>major</strong> requirement is decided by the BYU major advisement center.</li>
+          <li>Not evaluated yet? <a href="https://commtech.byu.edu/noauth/transferEquivalency/request/request.php">Request a BYU transfer evaluation</a>. BYU says it responds within three business days.</li>
+        </ul>
+        <p class="sources">Sources (retrieved <span id="retrieved"></span>):
+          <a href="https://commtech.byu.edu/noauth/transferEquivalency/">BYU Transfer Equivalency Search</a>,
+          <a href="https://marriott.byu.edu/advisement/applying/prerequisites/">BYU Marriott prerequisites</a>,
+          <a href="https://marriott.byu.edu/advisement/applying/application-information/">BYU Marriott application information</a>.</p>
+      </section>
+    </div>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer.js"></script>
+</body>
+</html>

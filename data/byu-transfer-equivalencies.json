@@ -1,0 +1,5932 @@
+{
+ "_about": {
+  "description": "How BYU (Provo) evaluates BYU–Hawaii classes, from BYU's official Transfer Equivalency Search. Not sample data.",
+  "source": "https://commtech.byu.edu/noauth/transferEquivalency/",
+  "sourceSchool": "Brigham Young University Hawaii (BYU school code 01333)",
+  "retrieved": "2026-12-13",
+  "howToRead": {
+   "accepted": "false = BYU does not accept this class for credit.",
+   "byuEquivalent": "The BYU course this class counts as. null = elective credit only (counts toward BYU's 120 credits, not as a specific course, unless the major advisement center approves it).",
+   "byuGE": "BYU general education areas the class fills.",
+   "byuReligion": "BYU religion requirements the class fills.",
+   "validFrom / validThrough": "BYU year-term codes: 4-digit year + term digit (1 Winter, 3 Spring, 4 Summer, 5 Fall). The evaluation applies to classes taken in this window. 19001 = no start date. Source for the codes: https://www.byu.edu/gradstudiesinfo/graduate-studies-policy-handbook"
+  },
+  "policy": [
+   "Transfer classes with grades of P or C- and higher can fill most BYU general education and major requirements; classes below C- receive elective credit only. (Transfer Equivalency Search page)",
+   "Classes not listed have not been evaluated. Students can submit a transfer evaluation request: https://commtech.byu.edu/noauth/transferEquivalency/request/request.php (BYU says it responds within three business days: https://enrollment.byu.edu/registrar/transfer-course-planning)",
+   "Major requirements are decided by the BYU major advisement center."
+  ]
+ },
+ "classes": [
+  {
+   "code": "ACCT 186",
+   "title": "Intro Fin Computing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "IS 110",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20311"
+  },
+  {
+   "code": "ACCT 201",
+   "title": "Intro To Financial Acct.",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "ACCT 203",
+   "title": "Intro To Managerial Acct.",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ACC 200",
+   "byuGE": [
+    "Quantitative Reasoning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20311"
+  },
+  {
+   "code": "ACCT 231",
+   "title": "Finance & Acct Software",
+   "credits": 1.5,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20165",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ACCT 301",
+   "title": "Intermediate Accounting I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "ACCT 312",
+   "title": "Managerial Accounting",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "ANTH 105",
+   "title": "Intro Cultural Anth",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ANTHR 101",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20304"
+  },
+  {
+   "code": "ANTH 270",
+   "title": "Language Culture  Society",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ANTH 310",
+   "title": "Anthropology Theory",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20265"
+  },
+  {
+   "code": "ANTH 322",
+   "title": "Ethnographic Methods",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20255",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ANTH 360",
+   "title": "Museum Studies",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ANTH 385",
+   "title": "Archaeology And Oceania",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20305"
+  },
+  {
+   "code": "ANTH 440",
+   "title": "Conserv Of Intangible Culture",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ANTH 450",
+   "title": "Political And Economic Anthro",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ANTH 470",
+   "title": "Language Doc And Conservation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ART 119",
+   "title": "Drawing/design Principles",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20273"
+  },
+  {
+   "code": "ART 122",
+   "title": "Beginning Visual Design",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20185",
+   "validThrough": "20265"
+  },
+  {
+   "code": "ART 156",
+   "title": "Three Dimensional Concepts",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20284"
+  },
+  {
+   "code": "ART 196",
+   "title": "Art History I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ARTHC 201",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ART 201",
+   "title": "Global Art History I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ARTHC 201",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ART 202",
+   "title": "Global Art History Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ARTHC 202",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ART 220",
+   "title": "Experience In Visual Arts",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ART 225",
+   "title": "Painting Concepts",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20301"
+  },
+  {
+   "code": "ART 255",
+   "title": "Beginning Ceramics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20305"
+  },
+  {
+   "code": "ART 255-A",
+   "title": "Beginning Ceramics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "ART 255R",
+   "title": "Beginning Ceramics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20285"
+  },
+  {
+   "code": "ART 265",
+   "title": "Beginning Sculpture",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20315"
+  },
+  {
+   "code": "ART 270",
+   "title": "Typography",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20265"
+  },
+  {
+   "code": "ART 280",
+   "title": "Branding",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20265"
+  },
+  {
+   "code": "ART 306",
+   "title": "Global Art History Iii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20291"
+  },
+  {
+   "code": "ART 336",
+   "title": "Art Meth For Eled Teachers",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20313"
+  },
+  {
+   "code": "ART 345",
+   "title": "Digital Painting",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20274"
+  },
+  {
+   "code": "ART 365",
+   "title": "Intermediate Sculpture",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20284"
+  },
+  {
+   "code": "ASL 102",
+   "title": "Elem American Sign Lang Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20295"
+  },
+  {
+   "code": "ASL 201",
+   "title": "Interm American Sign Lang I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20295"
+  },
+  {
+   "code": "ASL 202",
+   "title": "Interm American Sign Lang Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ASL 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ASTER 104",
+   "title": "Principles Of Astronomy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 127",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "BIOL 100",
+   "title": "Introduction To Biology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "BIO 100",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "BIOL 101",
+   "title": "Introduction To Human Biology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20293"
+  },
+  {
+   "code": "BIOL 112",
+   "title": "Cell And Molecular Biology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "BIO 130",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20274"
+  },
+  {
+   "code": "BIOL 112L",
+   "title": "Cell And Molecular Biol Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "MMBIO 122",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20303"
+  },
+  {
+   "code": "BIOL 113",
+   "title": "Evolution, Ecology And Organis",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BIOL 201",
+   "title": "Gen Bot",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20255",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BIOL 220L",
+   "title": "Microbiology Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "MMBIO 222",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20213",
+   "validThrough": "20281"
+  },
+  {
+   "code": "BIOL 260",
+   "title": "Human Anatomy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CELL 220",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20311"
+  },
+  {
+   "code": "BIOL 261",
+   "title": "Human Physiology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CELL 305",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20311"
+  },
+  {
+   "code": "BIOL 261L",
+   "title": "Human Physiology Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20311"
+  },
+  {
+   "code": "BIOL 304",
+   "title": "Marine Biodiversity",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BIOL 304L",
+   "title": "Marine Biodiversity Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BIOL 312",
+   "title": "Marine Biology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "BIOL 312L",
+   "title": "Marine Biology Laboratory",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "BIOL 348",
+   "title": "Natural Resource Mgmt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "BIOL 348L",
+   "title": "Natural Resource Mgmt Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "BIOL 376",
+   "title": "Genetics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20301"
+  },
+  {
+   "code": "BIOL 460",
+   "title": "Advanced Human Anatomy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20301"
+  },
+  {
+   "code": "BIOL 484L",
+   "title": "Biomolecular Methods Lab Ii",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "BUSM 180",
+   "title": "Commerce And Enterprise",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MSB 201",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "BUSM 230",
+   "title": "Business Spreadsheets/modeling",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "IS 110",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "BUSM 301",
+   "title": "Business Finance",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "BUSM 304",
+   "title": "Marketing/entrpreneurship",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MKTG 201",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "BUSM 310",
+   "title": "Principles Of Management",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20281"
+  },
+  {
+   "code": "BUSM 320",
+   "title": "Business Communication",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 301",
+   "byuGE": [
+    "Adv Written & Oral Communication"
+   ],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BUSM 342",
+   "title": "Business Law And Ethics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ACC 241",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "BUSM 361",
+   "title": "Business Analytics & Ops",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20283"
+  },
+  {
+   "code": "BUSM 411R",
+   "title": "Digital Marketing Agency",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "BUSM 421",
+   "title": "Integrated Marketing Comm",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20311"
+  },
+  {
+   "code": "CFM 105",
+   "title": "Intro Const & Facilities Mgt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "CFM 110",
+   "title": "Construction Documents",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "CFM 299",
+   "title": "Const&facilities Mgt Prac",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "CFM 390R",
+   "title": "Special Topics In Cfm",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "CHEM 100",
+   "title": "The World Of Chemistry",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 102",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 101",
+   "title": "Intro General Chemistry",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 102",
+   "title": "Intro Chemistry",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 100",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CHEM 105",
+   "title": "General Chemistry I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 105",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 105L",
+   "title": "Gen Chem I Lab And Recitation",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 106",
+   "title": "General Chemistry Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 106",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 106L",
+   "title": "Gen Chem Ii Lab & Recitation",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 107",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "CHEM 107L",
+   "title": "Chemical And Lab Safety",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 107",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 201",
+   "title": "Chemical And Lab Safety",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "CHEM 326",
+   "title": "Analytical Chem",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 326L",
+   "title": "Analytical Chem Lab",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 351",
+   "title": "Organic Chemistry I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 351",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 351L",
+   "title": "Organic Chemistry I Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 352",
+   "title": "Organic Chemistr",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 352",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 352L",
+   "title": "Organic Chem Lab",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 468",
+   "title": "Physcl Biochem",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 468",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 481",
+   "title": "Interm Biochem",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 381",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 482",
+   "title": "Biochemistry Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 482",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CHEM 483L",
+   "title": "Biochemistry Methods Lab I",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "CHEM 384",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "CHEM 484L",
+   "title": "Biochemistry Methods Lab Ii",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "CHEM 485L",
+   "title": "Biomolecular Methods Lab Iii",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "CHEM 497R",
+   "title": "Mentored Research",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "CHIN 101",
+   "title": "Elem Chin Convers  Grammar",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20313"
+  },
+  {
+   "code": "CHIN 102",
+   "title": "Elem Chin Conv & Gram Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20191",
+   "validThrough": "20273"
+  },
+  {
+   "code": "CHIN 201",
+   "title": "Intermediate Chinese",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20304"
+  },
+  {
+   "code": "CHIN 202",
+   "title": "Intermediate Chinese Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "CHIN 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "CHIN 301",
+   "title": "Intro To Chinese Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHIN 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "CHIN 311",
+   "title": "Advanced Chin Conversation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "CHIN 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "CIS 101",
+   "title": "Beginning Programming",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 110",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "CIS 200",
+   "title": "Fund Info Sys & Tech",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20193",
+   "validThrough": "20275"
+  },
+  {
+   "code": "CIS 202",
+   "title": "Object-Oriented Program I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20304"
+  },
+  {
+   "code": "CIS 205",
+   "title": "Discrete Math I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 236",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "CIS 305",
+   "title": "Systems Engineering I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 240",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "CIS 470",
+   "title": "Ethics In Computer And Informa",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 404",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "COMM 101",
+   "title": "Public Speaking",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "STDEV 150",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19951",
+   "validThrough": "20294"
+  },
+  {
+   "code": "COMM 110",
+   "title": "Intercultural Comm",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20313"
+  },
+  {
+   "code": "COMM 200",
+   "title": "Mass Comm And Society",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "COMMS 101",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "COMM 251",
+   "title": "Intro To Cultural Theory",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20315"
+  },
+  {
+   "code": "COMM 305",
+   "title": "Comm And Pop Culture",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "COMM 360",
+   "title": "Comm Theory And Method",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20291"
+  },
+  {
+   "code": "COMM 370",
+   "title": "Race, Ethnicity And Culture",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CRDEV 102",
+   "title": "Career Exploration",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "STDEV 117",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20305"
+  },
+  {
+   "code": "CRDEV 202",
+   "title": "Designing Your Life",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20304"
+  },
+  {
+   "code": "CRMJ 301",
+   "title": "Intro To Criminal Justice",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 231R",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CRMJ 351",
+   "title": "Financial And Fraud Invest.",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "CRMJ 361",
+   "title": "Viol. Threats Assess. And Mgmt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "CRMJ 371",
+   "title": "Criminal Investgtn Criminology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20281"
+  },
+  {
+   "code": "CS 101",
+   "title": "Intro To Programming",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 110",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20304"
+  },
+  {
+   "code": "CS 140",
+   "title": "Web Design",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "CS 202",
+   "title": "Object Oriented Programming",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 111",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 203",
+   "title": "Object-Oriented Prog Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 205",
+   "title": "Foundations Of Discrete Mathem",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 236",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 210",
+   "title": "Computer Organization",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 224",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 250",
+   "title": "Database Applications",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 452",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 301",
+   "title": "Algorithms And Complexity",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 235",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 311",
+   "title": "Systems Engineering",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 240",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 320",
+   "title": "Intro To Comp Theory",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 252",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 401",
+   "title": "Web Applications Development",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 260",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 415",
+   "title": "Operating Systems Design",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 324",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 420",
+   "title": "Programming Languages",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 330",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 470",
+   "title": "Intro Art Intell",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 404",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "CS 490R",
+   "title": "Advanced Topics In Cs",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20274"
+  },
+  {
+   "code": "ECON 200",
+   "title": "Principles Of Microeconomics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 112",
+   "byuGE": [
+    "The Individual and Society: American Heritage"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "ECON 201",
+   "title": "Principles Of Macroeconomics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 112",
+   "byuGE": [
+    "The Individual and Society: American Heritage"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "EDU 200",
+   "title": "Human Growth And Learning",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SFL 210",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EDU 212",
+   "title": "Foundations Of Education",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20311"
+  },
+  {
+   "code": "EDU 312",
+   "title": "Effective Pedagogy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20314"
+  },
+  {
+   "code": "EDU 340",
+   "title": "Cult Responsive Teaching",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "EDU 385",
+   "title": "Edu Assessment In Classroom",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20285"
+  },
+  {
+   "code": "EDU 399R",
+   "title": "Internship In Education",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20285"
+  },
+  {
+   "code": "EIL 201",
+   "title": "Int Student In University",
+   "credits": 2.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20304"
+  },
+  {
+   "code": "EIL 222",
+   "title": "Essen Inter Ii Listen/speaking",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20295"
+  },
+  {
+   "code": "EIL 223",
+   "title": "Int Ii Listening/speaking",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 225",
+   "title": "Int 2 Church Lang",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20315"
+  },
+  {
+   "code": "EIL 226",
+   "title": "Essen Inter Ii Skills Writingg",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20295"
+  },
+  {
+   "code": "EIL 227",
+   "title": "Intermediate Ii Writing",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 227",
+   "title": "Intermediate Ii Writing",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 228",
+   "title": "Essen Inter Ii Skills Reading",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20295"
+  },
+  {
+   "code": "EIL 229",
+   "title": "Intermediate Ii Reading",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 313",
+   "title": "Academic English I L/s",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20213",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 317",
+   "title": "Academic English I R/w",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20213",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EIL 320",
+   "title": "Academic English Ii",
+   "credits": 4.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20304"
+  },
+  {
+   "code": "EIL 333",
+   "title": "Oral Accuracy",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20315"
+  },
+  {
+   "code": "EIL 343",
+   "title": "Advanced Grammar",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20315"
+  },
+  {
+   "code": "EIL 371",
+   "title": "Written Accuracy",
+   "credits": 2.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20165",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ELED 320",
+   "title": "Meth Lit Instr Emer Reader",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20313"
+  },
+  {
+   "code": "ELED 343",
+   "title": "Pehlth For Eled Teachers",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20314"
+  },
+  {
+   "code": "ELED 378",
+   "title": "Music Methods Elem Tchrs",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20313"
+  },
+  {
+   "code": "ENGL 101",
+   "title": "College Wrtg, Read, Research",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "WRTG 150",
+   "byuGE": [
+    "Skills: First-Year Writing"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENGL 201",
+   "title": "Literary Analysis And Research",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "WRTG 150",
+   "byuGE": [
+    "Skills: First-Year Writing"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENGL 218",
+   "title": "Intro To Creative Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "ENGL 218",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENGL 218R",
+   "title": "Intro Creative Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20313"
+  },
+  {
+   "code": "ENGL 251",
+   "title": "Fundamentals Of Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 122",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENGL 315",
+   "title": "Topics Of Advanced Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "ENGL 316",
+   "title": "Technical Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "WRTG 316",
+   "byuGE": [
+    "Adv Written & Oral Communication"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20304"
+  },
+  {
+   "code": "ENGL 318R",
+   "title": "Advanced Creative Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ENGL 321",
+   "title": "English Grammars",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20291"
+  },
+  {
+   "code": "ENGL 330",
+   "title": "Writing For The Professions",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 301",
+   "byuGE": [
+    "Adv Written & Oral Communication"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ENGL 331",
+   "title": "Writing For Employment",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 301",
+   "byuGE": [
+    "Adv Written & Oral Communication"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ENGL 342",
+   "title": "Pacific Literatures",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20275"
+  },
+  {
+   "code": "ENGL 343",
+   "title": "Asian Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20291"
+  },
+  {
+   "code": "ENGL 351",
+   "title": "Literary Criticism/theory",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 122",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "ENGL 363",
+   "title": "Amer.lit.from 1914-1965",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 122",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENGL 395R",
+   "title": "Tutoring Composition",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "ENGL 420",
+   "title": "Literature For Young Adults",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 122",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20303"
+  },
+  {
+   "code": "ENTR 180",
+   "title": "The Cycle Of Cash",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20315"
+  },
+  {
+   "code": "ENTR 275",
+   "title": "Ldrp  Gospel Of Jesus Christ",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20313"
+  },
+  {
+   "code": "ENTR 283",
+   "title": "Small Business Creation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20213",
+   "validThrough": "20311"
+  },
+  {
+   "code": "ENTR 285",
+   "title": "Intro To Digital Marketing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20301"
+  },
+  {
+   "code": "ENTR 318",
+   "title": "Personal Financial Mgt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "ENTR 373",
+   "title": "Creative Video Marketing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20295"
+  },
+  {
+   "code": "ENTR 375",
+   "title": "Entr Lecture Series",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20295"
+  },
+  {
+   "code": "ENTR 375R",
+   "title": "Entr Lecture Series",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20305"
+  },
+  {
+   "code": "ENTR 483",
+   "title": "Entrepreneurial Management",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20281"
+  },
+  {
+   "code": "EXS 131",
+   "title": "Beginning Table Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20293"
+  },
+  {
+   "code": "EXS 133",
+   "title": "Beginning Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20195",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EXS 134",
+   "title": "Intrm Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EXS 141",
+   "title": "Intermediate Basketball",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20195",
+   "validThrough": "20265"
+  },
+  {
+   "code": "EXS 160",
+   "title": "Beginning Swimming",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20195",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EXS 201R",
+   "title": "Intcol Athl",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20155",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EXS 289R",
+   "title": "Advanced Dance",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20271"
+  },
+  {
+   "code": "EXS 300",
+   "title": "Medical Terminology",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "EXS 330",
+   "title": "Principles Of Exs",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20311"
+  },
+  {
+   "code": "EXS 333",
+   "title": "Strength And Conditioning",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "EXS 339",
+   "title": "Measurement And Evaluation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "EXS 340",
+   "title": "Motor Learning",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20311"
+  },
+  {
+   "code": "EXS 341",
+   "title": "Biomechanics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20311"
+  },
+  {
+   "code": "EXS 344",
+   "title": "Physiology Of Exercise",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20281"
+  },
+  {
+   "code": "EXS 344L",
+   "title": "Physiology Of Exercise Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20311"
+  },
+  {
+   "code": "EXS 361",
+   "title": "Corporate & Wellness Mngmnt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20284"
+  },
+  {
+   "code": "EXS 365",
+   "title": "Exs Testing And Prescription",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20281"
+  },
+  {
+   "code": "EXS 369R",
+   "title": "Coaching Fundamentals",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "EXS 370",
+   "title": "Event Mgt In Sport And Fitness",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20273"
+  },
+  {
+   "code": "EXS 409",
+   "title": "Sports Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "EXS 420",
+   "title": "Physical Actv In Public Hlth",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20284"
+  },
+  {
+   "code": "FILM 102",
+   "title": "Intro To Film",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20304"
+  },
+  {
+   "code": "FILM 218",
+   "title": "Basic Video Production",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20284"
+  },
+  {
+   "code": "FILM 300",
+   "title": "World Cinema",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20304"
+  },
+  {
+   "code": "FILM 365R",
+   "title": "Special Studies In World Cinem",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20311"
+  },
+  {
+   "code": "FORS 100",
+   "title": "Intro To Forensic Science",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20284"
+  },
+  {
+   "code": "FREN 101",
+   "title": "Elem French Conv & Grammar I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "FREN 101",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "FREN 102",
+   "title": "Elem French Conv And Gram Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "FREN 201",
+   "title": "Inter Fren Conv And Grammer",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "FREN 202",
+   "title": "Intermediate French Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "FREN 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "GEOG 101",
+   "title": "Introductory Geography",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "GEOL 105",
+   "title": "Geology Of The Pacific Basin",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 106",
+   "title": "Field Geology Of Hawaii",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 210",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 390R",
+   "title": "Special Topics",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 390R",
+   "title": "Special Topics",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 390R",
+   "title": "Special Topics",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 390R",
+   "title": "Special Topics",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 390R",
+   "title": "Special Topics",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 495R",
+   "title": "Independent Stud",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 495R",
+   "title": "Independent Stud",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 495R",
+   "title": "Independent Stud",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 495R",
+   "title": "Independent Stud",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "GEOL 495R",
+   "title": "Independent Stud",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "GEOL 490R",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "HAWN 101",
+   "title": "Ke Kumu - Kau Mua",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20313"
+  },
+  {
+   "code": "HAWN 102",
+   "title": "Ke Kumu - Kau Hope",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20275"
+  },
+  {
+   "code": "HAWN 202",
+   "title": "Ke Kahua O Ka Part Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "HAWAI 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "HEC 162",
+   "title": "Principle Clothing Constr",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20293"
+  },
+  {
+   "code": "HHS 115",
+   "title": "Essentials Of Nutrition",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "NDFS 100",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "HHS 135",
+   "title": "Health In Marriage And Family",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "HHS 177",
+   "title": "Personal Health  Wellness",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "HHS 270",
+   "title": "Community Nutrition",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HHS 285",
+   "title": "Introduction To Epidemiology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "HHS 300",
+   "title": "Medical Terminology",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "HHS 325",
+   "title": "Prevention/mgt Of Disease",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HHS 333",
+   "title": "Strength And Conditioning",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "HHS 344",
+   "title": "Physiology Of Exercise",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HHS 360",
+   "title": "Women's Health",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "HHS 361",
+   "title": "Health Promotion Mgt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HHS 366",
+   "title": "Community & Public Health",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "HHS 369",
+   "title": "Youth Coaching",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "HHS 370",
+   "title": "Event Mgt In Health, Rec, Spo",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20313"
+  },
+  {
+   "code": "HHS 400",
+   "title": "Health Marketing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "HHS 409",
+   "title": "Health  Human Behavior",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "HHS 493",
+   "title": "Research Methods In Exs",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20311"
+  },
+  {
+   "code": "HIST 120",
+   "title": "American History To 1865",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "HIST 220",
+   "byuGE": [
+    "The Individual and Society: American Heritage"
+   ],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20304"
+  },
+  {
+   "code": "HIST 121",
+   "title": "American History Since 1865",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "HIST 221",
+   "byuGE": [
+    "The Individual and Society: American Heritage"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HIST 200",
+   "title": "The Historian's Craft",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "HIST 201",
+   "title": "Hist Of Civil To 1500",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "HIST 201",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "HIST 202",
+   "title": "History Of Civil Since 1500",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "HIST 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "HIST 305",
+   "title": "Islam",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20265"
+  },
+  {
+   "code": "HIST 344",
+   "title": "Modern China",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20311"
+  },
+  {
+   "code": "HIST 362",
+   "title": "History Of The Pacific",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20303"
+  },
+  {
+   "code": "HIST 365",
+   "title": "Hawn Hist I-Pre-Western",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20314"
+  },
+  {
+   "code": "HIST 367",
+   "title": "Cultural Hist Of Surfing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20305"
+  },
+  {
+   "code": "HIST 470",
+   "title": "History And Ethics Of Computin",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 404",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "HLTH 135",
+   "title": "Marriage Preg",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "HTM 133",
+   "title": "Intro Htm",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20205",
+   "validThrough": "20274"
+  },
+  {
+   "code": "HTM 150",
+   "title": "Economics Of Global Tourism",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "HTM 200",
+   "title": "Htm Practicum",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20283"
+  },
+  {
+   "code": "HUM 100R",
+   "title": "Critical Inquiry  Engagement",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20314"
+  },
+  {
+   "code": "HUM 151",
+   "title": "The Art Of Seeing & Listening",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "IHUM 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "HUM 251",
+   "title": "The Art Of Reading",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 122",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20313"
+  },
+  {
+   "code": "HUM 302",
+   "title": "Cultures Of Asia",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "HWST 101",
+   "title": "Intro To Hwst",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20305"
+  },
+  {
+   "code": "HWST 265R",
+   "title": "Hawn Material And Literary",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20313"
+  },
+  {
+   "code": "HWST 275",
+   "title": "Mo'olelo:hawaiian Histories",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20305"
+  },
+  {
+   "code": "HWST 285R",
+   "title": "Hawn Material And Literacy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20303"
+  },
+  {
+   "code": "HWST 312",
+   "title": "Malama 'aina-Land Responsiblit",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20314"
+  },
+  {
+   "code": "IDS 318",
+   "title": "Per Fam Fin Mgt",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20304"
+  },
+  {
+   "code": "IPB 121",
+   "title": "Intercultural Peacebuilding",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20311"
+  },
+  {
+   "code": "IPB 211",
+   "title": "Peacebuilding Inthe Restoratio",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "IPB 221",
+   "title": "Establishing Peace",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20291"
+  },
+  {
+   "code": "IPB 231",
+   "title": "Interpersonal Peacebuilding",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SFL 160",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20315"
+  },
+  {
+   "code": "IPB 271",
+   "title": "Mindfulness",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "IPB 287",
+   "title": "Restorative Justice",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20293"
+  },
+  {
+   "code": "IPB 383",
+   "title": "Peace Linguistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "IPB 390R",
+   "title": "Special Topics In Ipb",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20291"
+  },
+  {
+   "code": "IPB 400",
+   "title": "Cultural Mediation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "IPD 121",
+   "title": "Intercultural Peacebuilding",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20273"
+  },
+  {
+   "code": "IS 350",
+   "title": "Database Management Systems",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "C S 452",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "IT 124",
+   "title": "Info Technology Essentials",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "IT 224",
+   "title": "Computer Hardware",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20284"
+  },
+  {
+   "code": "IT 280",
+   "title": "Computer Networking",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20315"
+  },
+  {
+   "code": "JPN 101",
+   "title": "Elem Jpn Conversationgrammar",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20314"
+  },
+  {
+   "code": "JPN 201",
+   "title": "Interm Jpn Conver/grammar",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20294"
+  },
+  {
+   "code": "JPN 202",
+   "title": "Intermediate Japanese Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "JAPAN 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "JPN 301",
+   "title": "Intro To Jpn Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20313"
+  },
+  {
+   "code": "JPN 311",
+   "title": "Adv Intensive Conv. In Jpn",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "LING 210",
+   "title": "Introduction To Linguistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20313"
+  },
+  {
+   "code": "LING 260",
+   "title": "Phonology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "LING 321",
+   "title": "English Syntax",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20275"
+  },
+  {
+   "code": "LING 331",
+   "title": "Sociolinguistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20285"
+  },
+  {
+   "code": "LING 423",
+   "title": "Language Acquision",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20285"
+  },
+  {
+   "code": "MAOR 101",
+   "title": "Elem Maori Conv And Grammar I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MAOR 102",
+   "title": "Elem Maor Conv And Gram Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20301"
+  },
+  {
+   "code": "MAOR 202",
+   "title": "Intermediate Maori Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MAORI 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "MATH 100",
+   "title": "Quantitative Reasoning Prep",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 102",
+   "byuGE": [
+    "Quantitative Reasoning"
+   ],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20284"
+  },
+  {
+   "code": "MATH 101",
+   "title": "Intermediate Algebra",
+   "credits": 3.0,
+   "accepted": false,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20291"
+  },
+  {
+   "code": "MATH 105W",
+   "title": "College Algebra",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "MATH 106",
+   "title": "Math Reason Pro-Solve & App",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20265"
+  },
+  {
+   "code": "MATH 106A",
+   "title": "Math Reasoning Part A",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20111",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MATH 107",
+   "title": "Quantitative Reasoning",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 102",
+   "byuGE": [
+    "Quantitative Reasoning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 110",
+   "title": "College Algebra",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 110",
+   "byuGE": [
+    "Quantitative Reasoning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 111",
+   "title": "Trig & Analytic Geometry",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 111",
+   "byuGE": [
+    "Quantitative Reasoning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 112",
+   "title": "Calculus I",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 112",
+   "byuGE": [
+    "Quantitative Reasoning",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "MATH 119",
+   "title": "Applied Calculus",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 121",
+   "title": "Principles Of Statistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "STAT 121",
+   "byuGE": [
+    "Quantitative Reasoning",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 212",
+   "title": "Calculus I",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 112",
+   "byuGE": [
+    "Quantitative Reasoning",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 213",
+   "title": "Cal/ana Geo Ii",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 113",
+   "byuGE": [
+    "Quantitative Reasoning",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 214",
+   "title": "Multi Variable Calculus",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 314",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 301",
+   "title": "Foundations Math",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 290",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MATH 302",
+   "title": "Foundations Geom",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 362",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 302",
+   "title": "Foundations Geom",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MTHED 362",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 311",
+   "title": "Numerical Method",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 410",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 314",
+   "title": "Multivariable Calculus",
+   "credits": 5.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "MATH 332",
+   "title": "Complex Variable",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 352",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 334",
+   "title": "Diff Equation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 334",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 343",
+   "title": "Elem Linear Alge",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MATH 213",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 372",
+   "title": "Abstract Alg Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20265"
+  },
+  {
+   "code": "MATH 421",
+   "title": "Mathematical Statistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "STAT 240",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "MATH 441",
+   "title": "Adv Calculus",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 442",
+   "title": "Adv Calculus",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MATH 471",
+   "title": "Abstract Algebra I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "MATH 472",
+   "title": "Abstract Algebra Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "MATH 490R",
+   "title": "Mathematics Seminar: Elem No T",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "MUSC 101",
+   "title": "Intro To Music Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MUSIC 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20314"
+  },
+  {
+   "code": "MUSC 102",
+   "title": "World Musc Cultures",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MUSIC 203",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20304"
+  },
+  {
+   "code": "MUSC 103",
+   "title": "Musc Fundamentals",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "MUSIC 101",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20304"
+  },
+  {
+   "code": "MUSC 110R",
+   "title": "Seasider Singers",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20315"
+  },
+  {
+   "code": "MUSC 111",
+   "title": "Music Theory I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 112",
+   "title": "Music Theory Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 112L",
+   "title": "Elem Musicianship Ii Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 159R",
+   "title": "Individual Instruction",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 160R",
+   "title": "Individual Instruction",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 211",
+   "title": "Music Theory Iii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 211L",
+   "title": "Elem Musc Iii Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 225R",
+   "title": "Ho'olkahi Chamber Choir",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 239R",
+   "title": "Salsa Orchestra",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 241R",
+   "title": "Polynesian Drum Ensemble",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20275"
+  },
+  {
+   "code": "MUSC 242R",
+   "title": "Music Ensemble",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20284"
+  },
+  {
+   "code": "MUSC 244R",
+   "title": "World Jazz Orchestra",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 247R",
+   "title": "Studio Orchestra",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20314"
+  },
+  {
+   "code": "MUSC 248R",
+   "title": "Chamber Music",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20314"
+  },
+  {
+   "code": "MUSC 260R",
+   "title": "Indiv Instruc For Sophomore",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 321",
+   "title": "Creative Music Technology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "MUSC 385",
+   "title": "Musc Hist Ii: 1750 To 1900",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 390R",
+   "title": "Special Topics In Music",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20313"
+  },
+  {
+   "code": "MUSC 401",
+   "title": "Careers In Music",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSC 466",
+   "title": "Vocal Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20294"
+  },
+  {
+   "code": "MUSIC 211L",
+   "title": "Elem Musc Iii Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "PAIS 105",
+   "title": "Intro To Pacific Studies",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20314"
+  },
+  {
+   "code": "PAIS 200",
+   "title": "Place, Purpose  Positionality",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "PAIS 250",
+   "title": "Poly Dance And Perform",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20275"
+  },
+  {
+   "code": "PAIS 340",
+   "title": "Anti-Racism/belonging",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "PHSC 100",
+   "title": "Principles Physical Sci",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHY S 100",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 100",
+   "title": "Conceptual Physics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHY S 100",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20255",
+   "validThrough": "20311"
+  },
+  {
+   "code": "PHYS 105",
+   "title": "College Physics I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 105",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 105L",
+   "title": "College Physics I Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 107",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 106",
+   "title": "College Physics Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 106",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 106L",
+   "title": "College Physics Ii Lab",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 108",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 121",
+   "title": "General Physics I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 220",
+   "title": "General Physics 2",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 220",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PHYS 221",
+   "title": "General Physics Iii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PHSCS 123",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PMGT 190",
+   "title": "Crisis Management",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PMGT 300",
+   "title": "Public Policy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20305"
+  },
+  {
+   "code": "PMGT 360",
+   "title": "Disaster Management",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20315"
+  },
+  {
+   "code": "POSC 101",
+   "title": "Intro To Politics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20313"
+  },
+  {
+   "code": "POSC 110",
+   "title": "The Us Political System",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "POLI 110",
+   "byuGE": [
+    "The Individual and Society: American Heritage",
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "POSC 170",
+   "title": "International Relations",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "POSC 190",
+   "title": "Foundations Critical Thinking",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20291"
+  },
+  {
+   "code": "POSC 202",
+   "title": "Hist Of Pol Philosophy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "POLI 202",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20273"
+  },
+  {
+   "code": "POSC 220",
+   "title": "Historical Systems Of Power",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20205",
+   "validThrough": "20274"
+  },
+  {
+   "code": "POSC 230",
+   "title": "Fund. Of Good Governance",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "POSC 280",
+   "title": "Professionlism Pol Envirnmt",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20313"
+  },
+  {
+   "code": "POSC 300",
+   "title": "Pol Inquiry And Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "POLI 200",
+   "byuGE": [
+    "Adv Written & Oral Communication"
+   ],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20271"
+  },
+  {
+   "code": "POSC 304",
+   "title": "Quantitative Pol Research",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "POSC 322",
+   "title": "Oceanic Govs And Politics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20295"
+  },
+  {
+   "code": "POSC 331",
+   "title": "Public Policy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20294"
+  },
+  {
+   "code": "POSC 335",
+   "title": "Issues Of Terrorism",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20295"
+  },
+  {
+   "code": "POSC 350",
+   "title": "International Law",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20294"
+  },
+  {
+   "code": "POSC 352",
+   "title": "Ethics And Legal Environment",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20313"
+  },
+  {
+   "code": "POSC 354",
+   "title": "Legal Research And Writing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "POSC 356",
+   "title": "Int'nl Legal Draft. And Trans",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20313"
+  },
+  {
+   "code": "POSC 384",
+   "title": "The Un And Intergov'tl Org",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "POSC 386",
+   "title": "Regionalism And Diplomacy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "POSC 392R",
+   "title": "Field Study",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "POSC 410",
+   "title": "Contitution Of The U.s.",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20294"
+  },
+  {
+   "code": "POSC 470",
+   "title": "Intn'l Relations Theory",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20304"
+  },
+  {
+   "code": "POSC 495R",
+   "title": "Independent Study",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20295"
+  },
+  {
+   "code": "PSYC 111",
+   "title": "General Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PSYCH 111",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20241",
+   "validThrough": "20304"
+  },
+  {
+   "code": "PSYC 190",
+   "title": "Navigating Psychology",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "PSYC 205",
+   "title": "Applied Social Statistics",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PSYCH 308",
+   "byuGE": [
+    "Quantitative Reasoning",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20301"
+  },
+  {
+   "code": "PSYC 210",
+   "title": "Developmental Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "PSYCH 220",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20314"
+  },
+  {
+   "code": "PSYC 306",
+   "title": "Quantitative Research Methods",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "PSYC 321",
+   "title": "Organizational Behavior",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20205",
+   "validThrough": "20274"
+  },
+  {
+   "code": "PSYC 340",
+   "title": "Community Mental Health",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20251",
+   "validThrough": "20304"
+  },
+  {
+   "code": "PSYC 350",
+   "title": "Social Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 231R",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20255",
+   "validThrough": "20315"
+  },
+  {
+   "code": "PSYC 365",
+   "title": "Motivation",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20291"
+  },
+  {
+   "code": "PSYC 380",
+   "title": "Biopsychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "PSYC 381",
+   "title": "Drugs And Behavior",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20201",
+   "validThrough": "20291"
+  },
+  {
+   "code": "PSYC 385",
+   "title": "Biopsychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20211",
+   "validThrough": "20273"
+  },
+  {
+   "code": "PSYC 390R",
+   "title": "Special Topics In Psyc",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20284"
+  },
+  {
+   "code": "PSYC 399R",
+   "title": "Internship In Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20284"
+  },
+  {
+   "code": "PSYC 402",
+   "title": "Edu And Instruct Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "PSYC 440",
+   "title": "Abnormal Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20284"
+  },
+  {
+   "code": "PSYCH 210",
+   "title": "Developmental Psychology",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "REL 121",
+   "title": "Book Of Mormon I",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 121",
+   "byuGE": [],
+   "byuReligion": [
+    "Tchgs & Doctrine of Book of Mormon",
+    "BYU religion hours"
+   ],
+   "validFrom": "20255",
+   "validThrough": "20315"
+  },
+  {
+   "code": "REL 122",
+   "title": "Book Of Mormon Ii",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 122",
+   "byuGE": [],
+   "byuReligion": [
+    "Tchgs & Doctrine of Book of Mormon",
+    "BYU religion hours"
+   ],
+   "validFrom": "20241",
+   "validThrough": "20314"
+  },
+  {
+   "code": "REL 200",
+   "title": "The Eternal Family",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL C 200",
+   "byuGE": [],
+   "byuReligion": [
+    "The Eternal Family",
+    "BYU religion hours"
+   ],
+   "validFrom": "20241",
+   "validThrough": "20304"
+  },
+  {
+   "code": "REL 212",
+   "title": "New Testament Ii",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 212",
+   "byuGE": [],
+   "byuReligion": [
+    "BYU religion hours"
+   ],
+   "validFrom": "20243",
+   "validThrough": "20294"
+  },
+  {
+   "code": "REL 225",
+   "title": "Foundations Of The Restoration",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL C 225",
+   "byuGE": [],
+   "byuReligion": [
+    "Foundations of the Restoration",
+    "BYU religion hours"
+   ],
+   "validFrom": "20243",
+   "validThrough": "20303"
+  },
+  {
+   "code": "REL 250",
+   "title": "Jesus Christ And The Gospel",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 250",
+   "byuGE": [],
+   "byuReligion": [
+    "Christ and the Everlasting Gospel",
+    "BYU religion hours"
+   ],
+   "validFrom": "20251",
+   "validThrough": "20303"
+  },
+  {
+   "code": "REL 261",
+   "title": "Family History Genealogy",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20233",
+   "validThrough": "20301"
+  },
+  {
+   "code": "REL 275",
+   "title": "Book Of Mormon Doctrine",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 275",
+   "byuGE": [],
+   "byuReligion": [
+    "Tchgs & Doctrine of Book of Mormon",
+    "BYU religion hours"
+   ],
+   "validFrom": "20225",
+   "validThrough": "20303"
+  },
+  {
+   "code": "REL 301",
+   "title": "Old Testament",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 301",
+   "byuGE": [],
+   "byuReligion": [
+    "BYU religion hours"
+   ],
+   "validFrom": "20215",
+   "validThrough": "20274"
+  },
+  {
+   "code": "REL 302",
+   "title": "Old Testament Ii",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 302",
+   "byuGE": [],
+   "byuReligion": [
+    "BYU religion hours"
+   ],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "REL 304",
+   "title": "Writings Of Isaiah",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20255",
+   "validThrough": "20313"
+  },
+  {
+   "code": "REL 327",
+   "title": "Pearl Of Great Price",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL A 327",
+   "byuGE": [],
+   "byuReligion": [
+    "BYU religion hours"
+   ],
+   "validFrom": "20213",
+   "validThrough": "20274"
+  },
+  {
+   "code": "REL 333",
+   "title": "Teachings Living Prophets",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL C 333",
+   "byuGE": [],
+   "byuReligion": [
+    "The Eternal Family",
+    "BYU religion hours"
+   ],
+   "validFrom": "20245",
+   "validThrough": "20314"
+  },
+  {
+   "code": "REL 351",
+   "title": "The Gospel And World Religions",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": "REL C 351",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [
+    "BYU religion hours"
+   ],
+   "validFrom": "20235",
+   "validThrough": "20293"
+  },
+  {
+   "code": "REL 354",
+   "title": "Women In Scripture",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20311"
+  },
+  {
+   "code": "REL 390R",
+   "title": "Special Topics",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20305"
+  },
+  {
+   "code": "REL 471",
+   "title": "Fund Of Gospel Teaching",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20273"
+  },
+  {
+   "code": "REL 480",
+   "title": "Church Org & Lead",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20185",
+   "validThrough": "20265"
+  },
+  {
+   "code": "SAMN 101",
+   "title": "Elem Samn Conv. And Grammar I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20245",
+   "validThrough": "20311"
+  },
+  {
+   "code": "SAMN 102",
+   "title": "Elem Samn Conv And Grammar Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20304"
+  },
+  {
+   "code": "SAMN 202",
+   "title": "Intermediate Samoan Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SAMOA 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "SAMN 301",
+   "title": "Samoan Oral Tradition",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SCED 401",
+   "title": "Multi Rdg Content Area",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20285"
+  },
+  {
+   "code": "SCED 430",
+   "title": "Classrm Mngmt In Sced Contxts",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20285"
+  },
+  {
+   "code": "SCED 491",
+   "title": "Observation And Practicum",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20285"
+  },
+  {
+   "code": "SCED 492",
+   "title": "Student Teaching",
+   "credits": 12.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20285"
+  },
+  {
+   "code": "SCI 201",
+   "title": "Scientific Inquiry R Stud Lead",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SCI 99",
+   "title": "Successful Practices Sci",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20304"
+  },
+  {
+   "code": "SOCW 150",
+   "title": "Intro To Social Welfare And Sw",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SOC W 200",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SOCW 160",
+   "title": "Intro To Soc. Welfare And Sw",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SOC W 200",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "SOCW 359",
+   "title": "Human Behavior Environ Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SOCW 362",
+   "title": "Sw Prac With Individuals",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20315"
+  },
+  {
+   "code": "SOCW 364",
+   "title": "Sw Prac Families And Groups",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SOCW 366",
+   "title": "Social Welfare Policy",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SOCW 368",
+   "title": "Social Wel. In Asia And Pacif",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SOCW 390R",
+   "title": "Special Topics In Social Work",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SOCW 462",
+   "title": "Sw Prac Organ And Comm",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SOCW 463",
+   "title": "Child Welfare",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SOCW 468",
+   "title": "Community Mental Health",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SOCW 469",
+   "title": "Ageing: A Global Concern",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 140",
+   "byuGE": [
+    "Global and Cultural Awareness"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "SOCW 470",
+   "title": "Sw With Substance Abusers",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SOCW 474",
+   "title": "School Social Work",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SPAN 101",
+   "title": "Elem Span Conv And Grammar I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 101",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "SPAN 102",
+   "title": "Elem Span Conv And Gram Ii",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 102",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "SPAN 201",
+   "title": "Intm Span",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 105",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "SPAN 202",
+   "title": "Intermediate Spanish Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 205",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  },
+  {
+   "code": "SPAN 321",
+   "title": "Adv Gram 7 Comp In Span",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 321",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20295"
+  },
+  {
+   "code": "SPAN 393",
+   "title": "Business Spanish",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20253",
+   "validThrough": "20313"
+  },
+  {
+   "code": "SPAN 441",
+   "title": "Survey Of Spanish Literature",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "SPAN 341",
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20313"
+  },
+  {
+   "code": "SPAN 451",
+   "title": "Survey Of Latin-American Lit",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20304"
+  },
+  {
+   "code": "SPED 300",
+   "title": "Edu. Of Exceptional Students",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20314"
+  },
+  {
+   "code": "SSAC 115",
+   "title": "Beginning Bowling",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "SSAC 131",
+   "title": "Beginning Table Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SSAC 132",
+   "title": "Intermediate Table Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SSAC 133",
+   "title": "Beginning Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "SSAC 134",
+   "title": "Intermediate Tennis",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SSAC 136",
+   "title": "Badminton",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SSAC 140",
+   "title": "Beginning Basketball",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "SSAC 141",
+   "title": "Intermediate Basketball",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20293"
+  },
+  {
+   "code": "SSAC 142",
+   "title": "Flag Football",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "SSAC 144",
+   "title": "Beginning Volleyball",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20311"
+  },
+  {
+   "code": "SSAC 146",
+   "title": "Beginning Soccer",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20291"
+  },
+  {
+   "code": "SSAC 150",
+   "title": "Touch Rugby",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SSAC 152",
+   "title": "Self-Defense",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20273"
+  },
+  {
+   "code": "SSAC 158",
+   "title": "Swimming For Non-Swimmers",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20304"
+  },
+  {
+   "code": "SSAC 160",
+   "title": "Beginning Swimming",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20274"
+  },
+  {
+   "code": "SSAC 161",
+   "title": "Intermediate Swimming",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SSAC 164",
+   "title": "Life Saving",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "SSAC 167",
+   "title": "Beginning Surf",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "SSAC 174R",
+   "title": "Jogging",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "SSAC 178R",
+   "title": "Beginning Weight Training",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SSAC 180",
+   "title": "Beg Social & Ballroom Dance",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "SSAC 183",
+   "title": "Beginning Hula",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SSAC 185",
+   "title": "Folk Dance Of The Pacific",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SSAC 186",
+   "title": "Modern Dance",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "SSAC 187R",
+   "title": "Beginning Weight Training",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20284"
+  },
+  {
+   "code": "SSAC 192",
+   "title": "Outing Activities",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20275"
+  },
+  {
+   "code": "SSAC 288",
+   "title": "Interme Dance For Thea",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SSAC 289R",
+   "title": "Advanced Dance",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20271"
+  },
+  {
+   "code": "SSC 152",
+   "title": "Self-Defense",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "STDEV 100",
+   "title": "Student Development",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20301"
+  },
+  {
+   "code": "STDEV 100R",
+   "title": "Holokai Foundations",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20235",
+   "validThrough": "20304"
+  },
+  {
+   "code": "STDEV 101R",
+   "title": "Intro To University Life",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20281"
+  },
+  {
+   "code": "STDEV 252",
+   "title": "Empowerment Self Defense",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20283"
+  },
+  {
+   "code": "STDEV 358R",
+   "title": "Stud Leadership Dev",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20291"
+  },
+  {
+   "code": "STDEV 385R",
+   "title": "Stud Leadership Dev",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20221",
+   "validThrough": "20274"
+  },
+  {
+   "code": "STDEV 390R",
+   "title": "Topics In Stdev",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20295"
+  },
+  {
+   "code": "TESOL 199R",
+   "title": "Service Leadership Intern",
+   "credits": 1.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20213",
+   "validThrough": "20281"
+  },
+  {
+   "code": "TESOL 324",
+   "title": "Teaching Listening",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "TESOL 328",
+   "title": "Teaching Reading",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20281"
+  },
+  {
+   "code": "TESOL 329",
+   "title": "Teaching Writing",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20273"
+  },
+  {
+   "code": "TESOL 330",
+   "title": "English To Young Learners",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20285"
+  },
+  {
+   "code": "TESOL 375",
+   "title": "Observation In Tesol",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "TESOL 400",
+   "title": "Second Lang Test And Research",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20225",
+   "validThrough": "20281"
+  },
+  {
+   "code": "TESOL 405",
+   "title": "Tech Asst Lang Instruction",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20285"
+  },
+  {
+   "code": "TESOL 425",
+   "title": "Teaching Vocabulary",
+   "credits": 2.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20215",
+   "validThrough": "20273"
+  },
+  {
+   "code": "THEA 115",
+   "title": "Introduction To Theatre",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20261",
+   "validThrough": "20313"
+  },
+  {
+   "code": "THEA 123",
+   "title": "Acting I",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "G E 121",
+   "byuGE": [
+    "Arts, Letters and Sciences"
+   ],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20294"
+  },
+  {
+   "code": "THEA 199R",
+   "title": "Service Leadership Intern",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20314"
+  },
+  {
+   "code": "THEA 221",
+   "title": "Voice, Speech And Movement",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20231",
+   "validThrough": "20284"
+  },
+  {
+   "code": "THEA 260R",
+   "title": "Theatre Workshop",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20243",
+   "validThrough": "20301"
+  },
+  {
+   "code": "THEA 285R",
+   "title": "Rehearsal And Performance",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20263",
+   "validThrough": "20314"
+  },
+  {
+   "code": "THEA 361",
+   "title": "Directing",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20223",
+   "validThrough": "20294"
+  },
+  {
+   "code": "TONG 101",
+   "title": "Elem Tong Convers  Grammar I",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20205",
+   "validThrough": "20315"
+  },
+  {
+   "code": "TONG 201",
+   "title": "Inter Tong Convers & Grammar",
+   "credits": 4.0,
+   "accepted": true,
+   "byuEquivalent": null,
+   "byuGE": [],
+   "byuReligion": [],
+   "validFrom": "20185",
+   "validThrough": "20271"
+  },
+  {
+   "code": "TONG 202",
+   "title": "Intermediate Tongan Ii",
+   "credits": 3.0,
+   "accepted": true,
+   "byuEquivalent": "TONGA 202",
+   "byuGE": [
+    "Global and Cultural Awareness",
+    "Languages of Learning"
+   ],
+   "byuReligion": [],
+   "validFrom": "19001",
+   "validThrough": "20303"
+  }
+ ]
+}
