@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Advisor · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Ask the Advisor</h1>
+      <p class="intro">Ask a question, copy it with your plan, and paste it into a free AI chat.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="ask.html" aria-current="page">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="load-error" hidden>
+      <h2>Couldn't load the advisor data</h2>
+      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+    </section>
+
+    <div id="ask" hidden>
+      <section class="card" aria-labelledby="question-heading">
+        <h2 id="question-heading">1. Your question</h2>
+        <div class="field">
+          <label for="question">What do you want to know?</label>
+          <textarea id="question" rows="3" aria-describedby="question-hint"></textarea>
+          <p class="hint" id="question-hint">Or tap an example:</p>
+          <div class="examples" id="examples"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="share-heading">
+        <h2 id="share-heading">2. What to share</h2>
+        <fieldset class="field">
+          <legend class="visually-hidden">Information to include</legend>
+          <div class="checks" id="share"></div>
+        </fieldset>
+        <p class="hint">Your name is never included. Nothing is sent anywhere until you paste it yourself.</p>
+        <div id="setup-note"></div>
+      </section>
+
+      <section class="card" aria-labelledby="copy-heading">
+        <h2 id="copy-heading">3. Copy and paste into an AI chat</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copy">Copy for AI</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <p>Then open a free AI chat, paste, and send:</p>
+        <ul class="ai-links">
+          <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
+          <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
+          <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
+        </ul>
+        <div class="field preview-field">
+          <label for="preview">What will be copied</label>
+          <textarea id="preview" rows="14" readonly aria-describedby="preview-hint"></textarea>
+          <p class="hint" id="preview-hint">Read it before you paste. It includes rules that tell the AI not to guess.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">Before you trust an answer</h2>
+        <ul>
+          <li>AI chats can be wrong, even with these rules. Official catalogs and BYU's transfer records decide what counts.</li>
+          <li>Confirm anything important with your BYU–Hawaii academic advisor or BYU Marriott advisement before you act on it.</li>
+          <li>The AI chat is run by another company under its own privacy terms. Don't add private details like your student ID.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer-engine.js"></script>
+  <script src="career-engine.js"></script>
+  <script src="ask.js"></script>
+</body>
+</html>

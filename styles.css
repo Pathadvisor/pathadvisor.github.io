@@ -126,7 +126,7 @@ label {
 }
 fieldset label { font-weight: 400; color: var(--color-muted); }
 
-input, select {
+input, select, textarea {
   width: 100%;
   min-height: var(--tap);
   padding: 10px 12px;
@@ -136,7 +136,8 @@ input, select {
   border: 1.5px solid var(--color-border);
   border-radius: 8px;
 }
-input:focus, select:focus { border-color: var(--color-primary); }
+input:focus, select:focus, textarea:focus { border-color: var(--color-primary); }
+textarea { resize: vertical; line-height: 1.5; }
 input[aria-invalid="true"] { border-color: var(--color-error); }
 
 .hint {
@@ -344,6 +345,15 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 .step-source { margin: 6px 0 0; font-size: 0.875rem; color: var(--color-muted); }
 .step-source a { color: var(--color-primary); }
 .badge.tip { background: #f0ecf7; color: #5a3d8a; font-size: 0.8125rem; }
+
+/* ---- Ask the advisor ---- */
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.examples .btn { font-weight: 500; text-align: left; }
+#preview { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; background: var(--color-bg); }
+.ai-links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ai-links a { color: var(--color-primary); font-weight: 600; }
+.preview-field { margin-top: 20px; }
+.copy-status { font-weight: 600; color: var(--color-primary); margin: 8px 0 0; min-height: 1.5em; }
 
 /* ---- Very narrow phones: stack paired fields ---- */
 @media (max-width: 360px) {

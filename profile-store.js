@@ -73,7 +73,17 @@ const AdvisorProfile = (() => {
       .reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
   }
 
-  return { STORAGE_KEY, load, save, creditsCompleted };
+  // The BYU Marriott program that matches the student's major and concentration.
+  function defaultProgram(profile) {
+    if (profile.major === 'Accounting') return 'Accounting';
+    return { Finance: 'Finance', Marketing: 'Marketing', 'Supply Chain Management': 'Global Supply Chain Management' }[profile.concentration]
+      || 'Business Management';
+  }
+
+  // The program the student picked on the Transfer Check, or the matching one.
+  const byuProgram = (profile) => profile.transferSettings.byuProgram || defaultProgram(profile);
+
+  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram };
 })();
 
 window.AdvisorProfile = AdvisorProfile;
