@@ -1,0 +1,125 @@
+{
+  "_about": {
+    "description": "Facts and tips for the Career Timeline. Items with type 'official' come from the source page linked in each item. Items with type 'tip' are general career advice, not official requirements, and are always labeled 'General tip' in the app.",
+    "retrieved": "2026-12-13",
+    "placeholders": "{goal} = the student's career goal; {program} = their BYU program; {year}, {term}, {date}, {courses} are filled in by career.js."
+  },
+
+  "sources": {
+    "byuhCareerServices": "https://career.byuh.edu/",
+    "byuhInternships": "https://career.byuh.edu/internships",
+    "byuhCareerConnect": "https://career.byuh.edu/career-connect",
+    "byuhAccounting": "https://bg.byuh.edu/accounting/",
+    "marriottApplication": "https://marriott.byu.edu/advisement/applying/application-information/",
+    "marriottPrerequisites": "https://marriott.byu.edu/advisement/applying/prerequisites/",
+    "accountancyAdmission": "https://marriott.byu.edu/acc/admissions/bs-acc/admission-criteria/",
+    "accountingFlowchart": "https://marriott.byu.edu/wp-content/uploads/Acc_Flowchart_2025_web.pdf",
+    "financeFlowchart": "https://marriott.byu.edu/wp-content/uploads/Fin_Flowchart_2025_web.pdf"
+  },
+
+  "byuhInternship": {
+    "minCredits": 60,
+    "minFieldCredits": 8,
+    "minGPA": 2.0,
+    "registerBy": "the course add deadline, typically the second Friday of the semester",
+    "source": "byuhInternships"
+  },
+
+  "marriott": {
+    "applicationOpens": { "month": 3, "day": 1 },
+    "deadline": "the last business day of June at 4:30 p.m. MDT",
+    "maxCreditsToApply": 90,
+    "source": "marriottApplication",
+    "programs": {
+      "Accounting": {
+        "earlyAdmissionMay": true,
+        "resumeRequired": false,
+        "core": "The Accounting Junior Core is taken in the fall and winter of your junior year, after admission.",
+        "recommendedBeforeProgram": ["ECON 110", "FIN 201", "M COM 320"],
+        "internship": "afterCore",
+        "masters": "Students interested in the integrated master's program (MAcc) apply while completing the accounting junior core.",
+        "flowchart": "accountingFlowchart"
+      },
+      "Finance": {
+        "resumeRequired": true,
+        "core": "The Finance Core starts in the fall of your junior year, after admission (FIN 326 and FIN 400).",
+        "recruitingPrepWinter": "FIN 180 Finance Recruitment Preparation (Winter, 0.5 credits, not required) is listed with the Finance prerequisites.",
+        "internship": "afterJuniorYear",
+        "flowchart": "financeFlowchart"
+      },
+      "default": {
+        "resumeRequired": true,
+        "flowchart": "marriottApplication"
+      }
+    }
+  },
+
+  "items": [
+    { "id": "peer-counselor", "when": "now", "category": "Résumé", "type": "official", "source": "byuhCareerServices",
+      "title": "Meet your Career Services peer counselor",
+      "text": "BYU–Hawaii Career Services helps with résumés and cover letters, internship information, career planning, mock interviews and professional headshots. Schedule with your assigned peer counselor from the Career Services homepage." },
+    { "id": "handshake", "when": "now", "category": "Internships", "type": "official", "source": "byuhInternships",
+      "title": "Set up Handshake",
+      "text": "BYU–Hawaii Career Services points students to Handshake to search for internships." },
+    { "id": "pas", "when": "now", "majors": ["Accounting"], "category": "Clubs", "type": "official", "source": "byuhAccounting",
+      "title": "Join the Professional Accounting Society",
+      "text": "BYU–Hawaii's Professional Accounting Society connects current accounting students and alumni through real-world events and networking." },
+    { "id": "ohana", "when": "now", "category": "Networking", "type": "official", "source": "byuhInternships",
+      "title": "Connect with alumni on the Ohana Network",
+      "text": "Career Services points students to the Ohana Network to connect with BYU–Hawaii alumni." },
+    { "id": "career-connect", "when": "now", "category": "Networking", "type": "official", "source": "byuhCareerConnect",
+      "title": "Watch for Career Connect",
+      "text": "Career Connect (formerly the Asia-Pacific Career Conference) is BYU–Hawaii's multi-day career fair, networking and interview event. Dates change each year: check Career Services." },
+
+    { "id": "tip-accomplishments", "when": "now", "category": "Résumé", "type": "tip",
+      "title": "Start an accomplishments list",
+      "text": "Each semester, write down projects, jobs, leadership and results (with numbers when you can). It makes résumés and application essays much easier later." },
+    { "id": "tip-linkedin", "when": "now", "category": "Networking", "type": "tip",
+      "title": "Build a simple LinkedIn profile",
+      "text": "Add a clear photo, your school and major, and your goal ({goal}). Many recruiters and alumni look you up there." },
+    { "id": "tip-informational", "when": "now", "category": "Networking", "type": "tip",
+      "title": "Talk to people doing what you want to do",
+      "text": "Ask two or three people working in {goal} for a 15-minute conversation about their path. Alumni are a good place to start." },
+    { "id": "tip-professors", "when": "now", "category": "Networking", "type": "tip",
+      "title": "Get to know a few professors",
+      "text": "Visit office hours in your major classes. Professors often know about internships and can write recommendations." },
+
+    { "id": "internship-eligible", "when": "internshipEligible", "category": "Internships", "type": "official", "source": "byuhInternships",
+      "title": "You can do a BYU–Hawaii internship",
+      "text": "Students can do an internship after completing at least 60 total credits (including 8 in their field) with a minimum 2.0 GPA the semester before. Register it by {registerBy}." },
+    { "id": "tip-internship-search", "when": "internshipEligibleBefore", "category": "Internships", "type": "tip",
+      "title": "Start your internship search a semester ahead",
+      "text": "Many employers fill internships months in advance. Search Handshake and ask Career Services about timing in {goal}." },
+
+    { "id": "transfer", "when": "transfer", "category": "Classes", "type": "official", "source": "marriottPrerequisites",
+      "title": "Start at BYU",
+      "text": "Take the BYU Marriott prerequisites that must be taken at BYU: {courses}." },
+    { "id": "fin-180", "when": "winterBeforeApplication", "programs": ["Finance"], "category": "Internships", "type": "official", "source": "financeFlowchart",
+      "title": "Consider FIN 180 Finance Recruitment Preparation",
+      "text": "{recruitingPrepWinter}" },
+    { "id": "application-opens", "when": "applicationOpens", "category": "Application", "type": "official", "source": "marriottApplication",
+      "title": "BYU Marriott applications open",
+      "text": "Apply to {program}. All three prerequisites must be finished, graded and on your BYU transcript by the deadline." },
+    { "id": "early-admission", "when": "may", "programs": ["Accounting"], "category": "Application", "type": "official", "source": "accountancyAdmission",
+      "title": "Possible early admission",
+      "text": "The School of Accountancy reviews applications as they arrive. Exceptional applicants may be admitted early in May; most are reviewed after the June deadline." },
+    { "id": "tip-resume-polish", "when": "beforeApplication", "category": "Résumé", "type": "tip",
+      "title": "Polish your résumé and essays",
+      "text": "{resumeNote} Ask a peer counselor or the BYU Marriott résumé guide for feedback before you submit." },
+    { "id": "application-deadline", "when": "applicationDeadline", "category": "Application", "type": "official", "source": "marriottApplication",
+      "title": "BYU Marriott application deadline",
+      "text": "Applications are due {deadline}. Apply before reaching 90 credit hours (or meet with an advisor first)." },
+    { "id": "core", "when": "coreStart", "category": "Classes", "type": "official", "source": "programFlowchart",
+      "title": "Start your program",
+      "text": "{core}" },
+    { "id": "masters", "when": "coreStart", "programs": ["Accounting"], "category": "Application", "type": "official", "source": "accountingFlowchart",
+      "title": "Decide about the MAcc",
+      "text": "{masters}" },
+    { "id": "internship", "when": "internship", "category": "Internships", "type": "official", "source": "programFlowchart",
+      "title": "Internship",
+      "text": "{internshipText}" },
+    { "id": "tip-recruiting", "when": "coreStart", "category": "Internships", "type": "tip",
+      "title": "Ask about recruiting dates early",
+      "text": "Internship and full-time recruiting dates differ by firm and field. Ask the BYU Marriott career and advisement staff when employers in {goal} recruit." }
+  ]
+}

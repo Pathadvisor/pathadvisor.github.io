@@ -16,6 +16,9 @@ Files:
   class, from BYU's Transfer Equivalency Search (transfer check).
 - `byu-marriott-prerequisites.json`: BYU Marriott admission prerequisites and
   transfer rules (transfer check).
+- `career-timeline.json`: official career, internship and BYU Marriott
+  application facts with sources, plus general tips marked `"type": "tip"`
+  (career timeline).
 
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).

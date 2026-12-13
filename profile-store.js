@@ -18,6 +18,7 @@ const AdvisorProfile = (() => {
       major: '',                      // 'Accounting' | 'Business Management'
       concentration: '',              // Business Management only: 'Finance' | 'Marketing' | 'Supply Chain Management'
       transferSchool: 'BYU Provo',
+      transferTerm: '',               // first semester at BYU, e.g. 'F-2027' (W, SP, SU, F) or '' if not sure
       careerGoal: '',
       graduation: { month: '', year: '' },  // month is '1'–'12'
       classesTaken: [],               // list of { id, code, name, credits, grade, semester }

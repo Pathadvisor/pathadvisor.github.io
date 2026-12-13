@@ -25,6 +25,20 @@ for (let y = thisYear - 1; y <= thisYear + 8; y++) {
   $('gradYear').add(new Option(String(y), String(y)));
 }
 
+// Fill the "First semester at BYU" dropdown with the next few years of
+// BYU semesters and terms (Winter, Spring, Summer, Fall).
+// Only semesters that haven't started yet are listed, plus an older saved choice.
+const BYU_TERMS = [['W', 'Winter', 1], ['SP', 'Spring', 5], ['SU', 'Summer', 7], ['F', 'Fall', 9]];
+const thisMonth = new Date().getMonth() + 1;
+for (let y = thisYear; y <= thisYear + 5; y++) {
+  BYU_TERMS.forEach(([code, name, month]) => {
+    const value = `${code}-${y}`;
+    if (y > thisYear || month > thisMonth || value === profile.transferTerm) {
+      $('transferTerm').add(new Option(`${name} ${y}`, value));
+    }
+  });
+}
+
 // Put saved answers back into the form.
 function fillProfileForm() {
   $('name').value = profile.name;
@@ -33,6 +47,7 @@ function fillProfileForm() {
   $('concentration').value = profile.concentration;
   showConcentration();
   $('transferSchool').value = profile.transferSchool;
+  $('transferTerm').value = profile.transferTerm;
   $('careerGoal').value = profile.careerGoal;
   $('gradMonth').value = profile.graduation.month;
   $('gradYear').value = profile.graduation.year;
@@ -68,6 +83,7 @@ profileForm.addEventListener('input', () => {
   // Only Business Management has concentrations.
   profile.concentration = profile.major === 'Business Management' ? $('concentration').value : '';
   profile.transferSchool = $('transferSchool').value.trim();
+  profile.transferTerm = $('transferTerm').value;
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
   persist();
