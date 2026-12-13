@@ -169,3 +169,44 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
 
   return { check, takenItems, plannedItems, prereqStatus, termLabel };
 }
+
+
+/* ---------------------------------------------------------
+   How much a BYU–Hawaii class is worth at BYU (for the planner)
+   Used to put classes that count at BYU first for students who
+   transfer. Based only on BYU's own records:
+     3 = counts as a BYU Marriott prerequisite for the student's program
+     2 = counts as a specific BYU course
+     1 = elective credit only, or a religion elective still to choose
+     0 = not evaluated, not accepted, or outside BYU's dates
+   Use: createPlanner(profile, data, { transferValue: transferValue(profile, { equivalencies, marriott }) })
+   --------------------------------------------------------- */
+
+function transferValue(profile, { equivalencies, marriott }) {
+  const records = createTransferCheck(profile, { equivalencies, marriott, planner: null });
+
+  // BYU courses that are prerequisites for the student's program (and can be
+  // transferred). Worked out again if the student switches program.
+  let cachedFor = null;
+  let prereqs = new Set();
+  function programPrereqs() {
+    const name = AdvisorProfile.byuProgram(profile);
+    if (name !== cachedFor) {
+      const program = marriott.programs[name];
+      const lines = program ? [...program.required, ...(program.chooseCredits ? program.chooseCredits.from : [])] : [];
+      prereqs = new Set(lines
+        .flatMap((line) => line.split(' or ').flatMap((option) => option.split(' and ')))
+        .filter((c) => !marriott.nonTransferable.includes(c))
+        .map(normCode));
+      cachedFor = name;
+    }
+    return prereqs;
+  }
+
+  return (need) => {
+    if (need.placeholder) return 1;
+    const r = records.check(need.code);
+    if (r.status === 'counts') return programPrereqs().has(normCode(r.byu)) ? 3 : 2;
+    return r.status === 'maybe' && r.headline === 'Elective credit only' ? 1 : 0;
+  };
+}

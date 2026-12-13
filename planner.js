@@ -44,7 +44,7 @@ function render() {
   }
   if (leftAtTransfer.length) {
     alerts.append(notice('',
-      `Your plan stops before ${transfer.label}, when you start at BYU. These ${leftAtTransfer.length} BYU–Hawaii requirements don't fit before then. At BYU you'll meet requirements under BYU's rules instead, so check with BYU advisement:`,
+      `Your plan stops before ${transfer.label}, when you start at BYU, and puts classes that count at BYU first (based on BYU's transfer records). These ${leftAtTransfer.length} BYU–Hawaii requirements don't fit before then. At BYU you'll meet requirements under BYU's rules instead, so check with BYU advisement:`,
       leftAtTransfer.map((n) => `${n.code} · ${n.title}`)));
   }
   if (unplaced.length) {
@@ -189,11 +189,18 @@ function showSetup(message) {
   $('planner').hidden = true;
 }
 
-fetch(DATA_URL)
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((json) => {
+const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
+
+// BYU's transfer records are loaded too, so students who transfer get the
+// classes that count at BYU first (the same plan the other pages show).
+Promise.all([
+  getJSON(DATA_URL),
+  getJSON('data/byu-transfer-equivalencies.json'),
+  getJSON('data/byu-marriott-prerequisites.json')
+])
+  .then(([json, equivalencies, marriott]) => {
     data = json;
-    planner = createPlanner(profile, data);
+    planner = createPlanner(profile, data, { transferValue: transferValue(profile, { equivalencies, marriott }) });
     if (!data.majors[profile.major]) {
       showSetup('Pick your major on the Goals Profile, then come back here to see your plan. Add the classes you\'ve already taken there too, so they\'re left out of the plan.');
       return;
