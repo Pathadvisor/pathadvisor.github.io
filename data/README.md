@@ -10,5 +10,12 @@ Rules for this folder:
 - Any made-up example data must be clearly labeled as SAMPLE DATA, both in the
   file name (for example `sample-courses.json`) and inside the file.
 
+Files:
+- `byuh-requirements.json`: BYU–Hawaii degree requirements (semester planner).
+- `byu-transfer-equivalencies.json`: how BYU (Provo) counts each BYU–Hawaii
+  class, from BYU's Transfer Equivalency Search (transfer check).
+- `byu-marriott-prerequisites.json`: BYU Marriott admission prerequisites and
+  transfer rules (transfer check).
+
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).

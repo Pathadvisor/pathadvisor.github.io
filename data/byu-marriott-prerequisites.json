@@ -1,0 +1,104 @@
+{
+  "_about": {
+    "description": "BYU Marriott School of Business admission prerequisites and transfer rules. Copied from BYU Marriott's official advisement pages. Not sample data.",
+    "retrieved": "2026-12-13",
+    "appliesTo": "Prerequisites in effect for the Fall 2026 application (as stated on the source page). Check the source each year: they can change.",
+    "sources": {
+      "prerequisites": "https://marriott.byu.edu/advisement/applying/prerequisites/",
+      "applicationInformation": "https://marriott.byu.edu/advisement/applying/application-information/"
+    },
+    "howToRead": {
+      "required": "Every course in this list is required.",
+      "chooseCredits": "Complete this many credits from the list. Pairs joined with ' and ' count together."
+    }
+  },
+
+  "nonTransferable": ["IS 201", "IS 303", "FIN 201", "M COM 320", "ACC 310"],
+
+  "rules": [
+    "BYU Marriott's 10 undergraduate programs are limited-enrollment and competitive. Not every student who meets the minimum criteria is admitted.",
+    "Each program requires three prerequisite courses, completed before the application deadline (last business day of June).",
+    "Transfer coursework used as a prerequisite must be graded and listed on your BYU transcript before the deadline.",
+    "Transferred or repeated prerequisites are discounted one grade step on the application (for example, A to A-). Your transcript does not change.",
+    "BYU Marriott will not evaluate transfer requests for IS 201, IS 303, FIN 201, M COM 320 or ACC 310. Those must be taken at BYU.",
+    "Transfer students: BYU Marriott recommends having a competitive letter grade in at least two prerequisite courses when applying.",
+    "Apply before reaching 90 credit hours (or meet with an advisor first).",
+    "Switching BYU Marriott majors is not allowed once accepted."
+  ],
+
+  "programs": {
+    "Accounting": {
+      "minPrereqGPA": 3.0,
+      "required": ["ACC 200", "ACC 310", "IS 201"],
+      "admitted2026": { "applicants": 720, "admittedPercent": 62, "averagePrereqGPA": 3.90 }
+    },
+    "Business Management": {
+      "minPrereqGPA": null,
+      "required": ["IS 201"],
+      "chooseCredits": { "credits": 6, "from": ["ACC 200", "ACC 310", "ECON 110", "FIN 201", "GSCM 201 and GSCM 211", "IS 303", "MKTG 201", "STAT 121"] },
+      "admitted2026": { "applicants": 526, "admittedPercent": 74, "averagePrereqGPA": 3.7 }
+    },
+    "Entrepreneurial Management": {
+      "minPrereqGPA": null,
+      "required": ["ENT 113", "IS 201", "MKTG 201"],
+      "admitted2026": { "applicants": 181, "admittedPercent": 55, "averagePrereqGPA": 3.4 }
+    },
+    "Experience Design and Management": {
+      "minPrereqGPA": null,
+      "required": ["ACC 200", "EXDM 300", "IS 201"],
+      "admitted2026": { "applicants": 273, "admittedPercent": 85, "averagePrereqGPA": 3.54 }
+    },
+    "Finance": {
+      "minPrereqGPA": 3.0,
+      "required": ["ACC 200", "FIN 201"],
+      "chooseCredits": { "credits": 3, "from": ["ACC 310", "ECON 110", "GSCM 201 and GSCM 211", "IS 201", "MATH 118", "MKTG 201", "STAT 121"] },
+      "admitted2026": { "applicants": 587, "admittedPercent": 52, "averagePrereqGPA": 3.84 }
+    },
+    "Global Supply Chain Management": {
+      "minPrereqGPA": null,
+      "required": ["IS 201", "MKTG 201"],
+      "chooseCredits": { "credits": 3, "from": ["ACC 200", "ACC 310", "ECON 110", "FIN 201", "GSCM 201 and GSCM 211", "IS 303", "STAT 121"] },
+      "admitted2026": { "applicants": 380, "admittedPercent": 50, "averagePrereqGPA": 3.71 }
+    },
+    "Human Resource Management": {
+      "minPrereqGPA": null,
+      "required": ["IS 201", "MKTG 201"],
+      "chooseCredits": { "credits": 3, "from": ["ACC 200", "ACC 310", "ECON 110", "FIN 201", "GSCM 201 and GSCM 211", "IS 303", "STAT 121"] },
+      "admitted2026": { "applicants": 181, "admittedPercent": 76, "averagePrereqGPA": 3.62 }
+    },
+    "Information Systems": {
+      "minPrereqGPA": 3.0,
+      "required": ["ACC 200", "IS 201", "IS 303 or CS 111"],
+      "admitted2026": { "applicants": 221, "admittedPercent": 95, "averagePrereqGPA": 3.69 }
+    },
+    "Marketing": {
+      "minPrereqGPA": null,
+      "required": ["IS 201", "MKTG 201"],
+      "chooseCredits": { "credits": 3, "from": ["ACC 200", "ECON 110", "FIN 201", "GSCM 201 and GSCM 211", "STAT 121"] },
+      "admitted2026": { "applicants": 491, "admittedPercent": 54, "averagePrereqGPA": 3.74 }
+    },
+    "Strategic Management": {
+      "minPrereqGPA": null,
+      "required": ["ACC 200", "IS 201", "ECON 110"],
+      "admitted2026": { "applicants": 239, "admittedPercent": 53, "averagePrereqGPA": 3.80 }
+    }
+  },
+
+  "courseTitles": {
+    "ACC 200": "Principles of Accounting",
+    "ACC 310": "Principles of Accounting 2",
+    "IS 201": "Introduction to Information Systems",
+    "IS 303": "Introduction to Computer Programming",
+    "CS 111": "Introduction to Computer Science",
+    "ECON 110": "Economic Principles and Problems",
+    "FIN 201": "Principles of Finance",
+    "GSCM 201": "Introduction to Global Supply Chain Management",
+    "GSCM 211": "Introduction to Supply Chain Management in International Business",
+    "MKTG 201": "Marketing Management",
+    "STAT 121": "Introduction to Statistical Data Analysis",
+    "MATH 118": "Finite Mathematics",
+    "ENT 113": "Startup Bootcamp",
+    "EXDM 300": "Creating a Good Life through Experience Design",
+    "M COM 320": "Management Communication"
+  }
+}
