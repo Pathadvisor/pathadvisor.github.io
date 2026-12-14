@@ -34,4 +34,4 @@ Files:
   come out.
 
 The student's own profile is not stored here. It's saved in their browser
-under the key `advisorProfile` (see `profile-store.js`).
+under the key `advisorProfile` (see `js/shared/profile-store.js`).

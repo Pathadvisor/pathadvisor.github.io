@@ -76,5 +76,5 @@ Drawn by hand for this app from basic shapes (no outside art):
 - `assets/empty-classes.svg`: the empty class list on the Goals Profile
 - `assets/load-error.svg`: the "couldn't load" cards
 
-The arrows in menus and checkboxes are drawn in `styles.css`.
+The arrows in menus and checkboxes are drawn in `css/styles.css`.
 The Canva brand sheet uses only text and basic shapes, no Canva stock graphics.

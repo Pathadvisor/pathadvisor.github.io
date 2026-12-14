@@ -106,7 +106,7 @@ components:
 
 # Design System: AI Academic & Career Advisor
 
-<!-- Captured from styles.css and assets/ by /impeccable document (scan mode).
+<!-- Captured from css/styles.css and assets/ by /impeccable document (scan mode).
      The North Star name and mood words below are inferred from the code
      ("Level Up" look, board-game art) because the run was fully automatic;
      change them if they don't fit. -->

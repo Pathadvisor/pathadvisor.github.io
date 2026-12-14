@@ -1,5 +1,6 @@
-# Handoff notes
+# Architecture
 
+How PathAdvisor's code is organized, and the yearly data upkeep.
 Read this, CLAUDE.md and `data/README.md` before changing anything. CLAUDE.md
 has Preston's workflow rules. Follow them throughout.
 
@@ -11,19 +12,38 @@ publishes `main` automatically).
 
 ## How the code is organized
 
-Each page is one HTML file plus one script with the same name
-(`planner.html` + `planner.js`, and so on). The Goals Profile is
-`index.html` + `app.js`. Shared code:
+The pages stay in the main folder, so their web addresses never change
+(bookmarks and Plan with Friends share links depend on them).
+
+| Folder | What's in it |
+| --- | --- |
+| main folder | The 11 pages (`index.html`, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). The Goals Profile is `index.html` + `js/pages/app.js`. |
+| `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
+| `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
+| `css/` | `styles.css`, one stylesheet for every page |
+| `assets/` | Icons and pictures |
+| `data/` | Official facts as JSON (see `data/README.md`) |
+| `vendor/` | PDF.js, pinned |
+| `tests/` | The automated tests and import samples |
+| `docs/` | This file, DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `.github/workflows/` | Runs the tests on GitHub for every pull request |
+
+PRODUCT.md and DESIGN.md stay in the main folder because the Impeccable
+design tool reads them from there.
+
+The scripts:
 
 | File | What it does |
 | --- | --- |
-| `profile-store.js` | Loads and saves the student's profile in localStorage under `advisorProfile`. `upgrade()` fills in new fields for older saved profiles. Add any new profile field to `blank()` here. |
-| `planner-engine.js` | Builds the semester plan from the official requirements (prerequisites, offerings, credits, transfer semester). |
-| `transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
-| `career-engine.js` | Career timeline dates and steps. |
-| `cost-engine.js` | Tuition, living costs and lost income for each semester. |
-| `styles.css` | One stylesheet for every page. |
-| `import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `import.js`). |
+| `js/shared/profile-store.js` | Loads and saves the student's profile in localStorage under `advisorProfile`. `upgrade()` fills in new fields for older saved profiles. Add any new profile field to `blank()` here. |
+| `js/engines/planner-engine.js` | Builds the semester plan from the official requirements (prerequisites, offerings, credits, transfer semester). |
+| `js/engines/transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
+| `js/engines/career-engine.js` | Career timeline dates and steps. |
+| `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
+| `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
+| `js/shared/nav.js` | Opens and closes the More menu on phones. |
+| `js/shared/motion.js` | Number count-ups, entrances and confetti (skipped when the student prefers less motion). |
 
 Official data lives in `data/` as JSON, each file with its sources and the
 date it was retrieved. See `data/README.md`.
@@ -53,16 +73,16 @@ date it was retrieved. See `data/README.md`.
   `vendor/pdfjs-6.5.438/` and loaded only when a student picks a PDF. To
   update it, copy `legacy/build/pdf.min.mjs` and `pdf.worker.min.mjs` from
   the new `pdfjs-dist` release into a new folder and change `PDFJS` in
-  `import.js`.
+  `js/pages/import.js`. Its paths are from the page, not from the script's folder.
 
-- **Friend testing** (`testing.js`, loaded on every page): the feedback line in
+- **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
   every footer and the "Try with a sample student" button. **The feedback link
-  is set in one place: `FEEDBACK_URL` at the top of `testing.js`.** While it
+  is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** While it
   says `PASTE-FEEDBACK-LINK-HERE`, the footer shows a plain line with no link.
   The sample student is stored in `advisorProfile` like any profile; the
   student's own profile is kept under `advisorProfileBackup` until they choose
   "Clear sample", and `advisorSampleActive` marks that the sample is loaded.
-  `TESTING-GUIDE.md` is the note to send friends.
+  `docs/TESTING-GUIDE.md` is the note to send friends.
 
 ## Yearly upkeep
 
