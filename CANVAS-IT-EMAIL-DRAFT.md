@@ -8,7 +8,7 @@ Aloha,
 I'm a BYU–Hawaii business student. I built a free planning tool that helps
 business students who plan to transfer to BYU Provo map out their classes,
 transfer credit and internship timeline:
-https://prestoncraigwilson-cmd.github.io/ai-advisor-app/
+https://prestoncraigwilson-cmd.github.io/path-advisor/
 
 Right now students type in the classes they've taken, or paste them from
 their degree audit or Canvas course list. I'd like to ask whether IT would
