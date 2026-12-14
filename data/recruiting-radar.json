@@ -1,0 +1,46 @@
+{
+  "_about": {
+    "description": "Recruiting reminders for the Recruiting Radar. Items with type 'official' come from the source linked in each item. Items with type 'tip' are general advice, not official dates. The radar also shows official dates from career-timeline.json (BYU Marriott application, BYU–Hawaii internships).",
+    "retrieved": "2026-12-13",
+    "notes": "BYU's recruiting calendar for 2027 wasn't published yet, so the 2026 pattern is described as past dates, not promised future ones."
+  },
+
+  "sources": {
+    "byuhCareerFair": "https://career.byuh.edu/career-and-graduate-fair",
+    "byuRecruitingCalendar2026": "https://careerlaunch.byu.edu/0000019c-24bc-d01f-a9dd-b5fcbe0b0001/recruiting-calendar-2026",
+    "financeInternships": "https://marriott.byu.edu/bsfin/careers/internships",
+    "byuhInternships": "https://career.byuh.edu/internships"
+  },
+
+  "items": [
+    { "id": "byuh-career-fair", "when": "eachByuhFall", "month": 9, "type": "official", "source": "byuhCareerFair",
+      "title": "BYU–Hawaii Career and Graduate Fair",
+      "text": "Held each fall semester, with employers and graduate programs from across Hawaiʻi and the Church Educational System. Check Career Services for this year's date, and get your résumé reviewed with VMock first.",
+      "dateLabel": "Fall {year} (check Career Services for the date)" },
+
+    { "id": "byu-recruiting-season", "when": "eachByuSemester", "type": "official", "source": "byuRecruitingCalendar2026",
+      "title": "BYU on-campus recruiting starts",
+      "text": "In 2026, employer tabling started on the first day of class, info sessions in the second week and interviews in the third week (Fall 2026: Sept 2, 9 and 16). Check Handshake and BYU's recruiting calendar for this semester's dates.",
+      "dateLabel": "Start of {term} {year}" },
+
+    { "id": "finance-recruiting", "when": "summerBeforeCore", "month": 7, "programs": ["Finance"], "type": "official", "source": "financeInternships",
+      "title": "Finance internship recruiting begins",
+      "text": "BYU Marriott says finance internship recruiting begins in the summer, with focused efforts early in fall semester, for internships that start the following summer. Have your résumé in the BYU Marriott template and pick target companies.",
+      "dateLabel": "Summer and early fall {year}" },
+
+    { "id": "accounting-recruiting", "when": "coreStart", "programs": ["Accounting"], "type": "tip",
+      "title": "Ask when accounting firms recruit",
+      "text": "Accounting firms often recruit interns many months ahead. When you start the junior core, ask BYU's School of Accountancy and Business Career Center when firms in your area recruit, and watch Handshake.",
+      "dateLabel": "Fall {year}" },
+
+    { "id": "full-time-search", "when": "fallBeforeGraduation", "month": 9, "type": "tip",
+      "title": "Start your full-time job search",
+      "text": "Many employers recruit for full-time jobs months before graduation. Update your résumé, check Handshake and ask Career Services about timing in your field.",
+      "dateLabel": "Fall {year}" }
+  ],
+
+  "weekly": [
+    { "type": "tip", "text": "Check Handshake for new internship and job postings in your field." },
+    { "type": "tip", "text": "Add anything new to your Résumé while you remember the details." }
+  ]
+}
