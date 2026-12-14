@@ -79,7 +79,7 @@
       "text": "Add a clear photo, your school and major, and your goal ({goal}). Many recruiters and alumni look you up there." },
     { "id": "tip-informational", "when": "now", "category": "Networking", "type": "tip",
       "title": "Talk to people doing what you want to do",
-      "text": "Ask two or three people working in {goal} for a 15-minute conversation about their path. Alumni are a good place to start." },
+      "text": "Ask two or three people who already do the kind of work you want ({goal}) for a 15-minute conversation about their path. Alumni are a good place to start." },
     { "id": "tip-professors", "when": "now", "category": "Networking", "type": "tip",
       "title": "Get to know a few professors",
       "text": "Visit office hours in your major classes. Professors often know about internships and can write recommendations." },
@@ -89,7 +89,7 @@
       "text": "Students can do an internship after completing at least 60 total credits (including 8 in their field) with a minimum 2.0 GPA the semester before. Register it by {registerBy}." },
     { "id": "tip-internship-search", "when": "internshipEligibleBefore", "category": "Internships", "type": "tip",
       "title": "Start your internship search a semester ahead",
-      "text": "Many employers fill internships months in advance. Search Handshake and ask Career Services about timing in {goal}." },
+      "text": "Many employers fill internships months in advance. Search Handshake and ask Career Services when employers hire for your goal ({goal})." },
 
     { "id": "transfer", "when": "transfer", "category": "Classes", "type": "official", "source": "marriottPrerequisites",
       "title": "Start at BYU",
@@ -120,6 +120,6 @@
       "text": "{internshipText}" },
     { "id": "tip-recruiting", "when": "coreStart", "category": "Internships", "type": "tip",
       "title": "Ask about recruiting dates early",
-      "text": "Internship and full-time recruiting dates differ by firm and field. Ask the BYU Marriott career and advisement staff when employers in {goal} recruit." }
+      "text": "Internship and full-time recruiting dates differ by firm and field. Ask the BYU Marriott career and advisement staff when employers recruit for your goal ({goal})." }
   ]
 }
