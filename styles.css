@@ -82,6 +82,8 @@ h1, h2, h3 {
   line-height: 1.2;
   overflow-wrap: break-word;
 }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 h1 { margin: 4px 0 8px; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
 h2 { margin: 0 0 16px; font-size: 1.25rem; }
 h3 { margin: 0 0 12px; font-size: 1.0625rem; }
@@ -195,7 +197,9 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
 
 @media (max-width: 959.98px) {
   /* Leave room at the bottom of every page for the tab bar */
-  body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  /* Keyboard focus never hides behind the tab bar */
+  html { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
   body.menu-open { overflow: hidden; }
 
   .tab-bar {
@@ -215,9 +219,12 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
     align-items: center;
     justify-content: center;
     gap: 3px;
+    min-width: 0;
     min-height: 56px;
     padding: 4px 2px;
     font: 700 0.8125rem/1.1 var(--font-body);
+    overflow-wrap: anywhere;
+    text-align: center;
     color: var(--ink);
     text-decoration: none;
     background: none;
@@ -252,7 +259,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
     border: var(--line);
     border-bottom: 0;
     border-radius: 24px 24px 0 0;
-    animation: sheet-up .35s cubic-bezier(.34, 1.3, .64, 1) both;
+    animation: sheet-up .3s cubic-bezier(.32, .72, 0, 1) both;
   }
   .nav-scrim { display: none; }
   .menu-open .nav-scrim {
@@ -548,11 +555,13 @@ select {
   line-height: 1.5;
   vertical-align: 1px;
   color: var(--ink);
-  background: var(--maybe);
+  background: var(--surface);
   border: 1.5px solid var(--ink);
   border-radius: var(--pill);
+  transform: rotate(-2deg);
 }
 .tag-tip { background: var(--tip); }
+.tag-warn { background: var(--maybe); }   /* "Check schedule", "Retake": something to check */
 
 /* ---- 11. Notices, empty states and loading ---- */
 .notice {
@@ -560,7 +569,6 @@ select {
   padding: 14px 16px;
   background: var(--surface);
   border: var(--line-thin);
-  border-left-width: 8px;
   border-radius: var(--radius-sm);
 }
 .notice.warning { background: var(--maybe-soft); }
@@ -599,6 +607,9 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden])))::after {
 main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number {
   animation: loading-pulse .9s .4s ease-in-out infinite alternate;
 }
+/* While a page asks the student to set up their profile, its empty summary numbers stay hidden */
+main:has(#setup-needed:not([hidden])) .summary { display: none; }
+body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /* no summary to make room for */
 @keyframes wait-to-show { from { opacity: 0; } }
 @keyframes loading-pulse { to { opacity: 0.6; } }  /* still readable at its faintest */
 
@@ -701,6 +712,7 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
 .course:first-child { border-top: 0; }
 .course-code { font-weight: 700; color: var(--ink); }
 .course-note { display: block; font-size: 0.875rem; color: var(--muted); }
+.course > div { min-width: 0; overflow-wrap: anywhere; }
 .course-credits { flex: none; white-space: nowrap; color: var(--muted); font-weight: 700; }
 .sources { font-size: 0.9375rem; }
 
@@ -729,7 +741,7 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
   align-items: flex-start;
   gap: 10px;
 }
-.check-detail { margin: 4px 0 0; max-width: 68ch; color: var(--muted); font-size: 0.9375rem; }
+.check-detail { margin: 4px 0 0; max-width: 62ch; color: var(--muted); font-size: 0.9375rem; }
 /* On phones the badge drops under the class name so the name isn't squeezed */
 @media (max-width: 480px) {
   .check-top { flex-wrap: wrap; gap: 6px 10px; }
@@ -765,7 +777,7 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
 
 /* ---- Ask the Advisor ---- */
 .examples { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
-.examples .btn { font-weight: 400; text-align: left; justify-content: flex-start; }
+.examples .btn { line-height: 1.4; font-weight: 400; text-align: left; justify-content: flex-start; }
 #preview {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8125rem;
@@ -864,10 +876,7 @@ input[type="month"].is-empty:not(:focus)::-webkit-datetime-edit { color: transpa
 /* ---- Job Gap Finder ---- */
 .match-summary { font-weight: 700; }
 .gap-group-title { margin: 24px 0 8px; font-size: 1rem; }
-.gap-item { border-left: 6px solid var(--rule); padding-left: 12px; }
-.gap-item.is-have { border-left-color: var(--have); }
-.gap-item.is-planned { border-left-color: var(--ink); }
-.gap-item.is-gap { border-left-color: var(--accent); }
+/* The group heading ("You have these", "Gaps to work on") says which is which */
 .notice li.is-warn { color: var(--maybe-text); }
 
 /* ---- Recruiting Radar ---- */
@@ -991,7 +1000,7 @@ main > div > .card:nth-child(n+4), .semester:nth-child(n+4) { animation-delay: .
 .save-status.is-error { color: var(--error); border-color: var(--error); }
 .save-status.is-saved, .save-status.is-error { animation: pop .45s var(--spring) both; }
 .save-status.is-gone { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
-@keyframes pop { from { opacity: 0; scale: .7; } }
+@keyframes pop { from { opacity: 0; scale: .9; } }
 
 /* Celebration confetti (made by motion.js) */
 .confetti {
