@@ -13,6 +13,15 @@ const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
 let career, marriott, requirements, planner, timeline;
 
+// Phones show "Now" and fold later dates; wider screens open everything.
+const WIDE = window.matchMedia('(min-width: 960px)');
+const foldState = new Map();   // folds the student opened or closed, kept across redraws
+function remember(details, key, openByDefault) {
+  details.open = foldState.has(key) ? foldState.get(key) : openByDefault;
+  details.addEventListener('toggle', () => foldState.set(key, details.open));
+  return details;
+}
+
 /* ---------------------------------------------------------
    1. Draw the page
    --------------------------------------------------------- */
@@ -85,11 +94,38 @@ function render() {
     else groups.push({ label, steps: [s] });
   });
 
-  groups.forEach((grp) => {
-    const section = el('section', 'card timeline-group');
-    section.append(el('h3', 'timeline-when', grp.label));
+  groups.forEach((grp, i) => {
+    // Each date is a fold. While closed it still names what's due:
+    // "June 30, 2028 · BYU Marriott application deadline".
+    const section = remember(el('details', 'card timeline-group'), 'when-' + grp.label, WIDE.matches || i === 0);
+    const summary = el('summary', 'details-summary timeline-summary');
+    const head = el('div', 'timeline-head');
+    const more = grp.steps.length - 1;
+    head.append(el('h3', 'timeline-when', grp.label),
+      el('span', 'timeline-preview', grp.steps[0].title + (more ? ` + ${more} more` : '')));
+    summary.append(head);
+    section.append(summary);
+
+    // Official steps first in view; several general tips fold behind one line
+    const official = grp.steps.filter((s) => s.type !== 'tip');
+    const tips = grp.steps.filter((s) => s.type === 'tip');
+    const foldTips = tips.length >= 2 && official.length > 0;
+    section.append(stepList(foldTips ? official : grp.steps));
+    if (foldTips) {
+      const label = (open) => `${open ? 'Hide' : 'Show'} ${tips.length} general tips`;
+      const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, WIDE.matches);
+      const sum = el('summary', 'details-summary', label(fold.open));
+      fold.addEventListener('toggle', () => { sum.textContent = label(fold.open); });
+      fold.append(sum, stepList(tips));
+      section.append(fold);
+    }
+    box.append(section);
+  });
+}
+
+function stepList(steps) {
     const ul = el('ul', 'check-list');
-    grp.steps.forEach((s) => {
+    steps.forEach((s) => {
       const li = el('li', 'check-item');
       const top = el('div', 'check-top');
       top.append(el('strong', '', s.title), el('span', 'tag category', s.category));
@@ -106,9 +142,7 @@ function render() {
       li.append(top, text, foot);
       ul.append(li);
     });
-    section.append(ul);
-    box.append(section);
-  });
+    return ul;
 }
 
 

@@ -792,6 +792,15 @@ body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /
   transform: rotate(-2deg);
 }
 .tag.category { background: var(--surface); white-space: nowrap; }
+/* Each date folds on phones; the preview names what's due while closed */
+.timeline-summary { align-items: flex-start; }
+.timeline-summary::before { margin-top: 6px; }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.timeline-head .timeline-when { margin: 0; }
+.timeline-preview { font-weight: 700; }
+.timeline-group[open] .timeline-preview { display: none; }   /* the steps themselves show once open */
+.timeline-group[open] > .timeline-summary { margin-bottom: 10px; }
+.tips-fold { margin-top: 4px; border-top: 2px dashed var(--ink); padding-top: 4px; }
 .step-source { margin: 6px 0 0; font-size: 0.875rem; color: var(--muted); }
 
 /* ---- Ask the Advisor ---- */
