@@ -5,7 +5,7 @@ Management with a Finance, Marketing or Supply Chain Management concentration)
 plan their path from freshman year to a first job, including transferring to
 BYU Provo.
 
-**Live site:** https://prestoncraigwilson-cmd.github.io/path-advisor/
+**Live site:** https://pathadvisor.github.io/
 
 ## Pages
 

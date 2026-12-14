@@ -1,7 +1,7 @@
 # Overnight handoff prompt for Claude Code
 
 Paste everything below the line into a Claude desktop scheduled task (Code tab → Scheduled → New task),
-with Worktree on, the path-advisor folder chosen, and Keep computer awake turned on in Settings.
+with Worktree on, the ai-advisor-app folder chosen, and Keep computer awake turned on in Settings.
 
 ---
 
