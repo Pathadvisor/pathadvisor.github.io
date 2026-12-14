@@ -94,6 +94,9 @@
         <h2 id="settings-heading">Plan settings</h2>
         <p class="hint settings-intro">Planning for <strong id="plan-for"></strong>. Change your major on the Goals Profile.</p>
 
+        <!-- Folded on phones; opened on wider screens by planner.js -->
+        <details class="settings-fold" id="settings-fold">
+        <summary class="details-summary" id="settings-summary">Change plan settings</summary>
         <form id="settings-form" novalidate>
           <div class="field">
             <label for="creditsPerSemester">Most credits per semester</label>
@@ -119,6 +122,7 @@
 
           <div id="choices"></div>
         </form>
+        </details>
       </section>
 
       <!-- Alerts -->
@@ -136,6 +140,8 @@
       <!-- Costs: filled in by planner.js using cost-engine.js -->
       <section class="card" aria-labelledby="costs-heading">
         <h2 id="costs-heading">Semester costs</h2>
+        <details class="settings-fold" id="cost-fold">
+        <summary class="details-summary" id="cost-summary">Change cost settings</summary>
         <form id="cost-form" novalidate>
           <div class="field">
             <label for="tuitionRate">Tuition rate</label>
@@ -159,6 +165,7 @@
             <p class="hint" id="salary-hint"></p>
           </div>
         </form>
+        </details>
         <div id="cost-details"></div>
         <p class="hint">Estimates from official 2026–27 figures. Not included: class fees, loan fees, scholarships and grants. Prices usually rise each year.</p>
         <p class="sources">Sources: <span id="cost-sources"></span></p>

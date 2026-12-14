@@ -15,6 +15,17 @@ let planner = null;   // created once the data has loaded
 let costData = null;
 let costs = null;     // cost estimator (cost-engine.js)
 
+// Phones show one semester and fold the rest; wider screens open everything.
+const WIDE = window.matchMedia('(min-width: 960px)');
+const foldState = new Map();   // folds the student opened or closed, kept across redraws
+
+// A fold that remembers the student's choice when the plan is redrawn.
+function remember(details, key, openByDefault) {
+  details.open = foldState.has(key) ? foldState.get(key) : openByDefault;
+  details.addEventListener('toggle', () => foldState.set(key, details.open));
+  return details;
+}
+
 /* ---------------------------------------------------------
    1. Show it on the page
    --------------------------------------------------------- */
@@ -48,13 +59,13 @@ function render() {
   if (leftAtTransfer.length) {
     alerts.append(notice('',
       `Your plan stops before ${transfer.label}, when you start at BYU, and puts classes that count at BYU first (based on BYU's transfer records). These ${leftAtTransfer.length} BYU–Hawaii requirements don't fit before then. At BYU you'll meet requirements under BYU's rules instead, so check with BYU advisement:`,
-      leftAtTransfer.map((n) => `${n.code} · ${n.title}`)));
+      leftAtTransfer.map((n) => `${n.code} · ${n.title}`), 'requirements'));
   }
   if (unplaced.length) {
     alerts.append(notice('warning', 'These classes couldn\'t be placed in the next ' + MAX_SEMESTERS + ' semesters. Check their prerequisites and when they\'re offered:',
-      unplaced.map((n) => `${n.code} · ${n.title}`)));
+      unplaced.map((n) => `${n.code} · ${n.title}`), 'classes'));
   }
-  if (notes.length) alerts.append(notice('', 'Things to check:', notes));
+  if (notes.length) alerts.append(notice('', 'Things to check:', notes, 'things to check'));
   $('alerts-section').hidden = !alerts.children.length;
 
   // --- Semesters ---
@@ -65,13 +76,19 @@ function render() {
     done.append(el('h3', '', 'Nothing left to plan'), el('p', '', 'Every requirement this planner covers is already complete. Nice work! Confirm with your advisor.'));
     plan.append(done);
   }
-  semesters.forEach((s) => {
-    const card = el('article', 'card semester');
+  semesters.forEach((s, i) => {
+    // Each semester is a fold: "Fall 2027 · 5 classes · 15 credits".
+    // Phones open only the first one; wider screens open them all.
+    const card = remember(el('details', 'card semester'), `semester-${s.term}-${s.year}`, WIDE.matches || i === 0);
     const late = grad && planner.termIndex(s) > planner.termIndex(grad);
     if (late) card.classList.add('is-late');
+    const summary = el('summary', 'details-summary semester-summary');
     const head = el('div', 'semester-head');
-    head.append(el('h3', '', `${planner.termName(s.term)} ${s.year}`), el('span', 'semester-credits', `${s.credits} credits`));
-    card.append(head);
+    const count = s.courses.length;
+    head.append(el('h3', '', `${planner.termName(s.term)} ${s.year}`),
+      el('span', 'semester-credits', `${count} ${count === 1 ? 'class' : 'classes'} · ${s.credits} credits`));
+    summary.append(head);
+    card.append(summary);
     card.append(el('p', 'semester-cost', `Estimated cost: ${formatMoney(costs.byuhSemester(s.term).total)}`));
     if (late) card.append(el('p', 'hint', 'After your expected graduation'));
 
@@ -108,6 +125,7 @@ function render() {
   $('summary-cost').textContent = semesters.length ? formatMoney(costs.planCost(semesters)) : '–';
 
   renderCosts(semesters, transfer);
+  describeSettings();
 }
 
 // The "Semester costs" card: what one semester costs, the plan's total,
@@ -163,13 +181,23 @@ function fillCostSettings() {
   $('salary-hint').textContent = `Used to estimate income given up by finishing later. Leave blank to use ${formatMoney(costData.salary.amount)}, the ${costData.salary.label}.`;
 }
 
-function notice(kind, text, items) {
+function notice(kind, text, items, noun) {
   const box = el('div', 'notice' + (kind ? ' ' + kind : ''));
   box.append(el('p', '', text));
   if (items && items.length) {
     const ul = el('ul');
     items.forEach((i) => ul.append(el('li', '', i)));
-    box.append(ul);
+    if (items.length > 5) {
+      // Long lists start folded so the plan stays near the top
+      const label = (open) => `${open ? 'Hide' : 'Show'} all ${items.length} ${noun || 'items'}`;
+      const fold = remember(el('details', 'notice-fold'), 'notice-' + (noun || text), false);
+      const summary = el('summary', 'details-summary', label(fold.open));
+      fold.addEventListener('toggle', () => { summary.textContent = label(fold.open); });
+      fold.append(summary, ul);
+      box.append(fold);
+    } else {
+      box.append(ul);
+    }
   }
   return box;
 }
@@ -207,6 +235,16 @@ function fillSettings() {
     field.append(label, select);
     box.append(field);
   });
+}
+
+// What the folded settings say while closed, e.g. "15 credits · Fall, Winter, Spring"
+function describeSettings() {
+  const s = profile.plannerSettings;
+  const terms = [['F', 'Fall'], ['W', 'Winter'], ['S', 'Spring']].filter(([t]) => s.terms[t]).map(([, n]) => n);
+  $('settings-summary').textContent = `Change: ${s.creditsPerSemester} credits · ${terms.join(', ') || 'no semesters chosen'}`;
+  const rate = $('tuitionRate').selectedOptions[0];
+  const living = $('living').selectedOptions[0];
+  $('cost-summary').textContent = `Change: ${rate ? rate.text : ''} · ${living ? living.text : ''}`;
 }
 
 let statusTimer;
@@ -308,6 +346,9 @@ Promise.all([
       costLinks.append(a);
     });
     $('planner').hidden = false;
+    // Settings start open on wider screens, folded on phones
+    $('settings-fold').open = WIDE.matches;
+    $('cost-fold').open = WIDE.matches;
     fillSettings();
     fillCostSettings();
     render();

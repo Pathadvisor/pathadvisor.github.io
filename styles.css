@@ -708,6 +708,17 @@ body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /
   border-radius: var(--pill);
 }
 .semester.is-late { border-style: dashed; background: var(--maybe-soft); box-shadow: none; }
+/* Semesters fold on phones: the whole heading row is the tap target */
+.semester-summary .semester-head { flex: 1; min-width: 0; flex-wrap: wrap; row-gap: 6px; margin-bottom: 0; }
+.semester[open] > .semester-summary { margin-bottom: 8px; }
+.settings-fold > summary { margin-bottom: 4px; }
+.settings-fold[open] > summary { margin-bottom: 16px; }
+.notice-fold { margin-top: 6px; }
+.notice-fold > summary { min-height: 44px; }
+@media (max-width: 480px) {
+  /* The class and credit count always sits under the semester name, so every row matches */
+  .semester-summary .semester-head { flex-direction: column; align-items: flex-start; }
+}
 
 .course-list { list-style: none; margin: 0; padding: 0; }
 .course {
