@@ -44,7 +44,7 @@ date it was retrieved. See `data/README.md`.
 - **Import my classes** (`import.html`) reads a pasted degree audit,
   transcript or Canvas course list, or a PDF, all in the browser. There is
   no Canvas connection: that needs a developer key from BYU–Hawaii (see
-  `CANVAS-IT-EMAIL-DRAFT.md`). The pasted text is never saved; only the
+  `docs/archive/CANVAS-IT-EMAIL-DRAFT.md`). The pasted text is never saved; only the
   classes the student checks are added, in the same shape as typed ones.
   The reader guesses at layouts, so when a real audit is read wrong, add a
   fake-data copy of that layout to `tests/import-samples/` and to
