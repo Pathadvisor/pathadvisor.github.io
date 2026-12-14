@@ -1,0 +1,262 @@
+/* Safety-net tests: run every check with one command.
+     node tests/run-tests.js
+   Uses the Playwright that comes with the Playwright CLI (already installed)
+   and the Google Chrome on this computer. Nothing is saved in the project.
+   It checks that:
+   - every page loads at phone (375px) and laptop (1280px) sizes with no
+     console errors and no sideways scrolling, with and without a profile
+   - an older saved profile (version 1) still loads
+   - adding, editing and removing a class works on the Goals Profile
+   - the class import reads every sample in tests/import-samples
+   The import reader's own checks (tests/check-import.js) run first. */
+const { execSync, spawnSync } = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SAMPLES = path.join(__dirname, 'import-samples');
+const PAGES = ['index.html', 'import.html', 'planner.html', 'transfer.html', 'career.html', 'ask.html',
+  'whatif.html', 'resume.html', 'gap.html', 'radar.html', 'friends.html'];
+const SIZES = { phone: { width: 375, height: 812 }, laptop: { width: 1280, height: 800 } };
+
+// A version 1 profile, as the first version of the app saved it.
+const OLD_PROFILE = {
+  version: 1, name: 'Old Test Student', currentSchool: 'BYU–Hawaii', major: 'Finance',
+  transferSchool: 'BYU Provo', careerGoal: 'Financial analyst', graduation: { month: '4', year: '2029' },
+  classesTaken: [
+    { id: 'old1', code: 'ACCT 200', name: 'Principles of Accounting I', credits: 3, grade: 'A', semester: 'Fall 2025' },
+    { id: 'old2', code: 'MATH 110', name: 'College Algebra', credits: 3, grade: 'B+', semester: 'Fall 2025' }
+  ],
+  plannerSettings: { creditsPerSemester: 15 },
+  updatedAt: '2025-12-01T00:00:00.000Z'
+};
+
+/* ---------- finding Playwright ---------- */
+function loadPlaywright() {
+  try { return require('playwright-core'); } catch { /* not in this folder */ }
+  const globalRoot = execSync('npm root -g', { encoding: 'utf8' }).trim();
+  return require(path.join(globalRoot, '@playwright/cli/node_modules/playwright-core'));
+}
+
+async function launch(chromium) {
+  try { return await chromium.launch({ channel: 'chrome' }); } catch { /* no Chrome: try Playwright's own */ }
+  return chromium.launch();
+}
+
+/* ---------- a tiny local web server for this folder ---------- */
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.webp': 'image/webp', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    let file = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (file.endsWith('/')) file += 'index.html';
+    const full = path.join(ROOT, path.normalize(file));
+    if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+      res.writeHead(404); res.end('Not found'); return;
+    }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(full)] || 'application/octet-stream' });
+    fs.createReadStream(full).pipe(res);
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+/* ---------- results ---------- */
+let passed = 0;
+const failures = [];
+async function test(name, fn) {
+  try {
+    await fn();
+    passed++;
+    console.log(`  ✓ ${name}`);
+  } catch (err) {
+    failures.push(name);
+    console.log(`  ✗ ${name}\n      ${String(err && err.message || err).split('\n').join('\n      ')}`);
+  }
+}
+function expect(ok, message) { if (!ok) throw new Error(message); }
+
+/* ---------- helpers ---------- */
+async function newPage(browser, base, size, profile) {
+  // Reduced motion, so summary numbers show their final value at once.
+  const context = await browser.newContext({ viewport: SIZES[size], reducedMotion: 'reduce' });
+  // Fonts come from Google; answer with empty files so the tests work offline.
+  await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  if (profile) {
+    await context.addInitScript((p) => {
+      if (!sessionStorage.getItem('test-seeded')) {
+        localStorage.setItem('advisorProfile', p);
+        sessionStorage.setItem('test-seeded', '1');
+      }
+    }, JSON.stringify(profile));
+  }
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('dialog', (d) => d.accept());
+  page.errors = errors;
+  return page;
+}
+
+async function checkPage(page, url) {
+  const response = await page.goto(url, { waitUntil: 'load' });
+  expect(response && response.ok(), `page did not load (status ${response && response.status()})`);
+  await page.waitForTimeout(300);   // let fetches and entrance motion settle
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow <= 0, `scrolls sideways by ${overflow}px`);
+  expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
+}
+
+/* ---------- the tests ---------- */
+async function main() {
+  console.log('Import reader (tests/check-import.js)');
+  const reader = spawnSync(process.execPath, [path.join(__dirname, 'check-import.js')], { encoding: 'utf8' });
+  await test('import reader reads every sample correctly', () =>
+    expect(reader.status === 0, (reader.stdout + reader.stderr).trim()));
+
+  const { chromium } = loadPlaywright();
+  const server = await startServer();
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await launch(chromium);
+
+  try {
+    console.log('\nEvery page loads with no console errors and no sideways scrolling');
+    const sample = { ...OLD_PROFILE, version: 2, major: 'Accounting', concentration: '', transferTerm: 'F-2027' };
+    for (const size of Object.keys(SIZES)) {
+      for (const [label, profile] of [['no profile', null], ['saved profile', sample]]) {
+        for (const file of PAGES) {
+          await test(`${file} · ${size} · ${label}`, async () => {
+            const page = await newPage(browser, base, size, profile);
+            try { await checkPage(page, base + file); } finally { await page.context().close(); }
+          });
+        }
+      }
+    }
+
+    console.log('\nAn older saved profile still works');
+    await test('version 1 profile loads on the Goals Profile', async () => {
+      const page = await newPage(browser, base, 'laptop', OLD_PROFILE);
+      try {
+        await checkPage(page, base + 'index.html');
+        expect(await page.inputValue('#name') === 'Old Test Student', 'name was not filled in');
+        expect(await page.inputValue('#major') === 'Business Management', 'old "Finance" major was not moved to Business Management');
+        expect(await page.inputValue('#concentration') === 'Finance', 'Finance concentration was not set');
+        expect(await page.locator('#class-list li').count() === 2, 'the two saved classes are not listed');
+        expect((await page.textContent('#summary-credits')).trim() === '6', 'credits completed should be 6');
+      } finally { await page.context().close(); }
+    });
+    for (const file of PAGES) {
+      await test(`version 1 profile · ${file}`, async () => {
+        const page = await newPage(browser, base, 'phone', OLD_PROFILE);
+        try { await checkPage(page, base + file); } finally { await page.context().close(); }
+      });
+    }
+
+    console.log('\nClasses on the Goals Profile');
+    await test('add, edit and remove a class', async () => {
+      const page = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(page, base + 'index.html');
+        const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile') || '{"classesTaken":[]}').classesTaken);
+
+        // Add
+        await page.fill('#classCode', 'ACCT 200');
+        await page.fill('#className', 'Principles of Accounting I');
+        await page.fill('#classCredits', '3');
+        await page.selectOption('#classGrade', 'A');
+        await page.fill('#classSemester', 'Fall 2025');
+        await page.click('#class-submit');
+        let list = await stored();
+        expect(list.length === 1 && list[0].code === 'ACCT 200', 'class was not saved');
+        expect(await page.locator('#class-list li').count() === 1, 'class is not listed');
+        expect((await page.textContent('#summary-credits')).trim() === '3', 'credits completed should be 3');
+
+        // A missing name is refused
+        await page.fill('#classCode', 'MATH 110');
+        await page.click('#class-submit');
+        expect((await page.textContent('#class-error')).includes('course name'), 'missing name was not reported');
+        await page.fill('#classCode', '');
+
+        // Edit
+        await page.click('button[aria-label="Edit ACCT 200"]');
+        expect(await page.inputValue('#classCode') === 'ACCT 200', 'edit form was not filled in');
+        await page.fill('#className', 'Financial Accounting');
+        await page.selectOption('#classGrade', 'B+');
+        await page.click('#class-submit');
+        list = await stored();
+        expect(list.length === 1 && list[0].name === 'Financial Accounting' && list[0].grade === 'B+', 'edit was not saved');
+        expect((await page.textContent('#class-list')).includes('Financial Accounting'), 'edited name is not shown');
+
+        // Still there after a reload
+        await page.reload();
+        expect(await page.locator('#class-list li').count() === 1, 'class is gone after reloading');
+
+        // Remove (the confirm box is accepted)
+        await page.click('button[aria-label="Remove ACCT 200"]');
+        expect((await stored()).length === 0, 'class was not removed');
+        expect(await page.locator('#class-list li').count() === 0, 'removed class is still listed');
+        expect(await page.isVisible('#classes-empty'), 'empty message is not shown');
+        expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
+      } finally { await page.context().close(); }
+    });
+
+    console.log('\nImport my classes, with each sample');
+    const files = fs.readdirSync(SAMPLES).filter((f) => f.endsWith('.txt') || f.endsWith('.pdf'));
+    for (const file of files) {
+      await test(`import ${file}`, async () => {
+        const page = await newPage(browser, base, 'phone', null);
+        try {
+          await checkPage(page, base + 'import.html');
+          await page.waitForFunction(() => window.fetch && document.readyState === 'complete');
+          await page.waitForTimeout(200);   // the catalog finishes loading
+          if (file.endsWith('.pdf')) {
+            await page.setInputFiles('#pdf', path.join(SAMPLES, file));
+            await page.waitForFunction(() => document.getElementById('paste').value.trim().length > 0
+              || document.getElementById('paste-error').textContent, null, { timeout: 15000 });
+            expect(!(await page.textContent('#paste-error')), `PDF was not read: ${await page.textContent('#paste-error')}`);
+          } else {
+            await page.fill('#paste', fs.readFileSync(path.join(SAMPLES, file), 'utf8'));
+          }
+          await page.click('#paste-form button[type="submit"]');
+          const found = await page.locator('#import-list > li').count();
+          expect(found > 0, 'no classes were found');
+          expect(await page.locator('#import-list .status-counts').count() > 0, 'no class matched the catalog');
+
+          // Fix anything the reader left incomplete, then save.
+          for (const row of await page.locator('#import-list > li').all()) {
+            const box = row.locator('input[type="checkbox"]');
+            if (!(await box.isChecked())) continue;
+            const id = (await box.getAttribute('id')).replace('-add', '');
+            if (!(await page.inputValue(`#${id}-name`))) await page.fill(`#${id}-name`, 'Test class');
+            if (!(await page.inputValue(`#${id}-credits`))) await page.fill(`#${id}-credits`, '3');
+          }
+          const checked = await page.locator('#import-list input[type="checkbox"]:checked').count();
+          await page.click('#save-import');
+          expect(await page.isVisible('#done'), `not saved: ${await page.textContent('#review-error')}`);
+          const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')).classesTaken);
+          expect(saved.length > 0 && saved.length <= checked, `saved ${saved.length} classes, ${checked} were checked`);
+
+          // The classes show up on the Goals Profile.
+          await page.goto(base + 'index.html');
+          expect(await page.locator('#class-list li').count() === saved.length, 'imported classes are not on the Goals Profile');
+          expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
+        } finally { await page.context().close(); }
+      });
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+
+  console.log(`\n${passed} passed, ${failures.length} failed`);
+  if (failures.length) {
+    console.log('Failed:\n' + failures.map((f) => `  - ${f}`).join('\n'));
+    process.exit(1);
+  }
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });
