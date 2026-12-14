@@ -23,6 +23,9 @@ Files:
   figures for BYU–Hawaii and BYU, and BYU Marriott's average undergraduate
   starting salary (semester costs). Update it each year when new figures
   come out.
+- `resume-guide.json`: résumé sections and guidance from BYU Marriott's
+  official résumé template and BYU–Hawaii Career Services, plus the
+  semester check-in questions (résumé).
 
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).
