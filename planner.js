@@ -96,7 +96,13 @@ function render() {
   });
 
   // --- Summary ---
-  $('summary-remaining').textContent = String(total);
+  // When the plan stops at transfer, count only the classes planned here,
+  // and show the requirements left for BYU on their own line.
+  const atByu = leftAtTransfer.length;
+  $('summary-remaining').textContent = String(total - atByu);
+  $('summary-remaining-label').textContent = atByu ? 'Classes left at BYU–Hawaii' : 'Classes left';
+  $('summary-remaining-extra').hidden = !atByu;
+  $('summary-remaining-extra').textContent = atByu ? `+ ${atByu} to sort out at BYU` : '';
   $('summary-finish').textContent = last ? `${planner.termName(last.term)} ${last.year}` : (total ? '–' : 'Done');
   $('summary-finish-label').textContent = transfer ? 'Last BYU–Hawaii semester' : 'Planned finish';
   $('summary-cost').textContent = semesters.length ? formatMoney(costs.planCost(semesters)) : '–';

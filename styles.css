@@ -372,6 +372,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   overflow-wrap: break-word;
 }
 .stat-number.stat-small { font-size: 1.125rem; line-height: 1.25; }
+.stat-extra { margin-top: 4px; font-weight: 700; color: var(--ink); }   /* e.g. "+ 17 to sort out at BYU" */
 .stat-label { font-size: 0.9375rem; line-height: 1.3; color: var(--muted); }
 .summary .stat-wide { grid-column: 1 / -1; }
 
