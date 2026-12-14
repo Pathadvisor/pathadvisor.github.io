@@ -41,6 +41,7 @@ const AdvisorProfile = (() => {
         entries: [],                  // { id, section, org, location, title, start, end, bullets }
         checkIns: {}                  // semester key ('F-2026') -> 'added' | 'none'
       },
+      jobPosting: '',                 // last job posting pasted into the gap finder
       updatedAt: null
     };
   }
