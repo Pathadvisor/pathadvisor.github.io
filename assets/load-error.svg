@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 92">
+  <!-- Data couldn't load: a page with a warning badge. Hand-made for AI Advisor. -->
+  <path d="M34 16h36l16 16v50a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z" fill="#1C1F24"/>
+  <path d="M30 12h36l16 16v50a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#fff" stroke="#1C1F24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M66 12v12a4 4 0 0 0 4 4h12" fill="none" stroke="#1C1F24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 46h32M34 56h38M34 66h22" stroke="#C9CAC5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="85" cy="73" r="14" fill="#1C1F24"/>
+  <circle cx="82" cy="70" r="14" fill="#F8E09A" stroke="#1C1F24" stroke-width="3"/>
+  <path d="M82 62v9" stroke="#1C1F24" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="82" cy="77.5" r="2.2" fill="#1C1F24"/>
+</svg>

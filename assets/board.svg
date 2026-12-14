@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 140">
+  <!-- The game board: semesters are tiles, the token marks where you are,
+       Transfer and First job are special tiles. Hand-made for AI Advisor. -->
+  <path d="M34 38H258V110H62" fill="none" stroke="#1C1F24" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>
+  <g fill="#1C1F24">
+    <rect x="16" y="20" width="44" height="44" rx="10"/>
+    <rect x="72" y="20" width="44" height="44" rx="10"/>
+    <rect x="128" y="20" width="44" height="44" rx="10"/>
+    <rect x="184" y="20" width="44" height="44" rx="10"/>
+    <rect x="240" y="20" width="44" height="44" rx="10"/>
+    <rect x="240" y="92" width="44" height="44" rx="10"/>
+    <rect x="184" y="92" width="44" height="44" rx="10"/>
+    <rect x="128" y="92" width="44" height="44" rx="10"/>
+    <rect x="16" y="92" width="100" height="44" rx="10"/>
+  </g>
+  <g stroke="#1C1F24" stroke-width="3" stroke-linejoin="round">
+    <rect x="12" y="16" width="44" height="44" rx="10" fill="#BEE6DC"/>
+    <rect x="68" y="16" width="44" height="44" rx="10" fill="#BEE6DC"/>
+    <rect x="124" y="16" width="44" height="44" rx="10" fill="#fff"/>
+    <rect x="180" y="16" width="44" height="44" rx="10" fill="#fff"/>
+    <rect x="236" y="16" width="44" height="44" rx="10" fill="#F8E09A"/>
+    <rect x="236" y="88" width="44" height="44" rx="10" fill="#fff"/>
+    <rect x="180" y="88" width="44" height="44" rx="10" fill="#fff"/>
+    <rect x="124" y="88" width="44" height="44" rx="10" fill="#fff"/>
+    <rect x="12" y="88" width="100" height="44" rx="10" fill="#FF8F57"/>
+  </g>
+  <g fill="none" stroke="#1C1F24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 39l6 6 11-12"/>
+    <path d="M82 39l6 6 11-12"/>
+    <path d="M247 32h22m-6-6 6 6-6 6"/>
+    <path d="M269 45h-22m6-6-6 6 6 6"/>
+  </g>
+  <circle cx="149" cy="41" r="11" fill="#1C1F24"/>
+  <circle cx="146" cy="38" r="11" fill="#FF8F57" stroke="#1C1F24" stroke-width="3"/>
+  <path d="M62 97l3.5 8.2 8.9.8-6.7 5.9 2 8.6L62 116l-7.7 4.5 2-8.6-6.7-5.9 8.9-.8z" fill="#fff" stroke="#1C1F24" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

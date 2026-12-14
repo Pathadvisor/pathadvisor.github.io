@@ -4,28 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What If · AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="app-nav" aria-label="Pages">
+    <p class="app-brand">AI Academic &amp; Career Advisor</p>
+
+    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
+    <div class="tab-bar">
+      <a class="tab" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
+      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" class="tab tab-more is-current" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </div>
+
+    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-menu-head">
+        <p class="nav-menu-title">All pages</p>
+        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
+      </div>
+      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
+      <ul aria-labelledby="nav-plan">
+        <li><a href="index.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html" aria-current="page">What If</a></li>
+      </ul>
+      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
+      <ul aria-labelledby="nav-career">
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
+      <ul aria-labelledby="nav-together">
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <header class="site-header">
     <div class="container">
       <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>What If</h1>
       <p class="intro">Try a change and compare it with your plan now. Nothing is saved unless you choose to use it.</p>
-      <nav class="site-nav" aria-label="Pages">
-        <a href="index.html">Goals Profile</a>
-        <a href="planner.html">Semester Planner</a>
-        <a href="transfer.html">Transfer Check</a>
-        <a href="career.html">Career Timeline</a>
-        <a href="whatif.html" aria-current="page">What If</a>
-        <a href="resume.html">Résumé</a>
-        <a href="gap.html">Job Gap Finder</a>
-        <a href="radar.html">Recruiting Radar</a>
-        <a href="friends.html">Plan with Friends</a>
-        <a href="ask.html">Ask the Advisor</a>
-      </nav>
     </div>
   </header>
 
@@ -103,9 +135,12 @@
   <footer class="site-footer">
     <div class="container">
       <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+      <p>Not affiliated with BYU or BYU–Hawaii.</p>
     </div>
   </footer>
 
+  <script src="nav.js"></script>
+  <script src="motion.js"></script>
   <script src="profile-store.js"></script>
   <script src="planner-engine.js"></script>
   <script src="transfer-engine.js"></script>
