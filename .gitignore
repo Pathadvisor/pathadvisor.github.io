@@ -5,3 +5,6 @@ graphify-out/
 .playwright-cli/
 # Claude Code local-only settings (design hook)
 .claude/settings.local.json
+
+# Installed only by the GitHub test workflow
+node_modules/

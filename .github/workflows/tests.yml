@@ -1,0 +1,27 @@
+# Runs the safety-net tests (tests/run-tests.js) on GitHub's computers
+# for every pull request and every push to main.
+# Playwright is installed only here, for this run; nothing is added to the project.
+# GitHub's Ubuntu machines already have Google Chrome, which the tests use.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install Playwright for this run only
+        run: npm install --no-save --no-package-lock playwright-core
+      - name: Run the tests
+        run: node tests/run-tests.js

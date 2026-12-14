@@ -1,10 +1,13 @@
 /* Safety-net tests: run every check with one command.
      node tests/run-tests.js
-   Uses the Playwright that comes with the Playwright CLI (already installed)
-   and the Google Chrome on this computer. Nothing is saved in the project.
+   On this computer it uses the Playwright that comes with the Playwright CLI
+   (already installed) and Google Chrome. On GitHub, the test workflow
+   (.github/workflows/tests.yml) installs Playwright just for that run.
+   Nothing is saved in the project.
    It checks that:
    - every page loads at phone (375px) and laptop (1280px) sizes with no
-     console errors and no sideways scrolling, with and without a profile
+     console errors, no missing files (scripts, styles, pictures, data)
+     and no sideways scrolling, with and without a profile
    - an older saved profile (version 1) still loads
    - adding, editing and removing a class works on the Goals Profile
    - the class import reads every sample in tests/import-samples
@@ -97,6 +100,13 @@ async function newPage(browser, base, size, profile) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
+  // Any file the page asks this site for and doesn't get is a broken path.
+  page.on('response', (r) => {
+    if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`missing file (${r.status()}): ${r.url().slice(base.length)}`);
+  });
+  page.on('requestfailed', (r) => {
+    if (r.url().startsWith(base)) errors.push(`file failed to load: ${r.url().slice(base.length)}`);
+  });
   page.on('dialog', (d) => d.accept());
   page.errors = errors;
   return page;
