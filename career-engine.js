@@ -117,6 +117,8 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
     const goal = profile.careerGoal || 'your field';
 
     const fill = (text) => text
+      // With no goal set, drop "(your goal)" instead of writing "(your field)"
+      .replace(/ \(\{goal\}\)/g, profile.careerGoal ? ' ({goal})' : '')
       .replace(/{goal}/g, goal)
       .replace(/{program}/g, programName)
       .replace(/{registerBy}/g, career.byuhInternship.registerBy)
