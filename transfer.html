@@ -68,7 +68,7 @@
       <h2 id="summary-heading" class="visually-hidden">Summary</h2>
       <div class="stat">
         <span class="stat-number status-counts-text" id="summary-counts">–</span>
-        <span class="stat-label">Count</span>
+        <span class="stat-label">Counts</span>
       </div>
       <div class="stat">
         <span class="stat-number status-maybe-text" id="summary-maybe">–</span>
@@ -76,26 +76,24 @@
       </div>
       <div class="stat">
         <span class="stat-number status-no-text" id="summary-no">–</span>
-        <span class="stat-label">Don't count</span>
+        <span class="stat-label">Doesn't count</span>
       </div>
     </section>
 
     <!-- Shown if the data can't load -->
     <section class="card" id="load-error" hidden>
       <h2>Couldn't load transfer data</h2>
-      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+      <p>If you opened this page straight from a file on your computer, use the <a href="https://prestoncraigwilson-cmd.github.io/path-advisor/transfer.html">online version</a> instead (browsers block data files opened that way). Otherwise, check your connection and try again.</p>
+      <button type="button" class="btn btn-secondary" onclick="location.reload()">Try again</button>
     </section>
 
     <div id="transfer" hidden>
-      <section class="card" aria-labelledby="key-heading">
-        <h2 id="key-heading">What the labels mean</h2>
-        <ul class="key">
-          <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
-          <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
-          <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
-        </ul>
-        <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
+      <!-- What to do now: built by transfer.js from the results below -->
+      <section class="card" aria-labelledby="next-heading">
+        <h2 id="next-heading">Your next steps</h2>
+        <div id="next-steps"></div>
       </section>
+
 
       <!-- BYU Marriott admission prerequisites -->
       <section class="card" aria-labelledby="marriott-heading">
@@ -119,6 +117,19 @@
         <h2 id="planned-heading">Classes in your semester plan</h2>
         <p class="hint" id="planned-hint">From your <a href="planner.html">Semester Planner</a>, checked for the semester you'd take each class.</p>
         <div id="planned"></div>
+      </section>
+
+      <section class="card" aria-labelledby="key-heading">
+        <h2 id="key-heading">What the labels mean</h2>
+        <ul class="key">
+          <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
+          <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
+          <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
+          <li><span class="badge status-counts">Covered</span> A BYU Marriott prerequisite one of your classes counts for.</li>
+          <li><span class="badge status-maybe">Not covered yet</span> None of your classes counts for this prerequisite yet.</li>
+          <li><span class="badge status-take">Take at BYU</span> BYU Marriott only accepts this prerequisite from BYU itself, so plan it there.</li>
+        </ul>
+        <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
       </section>
 
       <section class="card" aria-labelledby="about-heading">

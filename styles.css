@@ -532,6 +532,7 @@ select {
 .status-counts { background: var(--counts); }
 .status-maybe  { background: var(--maybe); }
 .status-no     { background: var(--no); }
+.status-take   { background: var(--tip); }   /* a planning fact, not a "doesn't count" */
 .status-counts-text { color: var(--counts-text); }
 .status-maybe-text  { color: var(--maybe-text); }
 .status-no-text     { color: var(--no-text); }
@@ -728,7 +729,20 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
   align-items: flex-start;
   gap: 10px;
 }
-.check-detail { margin: 4px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.check-detail { margin: 4px 0 0; max-width: 68ch; color: var(--muted); font-size: 0.9375rem; }
+/* On phones the badge drops under the class name so the name isn't squeezed */
+@media (max-width: 480px) {
+  .check-top { flex-wrap: wrap; gap: 6px 10px; }
+  .check-top > div { flex: 1 1 100%; }
+}
+
+/* Transfer Check: "Your next steps" */
+.next-steps { margin: 12px 0 0; padding-left: 24px; }
+.next-steps li { margin-bottom: 14px; padding-left: 4px; }
+.next-steps li:last-child { margin-bottom: 0; }
+.next-steps li::marker { font: 800 1rem var(--font-display); }
+.next-step-action { margin-top: 10px; }
+.next-step-action .btn { min-height: var(--tap); }
 .counts-fold { margin-top: 8px; border-top: 2px dashed var(--ink); padding-top: 4px; }
 .counts-fold:first-child { margin-top: 0; border-top: 0; }
 .sub-heading { margin: 24px 0 8px; font-size: 1rem; }
