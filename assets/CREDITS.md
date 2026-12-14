@@ -61,5 +61,12 @@ SOFTWARE.
 
 ## Made for this project
 
-The tangerine token beside the app name, the drawn arrows in menus and
-checkboxes, and the page layouts were made by hand for this app.
+Drawn by hand for this app from basic shapes (no outside art):
+
+- `assets/logo-mark.svg`: the logo mark (three rising tiles and the player token), also the browser-tab icon
+- `assets/board.svg`: the game board on the "finish your Goals Profile" cards
+- `assets/empty-classes.svg`: the empty class list on the Goals Profile
+- `assets/load-error.svg`: the "couldn't load" cards
+
+The arrows in menus and checkboxes are drawn in `styles.css`.
+The Canva brand sheet uses only text and basic shapes, no Canva stock graphics.

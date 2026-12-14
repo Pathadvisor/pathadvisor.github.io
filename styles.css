@@ -142,14 +142,12 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   margin: 0 0 14px;
   font: 800 0.9375rem/1.2 var(--font-display);
 }
-.eyebrow::before {
+/* The logo mark (assets/logo-mark.svg) beside the app's name */
+.eyebrow::before, .app-brand::before {
   content: "";
   flex: none;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: var(--line);
-  box-shadow: var(--shadow-sm);
+  width: 28px; height: 28px;
+  background: url("assets/logo-mark.svg") center / contain no-repeat;
 }
 .intro { margin: 0; color: var(--muted); }
 
@@ -322,15 +320,6 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
     gap: 10px;
     margin: 0 0 6px;
     font: 800 0.9375rem/1.25 var(--font-display);
-  }
-  .app-brand::before {
-    content: "";
-    flex: none;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: var(--line);
-    box-shadow: var(--shadow-sm);
   }
 
   .tab-bar, .nav-menu-head, .nav-scrim { display: none !important; }
@@ -603,6 +592,17 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
 @keyframes wait-to-show { from { opacity: 0; } }
 @keyframes loading-pulse { to { opacity: 0.6; } }  /* still readable at its faintest */
 
+/* Hand-drawn art (assets/*.svg), added with CSS so the page markup stays the same */
+#setup-needed::before, #load-error::before, #classes-empty::before {
+  content: "";
+  display: block;
+  margin: 0 auto 14px;
+  background: center / contain no-repeat;
+}
+#setup-needed::before { width: 100%; max-width: 296px; aspect-ratio: 296 / 140; background-image: url("assets/board.svg"); }
+#classes-empty::before { width: 120px; aspect-ratio: 120 / 92; background-image: url("assets/empty-classes.svg"); }
+#load-error::before { width: 110px; aspect-ratio: 110 / 92; background-image: url("assets/load-error.svg"); }
+
 /* ---- 12. Saving and status messages ---- */
 .save-status {
   min-height: 1.5em;
@@ -862,6 +862,60 @@ details[open] > .details-summary::before { transform: rotate(90deg); }
 .friend-term { font-weight: 700; margin: 12px 0 0; }
 
 /* =========================================================
+   Motion (with motion.js). All of it is skipped when the
+   device asks for reduced motion (see the end of this file).
+   ========================================================= */
+
+/* Page-to-page: a quick cross-fade; the menu stays still */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+.tab-bar { view-transition-name: tab-bar; }
+@media (min-width: 960px) { .app-nav { view-transition-name: side-nav; } }
+
+/* Cards and summary numbers ease in when they appear (and when the plan redraws) */
+@keyframes card-in { from { opacity: 0; translate: 0 10px; } }
+main .card, .summary .stat { animation: card-in .4s cubic-bezier(.2, .7, .3, 1) both; }
+.summary .stat:nth-child(2), main > div > .card:nth-child(2), .semester:nth-child(2) { animation-delay: .05s; }
+.summary .stat:nth-child(3), main > div > .card:nth-child(3), .semester:nth-child(3) { animation-delay: .1s; }
+main > div > .card:nth-child(n+4), .semester:nth-child(n+4) { animation-delay: .15s; }
+
+/* Tap feedback on the menu */
+.tab, .nav-menu a { transition: scale var(--quick) ease; }
+.tab:active, .nav-menu a:active { scale: .94; }
+
+/* "Saved ✓": the save message floats above the tab bar, pops in, then fades */
+.save-status:not(:empty) {
+  position: fixed;
+  left: 50%;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 35;
+  translate: -50% 0;
+  max-width: min(90vw, 480px);
+  margin: 0;
+  pointer-events: none;
+}
+@media (min-width: 960px) {
+  .save-status:not(:empty) { left: calc(50% + 136px); bottom: 28px; }
+}
+.save-status.is-saved::before { content: "✓ " / ""; color: var(--have); }
+.save-status.is-error { color: var(--error); border-color: var(--error); }
+.save-status.is-saved, .save-status.is-error { animation: pop .45s var(--spring) both; }
+.save-status.is-gone { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+@keyframes pop { from { opacity: 0; scale: .7; } }
+
+/* Celebration confetti (made by motion.js) */
+.confetti {
+  position: fixed;
+  z-index: 50;
+  width: 9px; height: 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* =========================================================
    Screen sizes, printing and reduced motion
    ========================================================= */
 
@@ -905,4 +959,5 @@ details[open] > .details-summary::before { transform: rotate(90deg); }
     scroll-behavior: auto !important;
   }
   .btn:hover, .btn:active { transform: none; }
+  .tab:active, .nav-menu a:active { scale: none; }
 }

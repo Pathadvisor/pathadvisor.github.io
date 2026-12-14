@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92">
+  <!-- Empty class list: a stack of class cards and an add badge. Hand-made for AI Advisor. -->
+  <rect x="18" y="12" width="70" height="50" rx="8" fill="#FFE3D3" stroke="#1C1F24" stroke-width="3" transform="rotate(-8 53 37)"/>
+  <rect x="32" y="28" width="70" height="50" rx="8" fill="#1C1F24"/>
+  <rect x="28" y="24" width="70" height="50" rx="8" fill="#fff" stroke="#1C1F24" stroke-width="3"/>
+  <path d="M38 40h34M38 50h48M38 60h24" stroke="#C9CAC5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="97" cy="73" r="13" fill="#1C1F24"/>
+  <circle cx="94" cy="70" r="13" fill="#FF8F57" stroke="#1C1F24" stroke-width="3"/>
+  <path d="M94 63v14M87 70h14" stroke="#1C1F24" stroke-width="3" stroke-linecap="round"/>
+</svg>
