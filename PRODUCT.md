@@ -32,7 +32,7 @@ Students fill in a Goals Profile once (or import classes from a degree audit, tr
   - Majors beyond business and schools beyond BYU–Hawaii → BYU Provo.
 
 ## Brand Commitments
-- Name in use: "AI Academic & Career Advisor"; site address `/path-advisor/`.
+- Name in use: "AI Academic & Career Advisor"; site address `pathadvisor.github.io`.
 - Voice: friendly and plain, short sentences, like a helpful older student.
 - Not affiliated with BYU or BYU–Hawaii; never use their logos, seals or official branding.
 - Existing visual identity (board-game metaphor, hand-drawn art, logo mark) is recorded in the code; see `styles.css` and `assets/`.

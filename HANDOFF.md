@@ -6,7 +6,7 @@ has Preston's workflow rules. Follow them throughout.
 ## Where things stand
 
 Every feature listed in CLAUDE.md is built, merged into `main` and live at
-https://prestoncraigwilson-cmd.github.io/path-advisor/ (GitHub Pages
+https://pathadvisor.github.io/ (GitHub Pages
 publishes `main` automatically).
 
 ## How the code is organized

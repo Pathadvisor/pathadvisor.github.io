@@ -2,7 +2,7 @@
 
 Thanks for trying this! It takes about 10 minutes.
 
-**Open it here (phone or laptop):** https://prestoncraigwilson-cmd.github.io/path-advisor/
+**Open it here (phone or laptop):** https://pathadvisor.github.io/
 
 ## What it is
 
