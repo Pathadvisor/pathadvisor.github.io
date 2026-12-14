@@ -609,6 +609,7 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
 }
 /* While a page asks the student to set up their profile, its empty summary numbers stay hidden */
 main:has(#setup-needed:not([hidden])) .summary { display: none; }
+body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /* no summary to make room for */
 @keyframes wait-to-show { from { opacity: 0; } }
 @keyframes loading-pulse { to { opacity: 0.6; } }  /* still readable at its faintest */
 
