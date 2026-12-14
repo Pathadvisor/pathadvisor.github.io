@@ -11,6 +11,9 @@
    ========================================================= */
 
 const $ = (id) => document.getElementById(id);
+
+// The labels list is open on laptops and one tap away on phones
+$('key-fold').open = window.matchMedia('(min-width: 960px)').matches;
 let profile = AdvisorProfile.load();
 let requirements, equivalencies, marriott, planner, transfer;
 const defaultProgram = () => AdvisorProfile.defaultProgram(profile);
