@@ -5,20 +5,23 @@ A web page that helps college students plan their path from freshman year to a f
 The first version is for BYU–Hawaii business students (accounting, finance, business
 management) who plan to transfer to BYU Provo.
 
-First-version features:
+First-version features (all built and live):
 1. Goals profile: major, transfer school, career goal, graduation date, classes taken.
 2. Semester planner: a class plan for each remaining semester, with prerequisites in order.
 3. Transfer check: marks each BYU–Hawaii class as counts / maybe / doesn't count at BYU Provo, with its source.
 4. Career timeline: when to apply for internships, join clubs, build a résumé and network.
 5. Ask the advisor: AI chat that answers from the student's plan and official sources.
+   (Built as a "Copy for AI" page: it copies the plan into a free AI chat, so no API key or server is needed.)
 
-Planned after the first version, in this order:
+Added after the first version (all built and live):
 1. What if mode: try major/minor/summer/transfer changes and see graduation date and cost change.
 2. Cost of each semester: tuition and lost income for each semester and each extra one.
 3. Résumé that grows with you: asks each semester what the student did and keeps a résumé ready.
 4. Dream-job gap finder: compares a pasted job posting to the student's skills and experience.
 5. Recruiting radar: reminders for internship and recruiting deadlines in the student's field.
-6. Plan with friends: shared plans to take classes together (needs accounts, so it comes last).
+6. Plan with friends: shared plans to take classes together (built with share links, so no accounts are needed).
+
+See HANDOFF.md for how the code is organized and the yearly data upkeep.
 
 Key design rule: official catalogs and transfer guides decide what counts (fixed rules).
 The AI builds and explains the plan but never guesses whether a class transfers.
