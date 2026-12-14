@@ -1,0 +1,16 @@
+   SAMPLE - FAKE DATA      Page 1 of 3
+Fall    2025
+ACCT  200     Principles  of  Accounting I     3.0   A
+acct 200 lowercase line should still be ignored
+ACCT-210 Principles of Accounting II 3.00 B+  Winter 2026
+   SAMPLE - FAKE DATA      Page 2 of 3
+Fall    2025
+ACCT  200     Principles  of  Accounting I     3.0   A
+MATH107 Quantitative Reasoning 3 C
+GEOG 101 Intro to Geography (not in catalog) 3.0 A-
+SAT 590 Math score
+Room 101   PO Box 1940
+ACCT 210 retaken  3.0 A  Fall 2026
+   SAMPLE - FAKE DATA      Page 3 of 3
+Prereq: ACCT 210 and MATH 110
+Total credits 13.0

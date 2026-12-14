@@ -861,6 +861,55 @@ details[open] > .details-summary::before { transform: rotate(90deg); }
 .friend h4 { margin: 16px 0 4px; }
 .friend-term { font-weight: 700; margin: 12px 0 0; }
 
+/* Import my classes (import.html) */
+.import-link { margin: 0 0 18px; }
+.import-link .hint { margin-top: 6px; }
+.source-choices { display: grid; gap: 10px; margin-bottom: 8px; }
+.source-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--line-thin);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.source-choice:has(input:checked) { background: var(--accent-soft); }
+.source-choice input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+.source-choice strong { display: block; }
+.source-choice .hint { display: block; margin: 2px 0 0; }
+.how-to { margin-top: 18px; }
+.how-to h3 { margin-bottom: 6px; }
+.how-to ol { margin: 0; padding-left: 22px; }
+.how-to li { margin-bottom: 6px; }
+kbd {
+  padding: 1px 6px;
+  font: 700 0.8125rem/1.4 var(--font-body);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+input[type="file"] { min-height: var(--tap); padding: 10px; background: var(--surface); }
+.import-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.import-item { padding: 14px 0; border-top: 2px dashed var(--ink); }
+.import-item:first-child { border-top: 0; }
+.import-item.is-off .import-title, .import-item.is-off .class-meta { color: var(--muted); text-decoration: line-through; }
+.import-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.import-title { font-weight: 700; color: var(--ink); }
+.import-item .class-meta { margin: 4px 0 6px 38px; }
+.import-notes { margin: 0 0 6px 38px; padding-left: 18px; color: var(--muted); font-size: 0.9375rem; }
+.import-edit { margin-left: 38px; }
+.import-edit summary { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; cursor: pointer; }
+.import-fields { padding-top: 8px; }
+@media (max-width: 360px) {
+  .import-item .class-meta, .import-notes, .import-edit { margin-left: 0; }
+}
+
 /* =========================================================
    Motion (with motion.js). All of it is skipped when the
    device asks for reduced motion (see the end of this file).

@@ -1,0 +1,27 @@
+SAMPLE DEGREE AUDIT - FAKE DATA FOR TESTING ONLY
+Student: Kai Sample        ID: 0000000        Degree: Bachelor of Science
+Major: Accounting          Catalog Year: 2025-2026
+Overall GPA 3.62
+
+Holokai Foundations                                    COMPLETE
+  STDEV 101   Holokai Foundations          A     2.0   Fall 2025
+
+Religion Core                                          IN PROGRESS
+  REL 200     The Eternal Family           A-    2.0   Fall 2025
+  REL 225     Foundations of the Restoration  IP  2.0  Fall 2026
+  Still needed: 1 Class in REL 250 or REL 275
+
+Accounting Core                                        IN PROGRESS
+  ACCT 200    Principles of Accounting I   A     3.0   Fall 2025
+  ACCT 210    Principles of Accounting II  IP    3.0   Fall 2026
+  BUSM 186    Foundations of Data Analytics  B+  3.0   Winter 2026
+  MATH 121    Principles of Statistics     B     3.0   Winter 2026
+  ECON 200    Principles of Microeconomics  B+   3.0   Winter 2026
+  Still needed: ACCT 301, ACCT 302 and ACCT 312
+  Prerequisite for ACCT 301: ACCT 210
+
+Electives
+  HIST 201    World History (sample)       A     3.0   Winter 2026
+  ART 105     Drawing (sample)             W     3.0   Winter 2026
+
+Page 2 of 2   Printed 12/13/2026   SAMPLE - NOT AN OFFICIAL RECORD

@@ -23,6 +23,7 @@ Each page is one HTML file plus one script with the same name
 | `career-engine.js` | Career timeline dates and steps. |
 | `cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `styles.css` | One stylesheet for every page. |
+| `import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `import.js`). |
 
 Official data lives in `data/` as JSON, each file with its sources and the
 date it was retrieved. See `data/README.md`.
@@ -39,6 +40,20 @@ date it was retrieved. See `data/README.md`.
   before each date.
 - Pages list only BYU–Hawaii catalog classes. Placeholders such as
   "Religion elective 1" are left out of anything shared or copied.
+
+- **Import my classes** (`import.html`) reads a pasted degree audit,
+  transcript or Canvas course list, or a PDF, all in the browser. There is
+  no Canvas connection: that needs a developer key from BYU–Hawaii (see
+  `CANVAS-IT-EMAIL-DRAFT.md`). The pasted text is never saved; only the
+  classes the student checks are added, in the same shape as typed ones.
+  The reader guesses at layouts, so when a real audit is read wrong, add a
+  fake-data copy of that layout to `tests/import-samples/` and to
+  `tests/check-import.js`, then run `node tests/check-import.js`.
+- **PDF.js** (Mozilla, Apache 2.0) is pinned at 6.5.438 in
+  `vendor/pdfjs-6.5.438/` and loaded only when a student picks a PDF. To
+  update it, copy `legacy/build/pdf.min.mjs` and `pdf.worker.min.mjs` from
+  the new `pdfjs-dist` release into a new folder and change `PDFJS` in
+  `import.js`.
 
 ## Yearly upkeep
 
