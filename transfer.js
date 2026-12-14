@@ -57,7 +57,25 @@ function el(tag, className, text) {
 const BADGE_TEXT = { counts: 'Counts', maybe: 'Maybe', no: 'Doesn\'t count' };
 
 // A list of rows: name on the left, status badge on the right, details below.
+// Classes that count are folded away when there are several, so the
+// Maybe and Doesn't count classes (the ones to act on) stay in view.
 function list(rows) {
+  const counted = rows.filter((r) => r.status === 'counts');
+  if (counted.length < 3) return rowList(rows);
+  const wrap = el('div');
+  const rest = rows.filter((r) => r.status !== 'counts');
+  if (rest.length) wrap.append(rowList(rest));
+  const fold = el('details', 'counts-fold');
+  const label = el('summary', 'details-summary', `Show ${counted.length} classes that count`);
+  fold.addEventListener('toggle', () => {
+    label.textContent = `${fold.open ? 'Hide' : 'Show'} ${counted.length} classes that count`;
+  });
+  fold.append(label, rowList(counted));
+  wrap.append(fold);
+  return wrap;
+}
+
+function rowList(rows) {
   const ul = el('ul', 'check-list');
   rows.forEach((r) => {
     const li = el('li', 'check-item');

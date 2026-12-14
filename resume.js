@@ -166,6 +166,7 @@ function showFieldsFor(sectionId) {
 function resetForm() {
   editingId = null;
   ['eTitle', 'eOrg', 'eLocation', 'eStart', 'eEnd', 'eBullets', 'eLine'].forEach((id) => { $(id).value = ''; });
+  markEmptyMonths();
   $('entry-error').textContent = '';
   $('entry-form-heading').textContent = 'Add to your résumé';
   $('entry-submit').textContent = 'Add to résumé';
@@ -185,6 +186,7 @@ function startEdit(id) {
     $('eLocation').value = e.location;
     $('eStart').value = e.start;
     $('eEnd').value = e.end;
+    markEmptyMonths();
     $('eBullets').value = e.bullets.join('\n');
   } else {
     $('eLine').value = e.title;
@@ -405,3 +407,13 @@ fetch('data/resume-guide.json')
     setup();
   })
   .catch(() => { $('load-error').hidden = false; });
+
+// Empty month boxes hide the browser's "-------- ----" placeholder until tapped.
+function markEmptyMonths() {
+  ['eStart', 'eEnd'].forEach((id) => $(id).classList.toggle('is-empty', !$(id).value));
+}
+['eStart', 'eEnd'].forEach((id) => {
+  $(id).addEventListener('input', markEmptyMonths);
+  $(id).addEventListener('change', markEmptyMonths);
+});
+markEmptyMonths();

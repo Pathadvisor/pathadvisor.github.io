@@ -191,7 +191,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   border: var(--line-thin);
   border-radius: 14px;
 }
-.nav-menu a[aria-current="page"] { background: var(--accent); box-shadow: var(--shadow-sm); }
+.nav-menu a[aria-current="page"], .nav-menu a.is-current { background: var(--accent); box-shadow: var(--shadow-sm); }
 
 @media (max-width: 959.98px) {
   /* Leave room at the bottom of every page for the tab bar */
@@ -284,7 +284,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   .nav-close .icon { width: 20px; height: 20px; }
   .nav-menu ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .nav-menu a { background: var(--surface); box-shadow: var(--shadow-sm); }
-  .nav-menu a[aria-current="page"] { background: var(--accent); }
+  .nav-menu a[aria-current="page"], .nav-menu a.is-current { background: var(--accent); }
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -326,7 +326,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   .nav-menu ul { display: grid; gap: 4px; }
   .nav-menu a { border-color: transparent; border-radius: 12px; }
   .nav-menu a:hover { background: var(--paper); }
-  .nav-menu a[aria-current="page"] { background: var(--accent); border-color: var(--ink); }
+  .nav-menu a[aria-current="page"], .nav-menu a.is-current { background: var(--accent); border-color: var(--ink); }
 }
 
 /* ---- 6. Summary numbers (overlap the header a little) ---- */
@@ -337,6 +337,15 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   gap: 12px;
   margin-top: -36px;
 }
+/* Hide the header's edge line in the gaps between the cards; it still runs out to both sides */
+.summary::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 33px; height: 3px;
+  background: var(--paper);
+}
+.summary > .stat { position: relative; }
 .stat {
   display: flex;
   flex-direction: column;
@@ -454,7 +463,7 @@ select {
 @media (forced-colors: active) {
   .check input, select { appearance: auto; -webkit-appearance: auto; }
   /* Colors are replaced in this mode, so underline the page you're on */
-  .tab[aria-current="page"], .tab.is-current, .nav-menu a[aria-current="page"] { text-decoration: underline 3px; text-underline-offset: 4px; }
+  .tab[aria-current="page"], .tab.is-current, .nav-menu a[aria-current="page"], .nav-menu a.is-current { text-decoration: underline 3px; text-underline-offset: 4px; }
 }
 
 /* ---- 9. Buttons ---- */
@@ -720,6 +729,8 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
   gap: 10px;
 }
 .check-detail { margin: 4px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.counts-fold { margin-top: 8px; border-top: 2px dashed var(--ink); padding-top: 4px; }
+.counts-fold:first-child { margin-top: 0; border-top: 0; }
 .sub-heading { margin: 24px 0 8px; font-size: 1rem; }
 
 /* ---- Career Timeline ---- */
@@ -801,6 +812,7 @@ main:has(> div[id][hidden]):not(:has(> section.card:not([hidden]))) .stat-number
 details[open] > .details-summary::before { transform: rotate(90deg); }
 
 /* ---- Résumé ---- */
+input[type="month"].is-empty:not(:focus)::-webkit-datetime-edit { color: transparent; }
 .checkin { background: var(--accent-soft); }
 .guide-list { padding-left: 1.25rem; }
 .guide-list li { margin-bottom: 8px; }
@@ -894,7 +906,20 @@ kbd {
   border: 1.5px solid var(--ink);
   border-radius: 6px;
 }
-input[type="file"] { min-height: var(--tap); padding: 10px; background: var(--surface); }
+input[type="file"] { min-height: var(--tap); padding: 8px 10px; background: var(--surface); font: inherit; color: var(--muted); }
+input[type="file"]::file-selector-button {
+  min-height: 36px;
+  margin-right: 12px;
+  padding: 6px 14px;
+  font: 700 0.9375rem/1 var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--line-thin);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { background: var(--accent-soft); }
 .import-list { list-style: none; margin: 0 0 16px; padding: 0; }
 .import-item { padding: 14px 0; border-top: 2px dashed var(--ink); }
 .import-item:first-child { border-top: 0; }
