@@ -32,18 +32,87 @@ function renderMarriott(items) {
     + (program.minPrereqGPA ? ` A prerequisite GPA of at least ${program.minPrereqGPA.toFixed(1)} is required to apply.` : ' A 3.0 prerequisite GPA is preferred but not required.');
   box.append(facts);
 
+  const status = (p) => ({ prereq: p, ...transfer.prereqStatus(p, items) });
+  const required = program.required.map(status);
   box.append(el('h3', 'sub-heading', 'Required'));
-  box.append(list(program.required.map((p) => transfer.prereqStatus(p, items))));
+  box.append(list(required));
 
   if (program.chooseCredits) {
     box.append(el('h3', 'sub-heading', `Plus ${program.chooseCredits.credits} credits from this list`));
-    box.append(list(program.chooseCredits.from.map((p) => transfer.prereqStatus(p, items))));
+    box.append(list(program.chooseCredits.from.map(status)));
   }
 
-  box.append(el('h3', 'sub-heading', 'BYU Marriott rules for transfer students'));
+  // The rules are long, so they start folded
+  const fold = el('details', 'counts-fold');
+  fold.append(el('summary', 'details-summary', `BYU Marriott rules for transfer students (${marriott.rules.length})`));
   const rules = el('ul');
   marriott.rules.forEach((r) => rules.append(el('li', '', r)));
-  box.append(rules);
+  fold.append(rules);
+  box.append(fold);
+  return required;
+}
+
+// "Your next steps": the few things to do, gathered from the rows below,
+// so the same advice isn't repeated on every class.
+function renderNextSteps(taken, planned, required) {
+  const box = $('next-steps');
+  box.innerHTML = '';
+  const all = [...taken, ...planned];
+  const codes = (items) => [...new Set(items.map((i) => i.code))].join(', ');
+
+  if (!all.length) {
+    box.append(el('p', '', 'Add the classes you\'ve taken and pick your major, and this page will check each one against BYU\'s records.'));
+    const actions = el('div', 'actions');
+    actions.append(linkButton('Go to Goals Profile', 'index.html', 'btn-primary'), linkButton('Import my classes', 'import.html', 'btn-secondary'));
+    box.append(actions);
+    return;
+  }
+
+  box.append(el('p', 'hint', `Checked ${all.length} ${all.length === 1 ? 'class' : 'classes'}: ${taken.length} taken, ${planned.length} in your semester plan.`));
+  const steps = el('ol', 'next-steps');
+  const step = (title, text, link) => {
+    const li = el('li');
+    li.append(el('strong', '', title), ' ', text);
+    if (link) {
+      const row = el('div', 'next-step-action');
+      row.append(link);
+      li.append(row);
+    }
+    steps.append(li);
+  };
+
+  const toEvaluate = all.filter((i) => i.result.link && i.result.link.href === EVALUATION_URL);
+  if (toEvaluate.length) {
+    step(`Ask BYU to check ${toEvaluate.length} ${toEvaluate.length === 1 ? 'class' : 'classes'}.`,
+      `BYU has no answer yet for ${codes(toEvaluate)} in the semester you take ${toEvaluate.length === 1 ? 'it' : 'them'}. It's free, and BYU says it answers within three business days.`,
+      linkButton('Request a BYU evaluation (BYU site)', EVALUATION_URL, 'btn-secondary btn-small'));
+  }
+  const atByu = required.filter((r) => r.badge === 'Take at BYU');
+  if (atByu.length) {
+    step(`Plan ${atByu.map((r) => r.prereq).join(' and ')} at BYU.`,
+      `BYU Marriott only accepts ${atByu.length === 1 ? 'this prerequisite' : 'these prerequisites'} from BYU itself.`);
+  }
+  const notCovered = required.filter((r) => r.badge === 'Not covered yet');
+  if (notCovered.length) {
+    step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}.`,
+      'None of your classes counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
+  }
+  const electives = all.filter((i) => i.result.headline.startsWith('Elective credit only'));
+  if (electives.length) {
+    step(`Ask the BYU major advisement center about ${electives.length} ${electives.length === 1 ? 'class' : 'classes'}.`,
+      `BYU counts ${codes(electives)} as extra credit, not as a set BYU course. The advisement center decides whether ${electives.length === 1 ? 'it' : 'they'} can fill a major requirement.`);
+  }
+  if (!steps.children.length) {
+    box.append(el('p', '', 'Nothing to do right now: BYU has an answer for every class.'));
+  } else {
+    box.append(steps);
+  }
+}
+
+function linkButton(text, href, kind) {
+  const a = el('a', `btn btn-link ${kind}`, text);
+  a.href = href;
+  return a;
 }
 
 
@@ -55,6 +124,7 @@ function el(tag, className, text) {
 }
 
 const BADGE_TEXT = { counts: 'Counts', maybe: 'Maybe', no: 'Doesn\'t count' };
+const EVALUATION_URL = 'https://commtech.byu.edu/noauth/transferEquivalency/request/request.php';
 
 // A list of rows: name on the left, status badge on the right, details below.
 // Classes that count are folded away when there are several, so the
@@ -81,14 +151,23 @@ function rowList(rows) {
     const li = el('li', 'check-item');
     const top = el('div', 'check-top');
     const name = el('div');
+    const prereq = !r.code && /^([A-Z]{2,5} \d{3}[A-Z]?): (.+)$/.exec(r.label);
     if (r.code) name.append(el('span', 'course-code', r.code), document.createTextNode(r.title ? ' ' + r.title : ''));
+    else if (prereq) name.append(el('span', 'course-code', prereq[1]), document.createTextNode(' ' + prereq[2]));
     else name.append(el('strong', '', r.label));
     if (r.sub) name.append(el('span', 'course-note', r.sub));
-    top.append(name, el('span', `badge status-${r.status}`, r.badge || BADGE_TEXT[r.status]));
+    const look = r.badge === 'Take at BYU' ? 'take' : r.status;
+    top.append(name, el('span', `badge status-${look}`, r.badge || BADGE_TEXT[r.status]));
     li.append(top);
     const detail = el('p', 'check-detail');
-    detail.append(el('strong', '', r.headline + '. '), document.createTextNode(r.detail || ''));
-    if (r.link) {
+    // Classes BYU hasn't evaluated are gathered in "Your next steps",
+    // so each row keeps only its short answer instead of the same paragraph and link.
+    const toEvaluate = r.link && r.link.href === EVALUATION_URL;
+    const text = toEvaluate && !r.byu && /^Not evaluated/.test(r.headline)
+      ? 'Listed in your next steps above.'
+      : (r.detail || '');
+    detail.append(el('strong', '', r.headline + '. '), document.createTextNode(text));
+    if (r.link && !toEvaluate) {
       detail.append(' ');
       const a = el('a', '', r.link.text);
       a.href = r.link.href;
@@ -112,7 +191,8 @@ function render() {
   const planned = transfer.plannedItems();
   const all = [...taken, ...planned];
 
-  renderMarriott(all);
+  const required = renderMarriott(all);
+  renderNextSteps(taken, planned, required);
 
   const takenBox = $('taken');
   takenBox.innerHTML = '';
@@ -142,7 +222,7 @@ function render() {
 function fillProgramChoice() {
   const select = $('byuProgram');
   Object.keys(marriott.programs).forEach((name) => {
-    const suffix = name === defaultProgram() ? ' (matches your major)' : '';
+    const suffix = name === defaultProgram() ? ' · your major' : '';
     select.add(new Option(name + suffix, name));
   });
   select.value = profile.transferSettings.byuProgram || defaultProgram();
@@ -154,7 +234,10 @@ function fillProgramChoice() {
     } catch {
       $('save-status').textContent = 'Could not save. Your browser may be blocking storage.';
     }
+    const open = [...document.querySelectorAll('#transfer details')].map((d) => d.open);
     render();
+    const folds = document.querySelectorAll('#transfer details');
+    if (folds.length === open.length) folds.forEach((d, i) => { d.open = open[i]; });
   });
 }
 
@@ -178,7 +261,8 @@ Promise.all([
       planner = createPlanner(profile, requirements, { transferValue: transferValue(profile, { equivalencies, marriott }) });
     }
     transfer = createTransferCheck(profile, { equivalencies, marriott, planner });
-    $('retrieved').textContent = equivalencies._about.retrieved;
+    $('retrieved').textContent = new Date(equivalencies._about.retrieved + 'T12:00:00')
+      .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     $('transfer').hidden = false;
     fillProgramChoice();
     render();
