@@ -66,6 +66,20 @@ Official figures change every year. Check the sources and update:
 
 ## Testing a change
 
+Run all the automated tests with one command from this folder:
+
+```
+node tests/run-tests.js
+```
+
+It takes about a minute and uses the Playwright CLI and Google Chrome that are
+already installed (no `npm install`). It checks every page at phone and laptop
+sizes for console errors and sideways scrolling, that an older saved profile
+still loads, adding/editing/removing a class, and the class import with every
+file in `tests/import-samples/`. It ends with "0 failed" when all is well.
+
+Then try it by hand:
+
 1. Run a local server from this folder: `python3 -m http.server 8000`, then
    open http://localhost:8000.
 2. Try the change with a sample profile, including on a phone-sized screen.
