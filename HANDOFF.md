@@ -55,6 +55,15 @@ date it was retrieved. See `data/README.md`.
   the new `pdfjs-dist` release into a new folder and change `PDFJS` in
   `import.js`.
 
+- **Friend testing** (`testing.js`, loaded on every page): the feedback line in
+  every footer and the "Try with a sample student" button. **The feedback link
+  is set in one place: `FEEDBACK_URL` at the top of `testing.js`.** While it
+  says `PASTE-FEEDBACK-LINK-HERE`, the footer shows a plain line with no link.
+  The sample student is stored in `advisorProfile` like any profile; the
+  student's own profile is kept under `advisorProfileBackup` until they choose
+  "Clear sample", and `advisorSampleActive` marks that the sample is loaded.
+  `TESTING-GUIDE.md` is the note to send friends.
+
 ## Yearly upkeep
 
 Official figures change every year. Check the sources and update:
