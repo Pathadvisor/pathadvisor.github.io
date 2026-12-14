@@ -381,6 +381,47 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---- Very narrow phones: stack paired fields ---- */
+/* Résumé */
+.checkin { border-left: 4px solid var(--color-primary); }
+.guide-list { padding-left: 1.25rem; }
+.guide-list li { margin-bottom: 8px; }
+.resume-sheet {
+  margin-top: 16px;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: #000;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.rs-head { text-align: center; margin-bottom: 8px; }
+.rs-name { margin: 0; font-size: 1.375rem; font-weight: 700; }
+.rs-contact { margin: 2px 0 0; }
+.rs-section { margin-top: 12px; }
+.rs-title { margin: 0 0 6px; padding-bottom: 2px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #000; }
+.rs-row { display: flex; justify-content: space-between; gap: 12px; }
+.rs-org { font-weight: 700; margin-top: 6px; }
+.rs-role { font-style: italic; }
+.rs-right { text-align: right; white-space: nowrap; }
+.rs-bullets { margin: 2px 0 4px; padding-left: 1.25rem; }
+.rs-bullets li { margin: 0; }
+@media (max-width: 480px) {
+  .rs-row { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+  .rs-right { text-align: left; }
+}
+
+@media print {
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  #resume-preview, #resume-preview * { visibility: visible; }
+  #resume-preview { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; border: 0; font-size: 11pt; }
+  .no-print { display: none !important; }
+  @page { margin: 0.75in; }
+}
+
 @media (max-width: 360px) {
   .row { grid-template-columns: 1fr; gap: 0; }
 }

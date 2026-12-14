@@ -36,6 +36,11 @@ const AdvisorProfile = (() => {
         living: 'onCampus',           // 'onCampus' | 'offCampus' | 'family'
         salary: null                  // expected starting salary; null = BYU Marriott average
       },
+      resume: {                       // used by the Résumé page
+        phone: '', email: '', linkedin: '', gpa: '',
+        entries: [],                  // { id, section, org, location, title, start, end, bullets }
+        checkIns: {}                  // semester key ('F-2026') -> 'added' | 'none'
+      },
       updatedAt: null
     };
   }
@@ -46,6 +51,7 @@ const AdvisorProfile = (() => {
     profile.plannerSettings = { ...blank().plannerSettings, ...(saved.plannerSettings || {}) };
     profile.transferSettings = { ...blank().transferSettings, ...(saved.transferSettings || {}) };
     profile.costSettings = { ...blank().costSettings, ...(saved.costSettings || {}) };
+    profile.resume = { ...blank().resume, ...(saved.resume || {}) };
     // Version 1 listed "Finance" as a major. At BYU–Hawaii, Finance is a
     // concentration inside Business Management.
     if (profile.major === 'Finance') {

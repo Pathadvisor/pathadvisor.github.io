@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Résumé</h1>
+      <p class="intro">Add what you did each semester, and keep a résumé ready in BYU Marriott's format.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="whatif.html">What If</a>
+        <a href="resume.html" aria-current="page">Résumé</a>
+        <a href="ask.html">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="load-error" hidden>
+      <h2>The résumé guide couldn't load</h2>
+      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+    </section>
+
+    <div id="resume-app" hidden>
+      <!-- 1. Semester check-in -->
+      <section class="card checkin" aria-labelledby="checkin-heading">
+        <h2 id="checkin-heading"></h2>
+        <div id="checkin-body"></div>
+      </section>
+
+      <!-- 2. Contact details -->
+      <section class="card" aria-labelledby="details-heading">
+        <h2 id="details-heading">Your details</h2>
+        <p class="hint">Your name, major and expected graduation come from your <a href="index.html">Goals Profile</a>.</p>
+        <form id="details-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="rPhone">Phone</label>
+              <input id="rPhone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="rEmail">Email</label>
+              <input id="rEmail" type="email" autocomplete="email">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="rLinkedin">LinkedIn (optional)</label>
+              <input id="rLinkedin" type="text" aria-describedby="linkedin-hint">
+              <p class="hint" id="linkedin-hint">For example: linkedin.com/in/yourname</p>
+            </div>
+            <div class="field">
+              <label for="rGpa">GPA (optional)</label>
+              <input id="rGpa" type="text" inputmode="decimal" aria-describedby="gpa-hint">
+              <p class="hint" id="gpa-hint">For example: 3.75</p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Entries -->
+      <section class="card" aria-labelledby="entries-heading">
+        <h2 id="entries-heading">What you've done</h2>
+        <p class="empty" id="entries-empty">Nothing added yet. Add your first item below.</p>
+        <ul class="class-list" id="entry-list"></ul>
+
+        <form id="entry-form" class="class-form" novalidate>
+          <h3 id="entry-form-heading">Add to your résumé</h3>
+          <div class="field">
+            <label for="eSection">Section</label>
+            <select id="eSection"></select>
+            <p class="hint" id="eSection-hint"></p>
+          </div>
+
+          <div id="position-fields">
+            <div class="field">
+              <label for="eTitle">Your title or role</label>
+              <input id="eTitle" type="text" aria-describedby="eTitle-hint">
+              <p class="hint" id="eTitle-hint">For example: Teller, Club President, Volunteer Representative</p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="eOrg">Company or organization</label>
+                <input id="eOrg" type="text">
+              </div>
+              <div class="field">
+                <label for="eLocation">City, state or country</label>
+                <input id="eLocation" type="text">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="eStart">Started</label>
+                <input id="eStart" type="month" aria-describedby="month-hint">
+              </div>
+              <div class="field">
+                <label for="eEnd">Ended</label>
+                <input id="eEnd" type="month" aria-describedby="month-hint">
+                <p class="hint" id="month-hint">Leave "Ended" blank if you still do this.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="eBullets">What you did (one bullet per line)</label>
+              <textarea id="eBullets" rows="4" aria-describedby="eBullets-hint"></textarea>
+              <p class="hint" id="eBullets-hint">Say what you did, how you did it, and the result. Numbers help.</p>
+            </div>
+          </div>
+
+          <div id="line-fields" hidden>
+            <div class="field">
+              <label for="eLine">Text</label>
+              <input id="eLine" type="text" aria-describedby="eLine-hint">
+              <p class="hint" id="eLine-hint"></p>
+            </div>
+          </div>
+
+          <p class="error" id="entry-error" role="alert"></p>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="entry-submit">Add to résumé</button>
+            <button type="button" class="btn btn-secondary" id="entry-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Preview -->
+      <section class="card" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Your résumé</h2>
+        <div class="actions no-print">
+          <button type="button" class="btn btn-primary" id="print-resume">Print or save as PDF</button>
+          <button type="button" class="btn btn-secondary" id="copy-resume">Copy as text</button>
+        </div>
+        <p class="copy-status no-print" id="copy-status" role="status" aria-live="polite"></p>
+        <article class="resume-sheet" id="resume-preview" aria-label="Résumé preview"></article>
+      </section>
+
+      <!-- Guidance -->
+      <section class="card" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">Résumé guidance</h2>
+        <ul id="guide-list" class="guide-list"></ul>
+        <p class="hint">Have a career mentor look it over before you apply.</p>
+      </section>
+    </div>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="resume.js"></script>
+</body>
+</html>

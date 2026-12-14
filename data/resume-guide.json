@@ -1,0 +1,43 @@
+{
+  "_about": {
+    "description": "Résumé layout and guidance from official BYU Marriott and BYU–Hawaii career sources. Not sample data. Items with \"type\": \"tip\" are general advice, not official rules.",
+    "retrieved": "2026-12-13",
+    "sources": {
+      "marriottTemplate": "https://marriott.byu.edu/advisement/wp-content/uploads/sites/12/Marriott-Resume-TemplatePreBus-26.docx",
+      "byuhResumes": "https://career.byuh.edu/resumes"
+    }
+  },
+
+  "sections": [
+    { "id": "education",  "title": "Education",                      "source": "marriottTemplate",
+      "kind": "line", "label": "Scholarship, club, award or coursework",
+      "examples": "Name of a scholarship; a club and your role in it; Dean's List; Relevant coursework: Financial Accounting, Statistics" },
+    { "id": "experience", "title": "Experience",                     "source": "marriottTemplate",
+      "kind": "position", "label": "Job or internship" },
+    { "id": "leadership", "title": "Leadership & Service",           "source": "marriottTemplate",
+      "kind": "position", "label": "Leadership, service, mission or calling" },
+    { "id": "skills",     "title": "Awards, Skills & Interests",     "source": "marriottTemplate",
+      "kind": "line", "label": "Award, skill, language or interest",
+      "examples": "Languages and level of fluency; certifications and software skills; competition awards; a specific personal interest" }
+  ],
+
+  "guidance": [
+    { "type": "official", "source": "marriottTemplate",
+      "text": "BYU Marriott's résumé template starts with your name, phone, email and LinkedIn, then lists Education, Experience, Leadership & Service, and Awards, Skills & Interests." },
+    { "type": "official", "source": "marriottTemplate",
+      "text": "Each bullet should describe what you did, how you did it, and the results or value your actions created." },
+    { "type": "official", "source": "marriottTemplate",
+      "text": "For a mission, the template lists The Church of Jesus Christ of Latter-day Saints as the organization and \"Volunteer Representative\" as the title, and says not to list hours worked." },
+    { "type": "official", "source": "byuhResumes",
+      "text": "A résumé is a one-page summary of your education, experience, skills and accomplishments. BYU–Hawaii Career Services offers résumé help from career mentors and feedback through VMock." },
+    { "type": "tip",
+      "text": "Add numbers when you can (how many people, how much money, how much time saved). They make results easy to see." }
+  ],
+
+  "checkInQuestions": [
+    "Did you start, keep or finish a job or internship?",
+    "Did you join a club, lead something or serve in a calling?",
+    "Did you earn a scholarship, award or Dean's List?",
+    "Did you finish a project, competition or certification, or learn a new skill or software?"
+  ]
+}
