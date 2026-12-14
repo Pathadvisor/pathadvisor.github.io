@@ -1,3 +1,7 @@
 
 # Graphify output (local only, never commit)
 graphify-out/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Claude Code local-only settings (design hook)
+.claude/settings.local.json
