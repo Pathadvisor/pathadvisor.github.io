@@ -29,6 +29,10 @@ Files:
 - `job-skills.json`: the app's own list of common business skills and
   keywords for the Job Gap Finder (not an official list). Each skill links
   only to BYU–Hawaii classes whose official titles clearly cover it.
+- `recruiting-radar.json`: recruiting seasons (BYU–Hawaii career fair, BYU
+  on-campus recruiting, BYU Marriott finance recruiting) and tips for the
+  Recruiting Radar, with sources. Update it when new recruiting calendars
+  come out.
 
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).

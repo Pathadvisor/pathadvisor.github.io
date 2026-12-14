@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recruiting Radar · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Recruiting Radar</h1>
+      <p class="intro">Upcoming internship, recruiting and application dates for your field, with reminders you can add to your calendar.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="whatif.html">What If</a>
+        <a href="resume.html">Résumé</a>
+        <a href="gap.html">Job Gap Finder</a>
+        <a href="radar.html" aria-current="page">Recruiting Radar</a>
+        <a href="ask.html">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="setup-needed" hidden>
+      <h2>First, finish your Goals Profile</h2>
+      <p id="setup-message"></p>
+      <a class="btn btn-primary btn-link" href="index.html">Go to Goals Profile</a>
+    </section>
+
+    <div id="radar" hidden>
+      <section class="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+        <div class="stat">
+          <span class="stat-number" id="summary-next">–</span>
+          <span class="stat-label" id="summary-next-label">Next reminder</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="summary-count">0</span>
+          <span class="stat-label">Coming up in 12 months</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="upcoming-heading">
+        <h2 id="upcoming-heading">Coming up</h2>
+        <p class="hint" id="radar-for"></p>
+        <div id="upcoming"></div>
+        <div class="actions radar-actions">
+          <button type="button" class="btn btn-primary" id="download-ics">Add reminders to my calendar</button>
+        </div>
+        <p class="hint">Downloads a calendar file (.ics) with each reminder and an alert a week before. Open it to add the reminders to Apple, Google or Outlook Calendar.</p>
+        <p class="copy-status" id="ics-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="later-section" aria-labelledby="later-heading" hidden>
+        <h2 id="later-heading">Later</h2>
+        <details>
+          <summary class="details-summary">Show reminders more than 12 months away</summary>
+          <div id="later"></div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="weekly-heading">
+        <h2 id="weekly-heading">Every week</h2>
+        <ul id="weekly" class="guide-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About these dates</h2>
+        <ul>
+          <li>"Official" reminders come from BYU–Hawaii and BYU pages (linked). "Tip" reminders are general advice, not official dates.</li>
+          <li>Dates depend on your Goals Profile (first semester at BYU, expected graduation) and the classes you've entered.</li>
+          <li>Employers set their own deadlines. Always check Handshake and the employer's posting.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer-engine.js"></script>
+  <script src="career-engine.js"></script>
+  <script src="radar.js"></script>
+</body>
+</html>

@@ -422,6 +422,16 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 .gap-item.is-gap { border-left-color: #a15c00; }
 .notice li.is-warn { color: #a15c00; }
 
+/* Recruiting Radar */
+.radar-month { margin: 20px 0 4px; font-size: 1.0625rem; color: var(--color-primary); }
+.radar-check { align-items: flex-start; }
+.radar-date { margin: 2px 0 0 32px; font-weight: 600; font-size: 0.9375rem; }
+.radar-item .check-detail { margin-left: 32px; }
+.radar-item.is-done .class-title { text-decoration: line-through; color: var(--color-muted); }
+.tag-tip { background: #eceff3; color: #3f4a59; }
+.radar-actions { margin-top: 20px; }
+.details-summary { cursor: pointer; font-weight: 600; color: var(--color-primary); min-height: var(--tap); display: flex; align-items: center; }
+
 @media print {
   body { background: #fff; }
   body * { visibility: hidden; }
