@@ -1,7 +1,6 @@
 # data/
 
-Course and transfer data will live here as JSON files when we build the
-semester planner and transfer check.
+Official course, transfer, career and cost data used by the app, as JSON files.
 
 Rules for this folder:
 - Data must come from official sources (BYU–Hawaii and BYU Provo catalogs and
@@ -35,4 +34,4 @@ Files:
   come out.
 
 The student's own profile is not stored here. It's saved in their browser
-under the key `advisorProfile` (see `app.js`).
+under the key `advisorProfile` (see `profile-store.js`).

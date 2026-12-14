@@ -1,44 +1,58 @@
-# Handoff prompt for Claude Code
+# Handoff notes
 
-Paste everything below the line into Claude Code, opened in this repository.
+Read this, CLAUDE.md and `data/README.md` before changing anything. CLAUDE.md
+has Preston's workflow rules. Follow them throughout.
 
----
+## Where things stand
 
-You're helping me build my first web app. I'm a college student, new to coding, so explain things in plain English as you go.
+Every feature listed in CLAUDE.md is built, merged into `main` and live at
+https://prestoncraigwilson-cmd.github.io/ai-advisor-app/ (GitHub Pages
+publishes `main` automatically).
 
-## Start here
-1. Read CLAUDE.md in this repository. It describes the app and my workflow rules. Follow those rules throughout.
-2. Summarize back to me, in a few sentences, what you understand the app to be and what you'll build first. Wait for my OK before writing any code.
+## How the code is organized
 
-## The app
-An AI academic and career advisor for college students. The first version is for BYU–Hawaii business students (accounting, finance, business management) who plan to transfer to BYU Provo. It will eventually include a semester planner, transfer check, career timeline and an AI advisor chat (see CLAUDE.md for the full list and the planned features after that).
+Each page is one HTML file plus one script with the same name
+(`planner.html` + `planner.js`, and so on). The Goals Profile is
+`index.html` + `app.js`. Shared code:
 
-## What to build now: the Goals Profile (feature 1 only)
-A single page where a student enters:
-- Name
-- Current school (default: BYU–Hawaii)
-- Major: Accounting, Finance or Business Management (dropdown)
-- Transfer school (default: BYU Provo)
-- Career goal (short text, e.g. "Audit at a Big 4 firm")
-- Expected graduation (month and year)
-- Classes already taken: a list where they can add, edit and remove classes, each with course code, course name, credits, grade and semester taken
+| File | What it does |
+| --- | --- |
+| `profile-store.js` | Loads and saves the student's profile in localStorage under `advisorProfile`. `upgrade()` fills in new fields for older saved profiles. Add any new profile field to `blank()` here. |
+| `planner-engine.js` | Builds the semester plan from the official requirements (prerequisites, offerings, credits, transfer semester). |
+| `transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
+| `career-engine.js` | Career timeline dates and steps. |
+| `cost-engine.js` | Tuition, living costs and lost income for each semester. |
+| `styles.css` | One stylesheet for every page. |
 
-Requirements:
-- Answers are saved in the browser (localStorage) so they're still there when the student comes back.
-- A summary at the top: total credits completed and number of classes.
-- Works well on a phone first, then on a laptop.
-- Clean, friendly design. Easy to read, large tap targets, clear labels.
-- Basic accessibility: every input has a label, works with the keyboard, good color contrast.
+Official data lives in `data/` as JSON, each file with its sources and the
+date it was retrieved. See `data/README.md`.
 
-## How to build it (keep it simple)
-- Plain HTML, CSS and JavaScript. No frameworks, no build tools, no installs unless you ask me first and explain why.
-- Files: index.html, styles.css, app.js. Put future course and transfer data in a /data folder as JSON files.
-- Structure the code so later features (semester planner, transfer check) can read the saved profile easily. Keep the saved data in one clearly named object.
-- Do not invent real course numbers, requirements or transfer rules. If you need sample data, label it clearly as sample data.
-- No AI features, accounts or servers yet. When we add the AI chat later, API keys must never go in the browser code.
+## Things to know
 
-## When you're done
-1. Tell me how to open and try the page on my computer.
-2. List what you built and anything you weren't sure about.
-3. Suggest how to put it online for free (for example, GitHub Pages) so I can share it with friends for testing. Explain the steps but don't change any settings without asking.
-4. Remind me to save my progress to GitHub, and only commit and push when I say so.
+- **Ask the Advisor** has no built-in AI. It copies the student's plan so
+  they can paste it into a free AI chat. A built-in chat would need a server
+  to keep the API key out of the browser.
+- **Plan with Friends** has no accounts. The plan travels in a share link
+  (after `#`, so it's never sent to the website) and friends' plans are
+  saved in the browser.
+- **Recruiting Radar** makes a calendar file (.ics) with a reminder a week
+  before each date.
+- Pages list only BYU–Hawaii catalog classes. Placeholders such as
+  "Religion elective 1" are left out of anything shared or copied.
+
+## Yearly upkeep
+
+Official figures change every year. Check the sources and update:
+- `semester-costs.json` (tuition and cost of attendance, starting salary)
+- `recruiting-radar.json` and `career-timeline.json` (recruiting calendars,
+  BYU Marriott application dates)
+- `byuh-requirements.json`, `byu-transfer-equivalencies.json` and
+  `byu-marriott-prerequisites.json` when catalogs or transfer rules change
+
+## Testing a change
+
+1. Run a local server from this folder: `python3 -m http.server 8000`, then
+   open http://localhost:8000.
+2. Try the change with a sample profile, including on a phone-sized screen.
+3. Work on a new branch, then open a pull request into `main`. Commit, push
+   and merge only when Preston says so.
