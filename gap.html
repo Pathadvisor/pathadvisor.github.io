@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Gap Finder · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Job Gap Finder</h1>
+      <p class="intro">Paste a job posting to see which skills you have, which are in your plan, and which you still need.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="whatif.html">What If</a>
+        <a href="resume.html">Résumé</a>
+        <a href="gap.html" aria-current="page">Job Gap Finder</a>
+        <a href="ask.html">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="load-error" hidden>
+      <h2>The skills data couldn't load</h2>
+      <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
+    </section>
+
+    <div id="gap" hidden>
+      <section class="card" aria-labelledby="posting-heading">
+        <h2 id="posting-heading">1. Paste a job posting</h2>
+        <div class="field">
+          <label for="posting">Job or internship posting</label>
+          <textarea id="posting" rows="8" aria-describedby="posting-hint"></textarea>
+          <p class="hint" id="posting-hint">Copy the whole posting (from Handshake, LinkedIn or a company site), including the requirements.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="compare">Find my gaps</button>
+          <button type="button" class="btn btn-secondary" id="clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="card" id="results" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading">2. How you compare</h2>
+        <p class="match-summary" id="match-summary"></p>
+        <div id="requirements"></div>
+        <div id="groups"></div>
+        <p class="hint">Based on your <a href="resume.html">Résumé</a>, the classes on your <a href="index.html">Goals Profile</a> and your <a href="planner.html">Semester Planner</a>. Add more to your résumé to improve the match.</p>
+      </section>
+
+      <section class="card" id="ai-section" aria-labelledby="ai-heading" hidden>
+        <h2 id="ai-heading">3. Want a deeper look?</h2>
+        <p>Copy the posting and your background into a free AI chat for a detailed review.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copy-ai">Copy for AI</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <ul class="ai-links">
+          <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
+          <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
+          <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
+        </ul>
+        <p class="hint">Your name, phone and email are not included. The AI chat is run by another company under its own privacy terms.</p>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About the gap finder</h2>
+        <ul>
+          <li>It looks for about 35 common business skills by keyword. This skills list is the app's own, not an official one, so it can miss skills or match a word used another way.</li>
+          <li>Classes are linked to a skill only when the official BYU–Hawaii course title clearly covers it.</li>
+          <li>It doesn't decide whether you'll get the job. Ask BYU–Hawaii Career Services or a career mentor about the posting.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer-engine.js"></script>
+  <script src="gap.js"></script>
+</body>
+</html>

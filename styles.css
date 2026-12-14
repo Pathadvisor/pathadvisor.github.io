@@ -413,6 +413,15 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
   .rs-right { text-align: left; }
 }
 
+/* Job Gap Finder */
+.match-summary { font-weight: 600; }
+.gap-group-title { margin: 20px 0 8px; font-size: 1.0625rem; }
+.gap-item { border-left: 4px solid var(--color-border); padding-left: 12px; }
+.gap-item.is-have { border-left-color: #2e7d32; }
+.gap-item.is-planned { border-left-color: var(--color-primary); }
+.gap-item.is-gap { border-left-color: #a15c00; }
+.notice li.is-warn { color: #a15c00; }
+
 @media print {
   body { background: #fff; }
   body * { visibility: hidden; }

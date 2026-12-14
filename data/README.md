@@ -26,6 +26,9 @@ Files:
 - `resume-guide.json`: résumé sections and guidance from BYU Marriott's
   official résumé template and BYU–Hawaii Career Services, plus the
   semester check-in questions (résumé).
+- `job-skills.json`: the app's own list of common business skills and
+  keywords for the Job Gap Finder (not an official list). Each skill links
+  only to BYU–Hawaii classes whose official titles clearly cover it.
 
 The student's own profile is not stored here. It's saved in their browser
 under the key `advisorProfile` (see `app.js`).
