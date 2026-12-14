@@ -43,6 +43,8 @@ const AdvisorProfile = (() => {
       },
       jobPosting: '',                 // last job posting pasted into the gap finder
       radarDone: {},                  // Recruiting Radar reminders marked done (key -> true)
+      shareName: '',                  // name shown to friends on Plan with Friends
+      friends: [],                    // friends' shared plans: { id, name, major, concentration, sharedOn, semesters:[{term, courses}] }
       updatedAt: null
     };
   }
