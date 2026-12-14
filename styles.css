@@ -179,6 +179,17 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   font: 700 0.875rem/1.2 var(--font-display);
 }
 .nav-group .icon { width: 20px; height: 20px; }
+/* "Ask the Advisor" sits above the groups, as a soft-tangerine tile */
+.nav-menu .nav-ask {
+  gap: 10px;
+  margin-top: 12px;
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-sm);
+}
+.nav-ask .icon { width: 22px; height: 22px; flex: none; }
+.nav-menu .nav-ask[aria-current="page"] { background: var(--accent); }
+/* A short pointer to the AI helper under a page's intro */
+.ask-nudge { margin: 6px 0 0; font-size: 0.9375rem; font-weight: 700; }
 .nav-menu a {
   display: flex;
   align-items: center;
