@@ -3,8 +3,8 @@
    - Each semester it asks what the student did (a check-in).
    - Entries are saved in the profile (profile.resume).
    - The preview follows BYU Marriott's official résumé template
-     (data/resume-guide.json), and can be printed or copied.
-   Uses: profile-store.js and data/resume-guide.json.
+     (data/shared/resume-guide.json), and can be printed or copied.
+   Uses: profile-store.js and data/shared/resume-guide.json.
    ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -399,7 +399,7 @@ function setup() {
   renderAll();
 }
 
-fetch('data/resume-guide.json')
+fetch(DataFiles.resumeGuide)
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
   .then((json) => {
     guide = json;

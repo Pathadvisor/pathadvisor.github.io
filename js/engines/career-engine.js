@@ -3,8 +3,8 @@
    Shared by the Career Timeline and Ask the advisor pages.
    Builds a personal, dated list of career steps from:
      - the saved profile (profile-store.js),
-     - official facts and labeled tips (data/career-timeline.json),
-     - BYU Marriott prerequisites (data/byu-marriott-prerequisites.json),
+     - official facts and labeled tips (data/shared/career-timeline.json),
+     - BYU Marriott prerequisites (data/byu/2026-27/byu-marriott-prerequisites.json),
      - the BYU–Hawaii plan settings (planner-engine.js).
    Official steps carry their source link. Tips have type 'tip'.
 

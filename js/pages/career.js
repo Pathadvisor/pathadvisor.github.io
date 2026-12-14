@@ -2,9 +2,9 @@
    Career Timeline page
    Builds a personal, dated list of career steps from:
      - the saved profile (profile-store.js),
-     - official facts and labeled tips (data/career-timeline.json),
-     - BYU Marriott prerequisites (data/byu-marriott-prerequisites.json),
-     - the BYU–Hawaii plan settings (planner-engine.js + data/byuh-requirements.json).
+     - official facts and labeled tips (data/shared/career-timeline.json),
+     - BYU Marriott prerequisites (data/byu/2026-27/byu-marriott-prerequisites.json),
+     - the BYU–Hawaii plan settings (planner-engine.js + data/byuh/2026-27/byuh-requirements.json).
    Official items link to their source. Tips are labeled "General tip".
    The dates and steps are worked out in career-engine.js; this file draws the page.
    ========================================================= */
@@ -155,9 +155,9 @@ const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url
 $('showTips').addEventListener('change', render);
 
 Promise.all([
-  getJSON('data/career-timeline.json'),
-  getJSON('data/byu-marriott-prerequisites.json'),
-  getJSON('data/byuh-requirements.json')
+  getJSON(DataFiles.careerTimeline),
+  getJSON(DataFiles.byuMarriott),
+  getJSON(DataFiles.byuhRequirements)
 ])
   .then(([c, m, r]) => {
     career = c;

@@ -86,12 +86,25 @@ date it was retrieved. See `data/README.md`.
 
 ## Yearly upkeep
 
-Official figures change every year. Check the sources and update:
-- `semester-costs.json` (tuition and cost of attendance, starting salary)
-- `recruiting-radar.json` and `career-timeline.json` (recruiting calendars,
-  BYU Marriott application dates)
-- `byuh-requirements.json`, `byu-transfer-equivalencies.json` and
-  `byu-marriott-prerequisites.json` when catalogs or transfer rules change
+Official figures change every year. Where each file lives and which year
+the app uses are set in one place: `js/shared/data-paths.js`.
+
+**New catalog year** (for example 2027-28):
+1. Copy `data/byuh/2026-27/` to `data/byuh/2027-28/` and `data/byu/2026-27/`
+   to `data/byu/2027-28/` (keep the old year's folders).
+2. Update the copied files from the official catalog and BYU's transfer
+   records, including each file's `retrieved` date and sources.
+3. Change `CATALOG_YEAR` in `js/shared/data-paths.js` to `'2027-28'`.
+4. Run `node tests/run-tests.js`. The data check fails if a file is missing,
+   isn't valid JSON, or has no source or date.
+
+**Every year, in `data/shared/`** (check the sources and update):
+- `semester-costs.json`: tuition and cost of attendance, starting salary
+- `recruiting-radar.json` and `career-timeline.json`: recruiting calendars,
+  BYU Marriott application dates
+
+`docs/DATA-CHECK.md` is the last full check of every source, with dates for
+the next updates.
 
 ## Testing a change
 

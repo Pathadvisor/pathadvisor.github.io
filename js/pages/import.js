@@ -15,7 +15,7 @@ let nextRow = 0;
 /* ---------------------------------------------------------
    1. Load the catalog (official names and credits)
    --------------------------------------------------------- */
-fetch('data/byuh-requirements.json')
+fetch(DataFiles.byuhRequirements)
   .then((r) => r.json())
   .then((data) => { catalog = data.courses || {}; })
   .catch(() => { catalog = {}; });   // still works, but nothing matches the catalog

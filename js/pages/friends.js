@@ -7,7 +7,7 @@
    - Friends' plans are saved in this browser (profile.friends)
      and compared with the student's own plan.
    Uses: profile-store.js, planner-engine.js, transfer-engine.js,
-   data/byuh-requirements.json (official BYU–Hawaii catalog data).
+   data/byuh/2026-27/byuh-requirements.json (official BYU–Hawaii catalog data).
    ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -296,9 +296,9 @@ function showSetup(message) {
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 Promise.all([
-  getJSON('data/byuh-requirements.json'),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json')
+  getJSON(DataFiles.byuhRequirements),
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott)
 ])
   .then(([req, equivalencies, marriott]) => {
     requirements = req;

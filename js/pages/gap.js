@@ -1,7 +1,7 @@
 /* =========================================================
    Job Gap Finder page
    Finds common business skills in a pasted job posting
-   (data/job-skills.json) and checks each against the student's
+   (data/shared/job-skills.json) and checks each against the student's
    résumé, classes taken and planned classes.
    Uses: profile-store.js, planner-engine.js, transfer-engine.js.
    ========================================================= */
@@ -248,10 +248,10 @@ function setup() {
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 Promise.all([
-  getJSON('data/job-skills.json'),
-  getJSON('data/byuh-requirements.json'),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json')
+  getJSON(DataFiles.jobSkills),
+  getJSON(DataFiles.byuhRequirements),
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott)
 ])
   .then(([sk, req, equivalencies, marriott]) => {
     skills = sk;

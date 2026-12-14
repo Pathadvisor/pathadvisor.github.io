@@ -256,10 +256,10 @@ async function copy() {
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 Promise.all([
-  getJSON('data/byuh-requirements.json'),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json'),
-  getJSON('data/career-timeline.json')
+  getJSON(DataFiles.byuhRequirements),
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott),
+  getJSON(DataFiles.careerTimeline)
 ])
   .then(([req, eq, mar, car]) => {
     requirements = req;

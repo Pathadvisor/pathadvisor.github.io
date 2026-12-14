@@ -131,7 +131,7 @@ const ClassImport = (() => {
 
   /**
    * Reads pasted text and returns the classes found.
-   * catalog: the "courses" object from data/byuh-requirements.json.
+   * catalog: the "courses" object from data/byuh/2026-27/byuh-requirements.json.
    * Each class: { code, name, credits, grade, semester, matched, checked, notes[] }
    */
   function parse(rawText, catalog = {}) {

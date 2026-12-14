@@ -6,7 +6,7 @@
    Usage:
      const planner = createPlanner(profile, data);
      const plan = planner.buildPlan();
-   where data is data/byuh-requirements.json.
+   where data is data/byuh/2026-27/byuh-requirements.json.
 
    It places each remaining class in the earliest semester where:
      - its prerequisites are already done,

@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const ClassImport = require('../js/engines/import-engine.js');
-const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/byuh-requirements.json'), 'utf8')).courses;
+const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '..', require('../js/shared/data-paths.js').byuhRequirements), 'utf8')).courses;
 
 // What each sample should give: code|semester -> expected fields (checked defaults to true).
 const expected = {

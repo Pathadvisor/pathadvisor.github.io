@@ -11,6 +11,8 @@
    - an older saved profile (version 1) still loads
    - adding, editing and removing a class works on the Goals Profile
    - the class import reads every sample in tests/import-samples
+   - every data file in js/shared/data-paths.js loads, is valid JSON and
+     has its source and date
    The import reader's own checks (tests/check-import.js) run first. */
 const { execSync, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -127,6 +129,42 @@ async function main() {
   const reader = spawnSync(process.execPath, [path.join(__dirname, 'check-import.js')], { encoding: 'utf8' });
   await test('import reader reads every sample correctly', () =>
     expect(reader.status === 0, (reader.stdout + reader.stderr).trim()));
+
+  console.log('\nData files (js/shared/data-paths.js)');
+  const DataFiles = require('../js/shared/data-paths.js');
+  // The app's own lists have no official source; they must say so instead.
+  const OWN_LISTS = ['job-skills.json'];
+  const listed = new Set();
+  for (const [key, rel] of Object.entries(DataFiles)) {
+    if (key === 'year') continue;
+    listed.add(path.normalize(rel));
+    await test(`data · ${rel}`, () => {
+      const full = path.join(ROOT, rel);
+      expect(fs.existsSync(full), 'file is missing');
+      let data;
+      try { data = JSON.parse(fs.readFileSync(full, 'utf8')); } catch (err) { throw new Error(`not valid JSON: ${err.message}`); }
+      const about = data._about || {};
+      expect(/^\d{4}-\d{2}/.test(about.retrieved || about.updated || ''), 'no retrieved (or updated) date in _about');
+      if (OWN_LISTS.includes(path.basename(rel))) {
+        expect(/not an official/i.test(about.description || ''), 'app\'s own list must say it is not an official list');
+      } else {
+        const sources = about.sources || about.source || data.sources;
+        expect(sources && Object.keys(sources).length > 0, 'no source listed');
+      }
+    });
+  }
+  await test('every data file is listed in data-paths.js', () => {
+    const all = [];
+    (function walk(dir) {
+      for (const f of fs.readdirSync(path.join(ROOT, dir))) {
+        const rel = path.join(dir, f);
+        if (fs.statSync(path.join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (f.endsWith('.json')) all.push(path.normalize(rel));
+      }
+    })('data');
+    const extra = all.filter((f) => !listed.has(f));
+    expect(extra.length === 0, `not in data-paths.js: ${extra.join(', ')}`);
+  });
 
   const { chromium } = loadPlaywright();
   const server = await startServer();
