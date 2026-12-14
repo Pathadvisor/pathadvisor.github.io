@@ -1,3 +1,5 @@
+> Archived: this work is finished. Don't run this prompt again.
+
 # Reorganization handoff prompt for Claude Code
 
 Tell Claude Code: "Pull the latest changes from GitHub, then read REORG-HANDOFF.md and follow the prompt in it."

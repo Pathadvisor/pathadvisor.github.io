@@ -21,7 +21,22 @@ Added after the first version (all built and live):
 5. Recruiting radar: reminders for internship and recruiting deadlines in the student's field.
 6. Plan with friends: shared plans to take classes together (built with share links, so no accounts are needed).
 
-See HANDOFF.md for how the code is organized and the yearly data upkeep.
+## Folder map
+| Where | What's there |
+| --- | --- |
+| main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| `js/pages/` | One script per page, same name as the page (`index.html` uses `app.js`) |
+| `js/engines/` | The rule logic: planner, transfer, career, cost, import |
+| `js/shared/` | Shared by the pages: profile storage, menu, motion, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
+| `css/` | `styles.css`, one stylesheet for every page |
+| `assets/` | Icons and pictures |
+| `data/` | Official facts: `byuh/<year>/`, `byu/<year>/`, `shared/` |
+| `vendor/` | PDF.js, pinned |
+| `tests/` | `node tests/run-tests.js` runs every check |
+| `docs/` | ARCHITECTURE.md (code and yearly upkeep), DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `.github/workflows/` | Runs the tests on GitHub for every pull request |
+
+See docs/ARCHITECTURE.md for how the code is organized and the yearly data upkeep.
 
 Key design rule: official catalogs and transfer guides decide what counts (fixed rules).
 The AI builds and explains the plan but never guesses whether a class transfers.
