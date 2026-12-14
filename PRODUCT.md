@@ -35,7 +35,7 @@ Students fill in a Goals Profile once (or import classes from a degree audit, tr
 - Name in use: "AI Academic & Career Advisor"; site address `pathadvisor.github.io`.
 - Voice: friendly and plain, short sentences, like a helpful older student.
 - Not affiliated with BYU or BYU–Hawaii; never use their logos, seals or official branding.
-- Existing visual identity (board-game metaphor, hand-drawn art, logo mark) is recorded in the code; see `styles.css` and `assets/`.
+- Existing visual identity (board-game metaphor, hand-drawn art, logo mark) is recorded in the code; see `css/styles.css` and `assets/`.
 
 ## Evidence on Hand
 - Official catalogs, transfer equivalencies, costs and recruiting calendars in `data/` (each with sources).

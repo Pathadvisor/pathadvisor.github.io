@@ -1,0 +1,129 @@
+# Architecture
+
+How PathAdvisor's code is organized, and the yearly data upkeep.
+Read this, CLAUDE.md and `data/README.md` before changing anything. CLAUDE.md
+has Preston's workflow rules. Follow them throughout.
+
+## Where things stand
+
+Every feature listed in CLAUDE.md is built, merged into `main` and live at
+https://pathadvisor.github.io/ (GitHub Pages
+publishes `main` automatically).
+
+## How the code is organized
+
+The pages stay in the main folder, so their web addresses never change
+(bookmarks and Plan with Friends share links depend on them).
+
+| Folder | What's in it |
+| --- | --- |
+| main folder | The 11 pages (`index.html`, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). The Goals Profile is `index.html` + `js/pages/app.js`. |
+| `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
+| `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
+| `css/` | `styles.css`, one stylesheet for every page |
+| `assets/` | Icons and pictures |
+| `data/` | Official facts as JSON (see `data/README.md`) |
+| `vendor/` | PDF.js, pinned |
+| `tests/` | The automated tests and import samples |
+| `docs/` | This file, DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `.github/workflows/` | Runs the tests on GitHub for every pull request |
+
+PRODUCT.md and DESIGN.md stay in the main folder because the Impeccable
+design tool reads them from there.
+
+The scripts:
+
+| File | What it does |
+| --- | --- |
+| `js/shared/profile-store.js` | Loads and saves the student's profile in localStorage under `advisorProfile`. `upgrade()` fills in new fields for older saved profiles. Add any new profile field to `blank()` here. |
+| `js/engines/planner-engine.js` | Builds the semester plan from the official requirements (prerequisites, offerings, credits, transfer semester). |
+| `js/engines/transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
+| `js/engines/career-engine.js` | Career timeline dates and steps. |
+| `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
+| `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
+| `js/shared/nav.js` | Opens and closes the More menu on phones. |
+| `js/shared/motion.js` | Number count-ups, entrances and confetti (skipped when the student prefers less motion). |
+
+Official data lives in `data/` as JSON, each file with its sources and the
+date it was retrieved. See `data/README.md`.
+
+## Things to know
+
+- **Ask the Advisor** has no built-in AI. It copies the student's plan so
+  they can paste it into a free AI chat. A built-in chat would need a server
+  to keep the API key out of the browser.
+- **Plan with Friends** has no accounts. The plan travels in a share link
+  (after `#`, so it's never sent to the website) and friends' plans are
+  saved in the browser.
+- **Recruiting Radar** makes a calendar file (.ics) with a reminder a week
+  before each date.
+- Pages list only BYU–Hawaii catalog classes. Placeholders such as
+  "Religion elective 1" are left out of anything shared or copied.
+
+- **Import my classes** (`import.html`) reads a pasted degree audit,
+  transcript or Canvas course list, or a PDF, all in the browser. There is
+  no Canvas connection: that needs a developer key from BYU–Hawaii (see
+  `docs/archive/CANVAS-IT-EMAIL-DRAFT.md`). The pasted text is never saved; only the
+  classes the student checks are added, in the same shape as typed ones.
+  The reader guesses at layouts, so when a real audit is read wrong, add a
+  fake-data copy of that layout to `tests/import-samples/` and to
+  `tests/check-import.js`, then run `node tests/check-import.js`.
+- **PDF.js** (Mozilla, Apache 2.0) is pinned at 6.5.438 in
+  `vendor/pdfjs-6.5.438/` and loaded only when a student picks a PDF. To
+  update it, copy `legacy/build/pdf.min.mjs` and `pdf.worker.min.mjs` from
+  the new `pdfjs-dist` release into a new folder and change `PDFJS` in
+  `js/pages/import.js`. Its paths are from the page, not from the script's folder.
+
+- **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
+  every footer and the "Try with a sample student" button. **The feedback link
+  is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** While it
+  says `PASTE-FEEDBACK-LINK-HERE`, the footer shows a plain line with no link.
+  The sample student is stored in `advisorProfile` like any profile; the
+  student's own profile is kept under `advisorProfileBackup` until they choose
+  "Clear sample", and `advisorSampleActive` marks that the sample is loaded.
+  `docs/TESTING-GUIDE.md` is the note to send friends.
+
+## Yearly upkeep
+
+Official figures change every year. Where each file lives and which year
+the app uses are set in one place: `js/shared/data-paths.js`.
+
+**New catalog year** (for example 2027-28):
+1. Copy `data/byuh/2026-27/` to `data/byuh/2027-28/` and `data/byu/2026-27/`
+   to `data/byu/2027-28/` (keep the old year's folders).
+2. Update the copied files from the official catalog and BYU's transfer
+   records, including each file's `retrieved` date and sources.
+3. Change `CATALOG_YEAR` in `js/shared/data-paths.js` to `'2027-28'`.
+4. Run `node tests/run-tests.js`. The data check fails if a file is missing,
+   isn't valid JSON, or has no source or date.
+
+**Every year, in `data/shared/`** (check the sources and update):
+- `semester-costs.json`: tuition and cost of attendance, starting salary
+- `recruiting-radar.json` and `career-timeline.json`: recruiting calendars,
+  BYU Marriott application dates
+
+`docs/DATA-CHECK.md` is the last full check of every source, with dates for
+the next updates.
+
+## Testing a change
+
+Run all the automated tests with one command from this folder:
+
+```
+node tests/run-tests.js
+```
+
+It takes about a minute and uses the Playwright CLI and Google Chrome that are
+already installed (no `npm install`). It checks every page at phone and laptop
+sizes for console errors and sideways scrolling, that an older saved profile
+still loads, adding/editing/removing a class, and the class import with every
+file in `tests/import-samples/`. It ends with "0 failed" when all is well.
+
+Then try it by hand:
+
+1. Run a local server from this folder: `python3 -m http.server 8000`, then
+   open http://localhost:8000.
+2. Try the change with a sample profile, including on a phone-sized screen.
+3. Work on a new branch, then open a pull request into `main`. Commit, push
+   and merge only when Preston says so.

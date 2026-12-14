@@ -1,3 +1,5 @@
+> Archived: this work is finished. Don't run this prompt again.
+
 # Overnight handoff prompt for Claude Code
 
 Paste everything below the line into a Claude desktop scheduled task (Code tab → Scheduled → New task),

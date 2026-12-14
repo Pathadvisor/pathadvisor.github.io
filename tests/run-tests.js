@@ -1,13 +1,18 @@
 /* Safety-net tests: run every check with one command.
      node tests/run-tests.js
-   Uses the Playwright that comes with the Playwright CLI (already installed)
-   and the Google Chrome on this computer. Nothing is saved in the project.
+   On this computer it uses the Playwright that comes with the Playwright CLI
+   (already installed) and Google Chrome. On GitHub, the test workflow
+   (.github/workflows/tests.yml) installs Playwright just for that run.
+   Nothing is saved in the project.
    It checks that:
    - every page loads at phone (375px) and laptop (1280px) sizes with no
-     console errors and no sideways scrolling, with and without a profile
+     console errors, no missing files (scripts, styles, pictures, data)
+     and no sideways scrolling, with and without a profile
    - an older saved profile (version 1) still loads
    - adding, editing and removing a class works on the Goals Profile
    - the class import reads every sample in tests/import-samples
+   - every data file in js/shared/data-paths.js loads, is valid JSON and
+     has its source and date
    The import reader's own checks (tests/check-import.js) run first. */
 const { execSync, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -97,6 +102,13 @@ async function newPage(browser, base, size, profile) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
+  // Any file the page asks this site for and doesn't get is a broken path.
+  page.on('response', (r) => {
+    if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`missing file (${r.status()}): ${r.url().slice(base.length)}`);
+  });
+  page.on('requestfailed', (r) => {
+    if (r.url().startsWith(base)) errors.push(`file failed to load: ${r.url().slice(base.length)}`);
+  });
   page.on('dialog', (d) => d.accept());
   page.errors = errors;
   return page;
@@ -117,6 +129,42 @@ async function main() {
   const reader = spawnSync(process.execPath, [path.join(__dirname, 'check-import.js')], { encoding: 'utf8' });
   await test('import reader reads every sample correctly', () =>
     expect(reader.status === 0, (reader.stdout + reader.stderr).trim()));
+
+  console.log('\nData files (js/shared/data-paths.js)');
+  const DataFiles = require('../js/shared/data-paths.js');
+  // The app's own lists have no official source; they must say so instead.
+  const OWN_LISTS = ['job-skills.json'];
+  const listed = new Set();
+  for (const [key, rel] of Object.entries(DataFiles)) {
+    if (key === 'year') continue;
+    listed.add(path.normalize(rel));
+    await test(`data · ${rel}`, () => {
+      const full = path.join(ROOT, rel);
+      expect(fs.existsSync(full), 'file is missing');
+      let data;
+      try { data = JSON.parse(fs.readFileSync(full, 'utf8')); } catch (err) { throw new Error(`not valid JSON: ${err.message}`); }
+      const about = data._about || {};
+      expect(/^\d{4}-\d{2}/.test(about.retrieved || about.updated || ''), 'no retrieved (or updated) date in _about');
+      if (OWN_LISTS.includes(path.basename(rel))) {
+        expect(/not an official/i.test(about.description || ''), 'app\'s own list must say it is not an official list');
+      } else {
+        const sources = about.sources || about.source || data.sources;
+        expect(sources && Object.keys(sources).length > 0, 'no source listed');
+      }
+    });
+  }
+  await test('every data file is listed in data-paths.js', () => {
+    const all = [];
+    (function walk(dir) {
+      for (const f of fs.readdirSync(path.join(ROOT, dir))) {
+        const rel = path.join(dir, f);
+        if (fs.statSync(path.join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (f.endsWith('.json')) all.push(path.normalize(rel));
+      }
+    })('data');
+    const extra = all.filter((f) => !listed.has(f));
+    expect(extra.length === 0, `not in data-paths.js: ${extra.join(', ')}`);
+  });
 
   const { chromium } = loadPlaywright();
   const server = await startServer();

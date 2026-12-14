@@ -242,11 +242,11 @@ function setup() {
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 Promise.all([
-  getJSON('data/byuh-requirements.json'),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json'),
-  getJSON('data/career-timeline.json'),
-  getJSON('data/semester-costs.json')
+  getJSON(DataFiles.byuhRequirements),
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott),
+  getJSON(DataFiles.careerTimeline),
+  getJSON(DataFiles.semesterCosts)
 ])
   .then(([req, eq, mar, car, cst]) => {
     costData = cst;

@@ -2,7 +2,7 @@
    Recruiting Radar page
    Upcoming recruiting, internship and application reminders:
    - official dates from the Career Timeline (career-engine.js)
-   - recruiting seasons and tips from data/recruiting-radar.json
+   - recruiting seasons and tips from data/shared/recruiting-radar.json
    Reminders can be marked done and downloaded as a calendar file.
    Uses: profile-store.js, planner-engine.js, transfer-engine.js,
    career-engine.js.
@@ -217,11 +217,11 @@ function showSetup(message) {
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
 Promise.all([
-  getJSON('data/recruiting-radar.json'),
-  getJSON('data/career-timeline.json'),
-  getJSON('data/byuh-requirements.json'),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json')
+  getJSON(DataFiles.recruitingRadar),
+  getJSON(DataFiles.careerTimeline),
+  getJSON(DataFiles.byuhRequirements),
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott)
 ])
   .then(([rd, car, req, equivalencies, marriott]) => {
     radarData = rd;

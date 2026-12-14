@@ -15,7 +15,7 @@ let nextRow = 0;
 /* ---------------------------------------------------------
    1. Load the catalog (official names and credits)
    --------------------------------------------------------- */
-fetch('data/byuh-requirements.json')
+fetch(DataFiles.byuhRequirements)
   .then((r) => r.json())
   .then((data) => { catalog = data.courses || {}; })
   .catch(() => { catalog = {}; });   // still works, but nothing matches the catalog
@@ -59,7 +59,8 @@ $('pdf').addEventListener('change', async () => {
 
 // Rebuilds the lines of each page from where PDF.js places each piece of text.
 async function pdfText(file) {
-  const pdfjs = await import(`./${PDFJS}pdf.min.mjs`);
+  // Paths are from the page, not from this script's folder
+  const pdfjs = await import(new URL(`${PDFJS}pdf.min.mjs`, location.href).href);
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(`${PDFJS}pdf.worker.min.mjs`, location.href).href;
   const task = pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false });
   const pdf = await task.promise;

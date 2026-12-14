@@ -1,7 +1,7 @@
 /* =========================================================
    Semester cost engine (no page drawing here)
    Shared by the Semester Planner and What If pages.
-   Uses official 2026–27 figures (data/semester-costs.json):
+   Uses official 2026–27 figures (data/shared/semester-costs.json):
      - tuition for BYU–Hawaii and BYU, member or non-member rate
      - living costs (food and housing, books, personal, transportation)
      - income given up by starting full-time work later

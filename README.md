@@ -31,6 +31,24 @@ BYU Provo.
   BYU sources stored in [`data/`](data/README.md). The app never guesses
   whether a class transfers.
 
+## Folders
+
+| Where | What's there |
+| --- | --- |
+| main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| `js/pages/` | One script per page, same name as the page (`index.html` uses `app.js`) |
+| `js/engines/` | The rule logic: planner, transfer, career, cost, import |
+| `js/shared/` | Shared by the pages: profile storage, menu, motion, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
+| `css/` | `styles.css`, one stylesheet for every page |
+| `assets/` | Icons and pictures |
+| `data/` | Official facts: `byuh/<year>/`, `byu/<year>/`, `shared/` |
+| `vendor/` | PDF.js, pinned |
+| `tests/` | `node tests/run-tests.js` runs every check |
+| `docs/` | ARCHITECTURE.md (code and yearly upkeep), DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `.github/workflows/` | Runs the tests on GitHub for every pull request |
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Try it on your computer
 
 Browsers block the data files when a page is opened straight from a file, so
@@ -41,3 +59,11 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000 in a browser.
+
+## Tests
+
+```bash
+node tests/run-tests.js
+```
+
+They also run on GitHub for every pull request and every push to `main`.

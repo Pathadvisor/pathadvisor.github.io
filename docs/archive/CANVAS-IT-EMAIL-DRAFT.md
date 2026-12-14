@@ -1,3 +1,5 @@
+> Archived: this work is finished. Don't run this prompt again.
+
 # Draft email to BYU–Hawaii IT / Canvas team (not sent)
 
 **To:** BYU–Hawaii IT or the Canvas administrators (find the right address first)

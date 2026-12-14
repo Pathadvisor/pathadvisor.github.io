@@ -149,7 +149,7 @@ body:has(.summary) .site-header { padding-bottom: 56px; }
   content: "";
   flex: none;
   width: 28px; height: 28px;
-  background: url("assets/logo-mark.svg") center / contain no-repeat;
+  background: url("../assets/logo-mark.svg") center / contain no-repeat;
 }
 .intro { margin: 0; color: var(--muted); }
 
@@ -632,9 +632,9 @@ body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /
   margin: 0 auto 14px;
   background: center / contain no-repeat;
 }
-#setup-needed::before { width: 100%; max-width: 296px; aspect-ratio: 296 / 140; background-image: url("assets/board.svg"); }
-#classes-empty::before { width: 120px; aspect-ratio: 120 / 92; background-image: url("assets/empty-classes.svg"); }
-#load-error::before { width: 110px; aspect-ratio: 110 / 92; background-image: url("assets/load-error.svg"); }
+#setup-needed::before { width: 100%; max-width: 296px; aspect-ratio: 296 / 140; background-image: url("../assets/board.svg"); }
+#classes-empty::before { width: 120px; aspect-ratio: 120 / 92; background-image: url("../assets/empty-classes.svg"); }
+#load-error::before { width: 110px; aspect-ratio: 110 / 92; background-image: url("../assets/load-error.svg"); }
 
 /* ---- 12. Saving and status messages ---- */
 .save-status {

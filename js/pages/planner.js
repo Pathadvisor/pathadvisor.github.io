@@ -2,11 +2,11 @@
    Semester Planner page
    Shows the plan from planner-engine.js and saves the settings.
    Uses: profile-store.js, planner-engine.js, cost-engine.js,
-   data/byuh-requirements.json (official BYU–Hawaii catalog data)
-   and data/semester-costs.json (official tuition and costs).
+   data/byuh/2026-27/byuh-requirements.json (official BYU–Hawaii catalog data)
+   and data/shared/semester-costs.json (official tuition and costs).
    ========================================================= */
 
-const DATA_URL = 'data/byuh-requirements.json';
+const DATA_URL = DataFiles.byuhRequirements;
 
 const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
@@ -313,9 +313,9 @@ const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url
 // classes that count at BYU first (the same plan the other pages show).
 Promise.all([
   getJSON(DATA_URL),
-  getJSON('data/byu-transfer-equivalencies.json'),
-  getJSON('data/byu-marriott-prerequisites.json'),
-  getJSON('data/semester-costs.json')
+  getJSON(DataFiles.byuTransfer),
+  getJSON(DataFiles.byuMarriott),
+  getJSON(DataFiles.semesterCosts)
 ])
   .then(([json, equivalencies, marriott, costJson]) => {
     data = json;
