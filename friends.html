@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan with Friends · AI Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Plan with Friends</h1>
+      <p class="intro">Share your semester plan with friends and see which classes you could take together.</p>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Goals Profile</a>
+        <a href="planner.html">Semester Planner</a>
+        <a href="transfer.html">Transfer Check</a>
+        <a href="career.html">Career Timeline</a>
+        <a href="whatif.html">What If</a>
+        <a href="resume.html">Résumé</a>
+        <a href="gap.html">Job Gap Finder</a>
+        <a href="radar.html">Recruiting Radar</a>
+        <a href="friends.html" aria-current="page">Plan with Friends</a>
+        <a href="ask.html">Ask the Advisor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="card" id="setup-needed" hidden>
+      <h2>First, finish your Goals Profile</h2>
+      <p id="setup-message"></p>
+      <a class="btn btn-primary btn-link" href="index.html">Go to Goals Profile</a>
+    </section>
+
+    <div id="friends" hidden>
+      <section class="card" id="incoming" aria-labelledby="incoming-heading" hidden>
+        <h2 id="incoming-heading">A friend shared a plan</h2>
+        <p id="incoming-text"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="incoming-add">Add to my friends</button>
+          <button type="button" class="btn btn-secondary" id="incoming-skip">Don't add</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="share-heading">
+        <h2 id="share-heading">1. Share your plan</h2>
+        <div class="field">
+          <label for="share-name">Name your friends will see</label>
+          <input type="text" id="share-name" maxlength="40" autocomplete="given-name" aria-describedby="share-name-hint">
+          <p class="hint" id="share-name-hint">A first name is enough.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copy-link">Copy my share link</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <div class="field" id="link-box" hidden>
+          <label for="share-link">Your share link</label>
+          <input type="text" id="share-link" readonly>
+        </div>
+        <p class="hint">The link holds your name, major and the BYU–Hawaii classes in your <a href="planner.html">Semester Planner</a> (<span id="share-count">0</span> classes). Nothing else. Send it only to friends. If your plan changes, send a new link.</p>
+      </section>
+
+      <section class="card" aria-labelledby="add-heading">
+        <h2 id="add-heading">2. Add a friend's plan</h2>
+        <div class="field">
+          <label for="friend-link">Paste the link a friend sent you</label>
+          <input type="text" id="friend-link" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="add-friend">Add friend</button>
+        </div>
+        <p class="copy-status" id="add-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">3. Classes with friends</h2>
+        <div id="friend-list"></div>
+      </section>
+
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About planning with friends</h2>
+        <ul>
+          <li>Plans are compared using each student's Semester Planner. Only BYU–Hawaii catalog classes are shared.</li>
+          <li>The same class in the same semester doesn't mean the same section. Check the class schedule when you register.</li>
+          <li>Before moving a class to match a friend, check its prerequisites and when it's offered, and ask your advisor.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. A share link holds only what's listed on this page, and only goes to the people you send it to.</p>
+    </div>
+  </footer>
+
+  <script src="profile-store.js"></script>
+  <script src="planner-engine.js"></script>
+  <script src="transfer-engine.js"></script>
+  <script src="friends.js"></script>
+</body>
+</html>
