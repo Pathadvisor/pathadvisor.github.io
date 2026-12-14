@@ -84,10 +84,10 @@ function render() {
         const left = el('div');
         const title = el('span', 'course-code', c.code);
         left.append(title, document.createTextNode(' ' + c.title));
-        if (c.retake) left.append(el('span', 'tag', 'Retake'));
-        if (!c.offered) left.append(el('span', 'tag', 'Check schedule'));
+        if (c.retake) left.append(el('span', 'tag tag-warn', 'Retake'));
+        if (!c.offered) left.append(el('span', 'tag tag-warn', 'Check schedule'));
         left.append(el('span', 'course-note', c.minGrade ? `${c.group} · needs ${c.minGrade} or better` : c.group));
-        li.append(left, el('span', 'course-credits', `${c.credits} cr`));
+        li.append(left, el('span', 'course-credits', `${c.credits} ${Number(c.credits) === 1 ? 'credit' : 'credits'}`));
         list.append(li);
       });
       card.append(list);

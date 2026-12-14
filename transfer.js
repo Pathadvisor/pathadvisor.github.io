@@ -83,8 +83,14 @@ function renderNextSteps(taken, planned, required) {
 
   const toEvaluate = all.filter((i) => i.result.link && i.result.link.href === EVALUATION_URL);
   if (toEvaluate.length) {
+    // Classes already taken and classes still planned need different words.
+    const doneEval = toEvaluate.filter((i) => taken.includes(i));
+    const laterEval = toEvaluate.filter((i) => !taken.includes(i));
+    const why = [];
+    if (doneEval.length) why.push(`BYU hasn't rated ${codes(doneEval)} yet.`);
+    if (laterEval.length) why.push(`BYU has no answer yet for ${codes(laterEval)} in the semester you plan to take ${laterEval.length === 1 ? 'it' : 'them'}.`);
     step(`Ask BYU to check ${toEvaluate.length} ${toEvaluate.length === 1 ? 'class' : 'classes'}.`,
-      `BYU has no answer yet for ${codes(toEvaluate)} in the semester you take ${toEvaluate.length === 1 ? 'it' : 'them'}. It's free, and BYU says it answers within three business days.`,
+      `${why.join(' ')} It's free, and BYU says it answers within three business days.`,
       linkButton('Request a BYU evaluation (BYU site)', EVALUATION_URL, 'btn-secondary btn-small'));
   }
   const atByu = required.filter((r) => r.badge === 'Take at BYU');
@@ -95,7 +101,7 @@ function renderNextSteps(taken, planned, required) {
   const notCovered = required.filter((r) => r.badge === 'Not covered yet');
   if (notCovered.length) {
     step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}.`,
-      'None of your classes counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
+      'No class you\'ve taken or planned counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
   }
   const electives = all.filter((i) => i.result.headline.startsWith('Elective credit only'));
   if (electives.length) {

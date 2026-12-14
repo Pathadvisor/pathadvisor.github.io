@@ -55,13 +55,22 @@
   // ---- 2. "Saved ✓" pops in, then fades away ----
   document.querySelectorAll('.save-status').forEach((el) => {
     let timer;
+    let shown = '';
     watch(el, () => {
       clearTimeout(timer);
-      el.classList.remove('is-saved', 'is-error', 'is-gone');
       const text = el.textContent.trim();
-      if (!text) return;
-      void el.offsetWidth; // restart the pop animation
       const failed = /^could not/i.test(text);
+      // Typing saves on every key: if the same message is already showing,
+      // keep it on screen longer instead of popping it again.
+      const stillShowing = text && text === shown && !el.classList.contains('is-gone');
+      shown = text;
+      if (stillShowing) {
+        timer = setTimeout(() => el.classList.add('is-gone'), failed ? 6000 : 2600);
+        return;
+      }
+      el.classList.remove('is-saved', 'is-error', 'is-gone');
+      if (!text) return;
+      void el.offsetWidth; // restart the pop animation (only for a new message now)
       el.classList.add(failed ? 'is-error' : 'is-saved');
       timer = setTimeout(() => el.classList.add('is-gone'), failed ? 6000 : 2600);
     });

@@ -44,7 +44,7 @@ function render() {
   const programName = AdvisorProfile.byuProgram(profile);
 
   // --- Summary ---
-  $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : '–';
+  $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : 'Not set yet';
   $('summary-deadline').textContent = dates.deadlineText || 'Not set yet';
   $('goal').textContent = profile.careerGoal || 'Not set yet';
   $('program').textContent = programName;
