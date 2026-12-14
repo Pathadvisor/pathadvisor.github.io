@@ -59,6 +59,14 @@ SOFTWARE.
 - Where: loaded from Google Fonts in each page's `<head>` (not copied into the project)
 - License: SIL Open Font License 1.1 (both)
 
+## PDF.js 6.5.438 (Mozilla)
+
+- Source: npm package `pdfjs-dist` 6.5.438 (https://github.com/mozilla/pdf.js),
+  integrity sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==
+- Used: `legacy/build/pdf.min.mjs` and `pdf.worker.min.mjs`, unchanged
+- Where: `vendor/pdfjs-6.5.438/`, loaded only on the import page when a PDF is picked
+- License: Apache License 2.0 (full text in `vendor/pdfjs-6.5.438/LICENSE`)
+
 ## Made for this project
 
 Drawn by hand for this app from basic shapes (no outside art):

@@ -1,0 +1,15 @@
+All Courses
+Course	Nickname	Term	Enrolled as	Published
+Current Enrollments
+ACCT 210-01: Principles of Accounting II		Fall 2026	Student	Yes
+BUSM 320-02: Business Communication		Fall 2026	Student	Yes
+REL 225-05 Foundations of the Restoration		Fall 2026	Student	Yes
+Sample Student Orientation		Fall 2026	Student	Yes
+Past Enrollments
+ACCT 200-01: Principles of Accounting I		Fall 2025	Student	Yes
+MATH 110-03: College Algebra		Fall 2025	Student	Yes
+ECON 200-01: Principles of Microeconomics		Winter 2026	Student	Yes
+FA25 STDEV 101-12 Holokai Foundations			Student	Yes
+BUSM 186-01: Foundations of Data Analytics		Winter 2026	TA	Yes
+Future Enrollments
+ACCT 301-01: Intermediate Accounting I		Winter 2027	Student	No

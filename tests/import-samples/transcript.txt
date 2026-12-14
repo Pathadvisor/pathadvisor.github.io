@@ -1,0 +1,24 @@
+UNOFFICIAL TRANSCRIPT - SAMPLE / FAKE DATA FOR TESTING ONLY
+Name: Kai Sample   Student ID: 0000000
+Course      Title                              Attempted  Earned  Grade  Points
+
+Fall Semester 2025
+STDEV 101   HOLOKAI FOUNDATIONS                2.00       2.00    A      8.00
+ACCT 200    PRIN OF ACCOUNTING I               3.00       3.00    A      12.00
+MATH 110    COLLEGE ALGEBRA                    3.00       3.00    B+     9.90
+ENGL 101    COMM IN WRITING SPEAKING READING   3.00       3.00    A-     11.10
+REL 200     THE ETERNAL FAMILY                 2.00       2.00    A-     7.40
+            Term GPA 3.71   Term Credits 13.00
+
+Winter Semester 2026
+BUSM 186    FOUND OF DATA ANALYTICS            3.00       3.00    A      12.00
+MATH 121    PRIN OF STATISTICS                 3.00       3.00    B      9.00
+ECON 200    PRIN OF MICROECONOMICS             3.00       3.00    B+     9.90
+PSYC 111    GENERAL PSYCHOLOGY (SAMPLE)        3.00       3.00    P      0.00
+            Term GPA 3.52   Term Credits 12.00
+
+Fall Semester 2026
+ACCT 210    PRIN OF ACCOUNTING II              3.00       0.00    IP     0.00
+BUSM 320    BUSINESS COMMUNICATION             3.00       0.00    IP     0.00
+
+Cumulative GPA 3.62   SAMPLE - NOT AN OFFICIAL RECORD
