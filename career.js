@@ -45,7 +45,7 @@ function render() {
 
   // --- Summary ---
   $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : '–';
-  $('summary-deadline').textContent = dates.deadlineText || 'Set transfer';
+  $('summary-deadline').textContent = dates.deadlineText || 'Not set yet';
   $('goal').textContent = profile.careerGoal || 'Not set yet';
   $('program').textContent = programName;
 
