@@ -766,8 +766,8 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
 /* Phones: tight enough that the two boxes show above the menu in iPhone Safari (390 x 660) */
 @media (max-width: 959.98px) {
   .mp main { padding-top: 10px; }
-  /* First visit: "Try with a sample student" clears the menu */
-  .mp .welcome-mp { padding-top: 4px; }
+  /* First visit: "Try with a sample student" clears the menu, even in a wider backup font */
+  .mp .welcome-mp { gap: 10px; padding-top: 4px; }
   .mp .welcome-mp ol { gap: 8px; }
   .mp .welcome-mp ol li { padding-block: 10px; }
   .mp .welcome-mp ol li::before { top: 7px; }
