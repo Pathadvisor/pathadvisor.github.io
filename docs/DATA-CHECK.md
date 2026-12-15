@@ -32,6 +32,8 @@ Also checked: https://www.byu.edu/gradstudiesinfo/graduate-studies-policy-handbo
 
 **Added 2026-12-14** (Preston's OK): BYU's minimums for an undergraduate degree, 120 credit hours with at least 30 earned at BYU in Provo, in `byu-marriott-prerequisites.json`. Source: https://policy.byu.edu/view/undergraduate-education-and-graduation-policy (approved 17 Nov 2025). Check it again each summer.
 
+**Added 2026-12-15** (Preston's OK): BYU–Hawaii's credit limits, 18 in Fall and Winter and 12 in Spring without the major program dean's approval, in `byuh-requirements.json`. Sources: https://policies.byuh.edu/enrollment-policy (section 1.2.9, last modified 09/26/2026) and https://registrar.byuh.edu/credit-overload. Check them again with each new catalog.
+
 ## Watch list (what to re-check, and when)
 1. **January 2027: BYU 2027 recruiting calendar.** Update `recruiting-radar.json` when BYU posts it. Today the app correctly describes 2026 as past dates.
 2. **Spring 2027: BYU Marriott prerequisites for the Fall 2027 application.** The page still says Fall 2026. Re-check before students apply in March–June 2027 (`byu-marriott-prerequisites.json`, `career-timeline.json`).

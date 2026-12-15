@@ -40,7 +40,7 @@ function whatIfProfile() {
   // A different major means a different matching BYU program.
   if (p.major !== profile.major || p.concentration !== concentrationOf(profile)) p.transferSettings.byuProgram = '';
   const n = Math.round(Number($('wi-credits').value));
-  p.plannerSettings.creditsPerSemester = Math.min(24, Math.max(3, n || 15));
+  p.plannerSettings.creditsPerSemester = Math.min(requirements.creditLimits.perTerm.F, Math.max(3, n || 15));
   p.plannerSettings.terms.S = $('wi-spring').checked;
   // Choosing a BYU semester means transferring. Taking one away leaves it open.
   const term = $('wi-transfer').value;
@@ -49,12 +49,15 @@ function whatIfProfile() {
   return p;
 }
 
+// The student's credits per semester, within the school's limit.
+const creditChoice = (p) => Math.min(p.plannerSettings.creditsPerSemester, requirements.creditLimits.perTerm.F);
+
 // What the student changed, in words.
 function changes(p) {
   const list = [];
   const majorName = (x) => (x.major ? x.major + (concentrationOf(x) ? ` (${concentrationOf(x)})` : '') : 'no major');
   if (majorName(p) !== majorName(profile)) list.push(`major: ${majorName(p)}`);
-  if (p.plannerSettings.creditsPerSemester !== profile.plannerSettings.creditsPerSemester) {
+  if (creditChoice(p) !== creditChoice(profile)) {
     list.push(`${p.plannerSettings.creditsPerSemester} credits per semester`);
   }
   if (p.plannerSettings.terms.S !== profile.plannerSettings.terms.S) list.push(p.plannerSettings.terms.S ? 'attend Spring' : 'skip Spring');
@@ -77,7 +80,7 @@ function analyze(p) {
   const transfer = createTransferCheck(p, { equivalencies, marriott, planner });
   const planned = transfer.plannedItems();
   const dates = createCareerTimeline(p, { career, marriott, planner }).keyDates();
-  const costs = createCostEstimator(p, costData);
+  const costs = createCostEstimator(p, costData, planner);
   const cost = costs.planCost(plan.semesters);
 
   const last = plan.semesters[plan.semesters.length - 1];
@@ -193,7 +196,7 @@ function costDifference(now, next) {
 function fillControls() {
   $('wi-major').value = profile.major;
   $('wi-concentration').value = concentrationOf(profile);
-  $('wi-credits').value = profile.plannerSettings.creditsPerSemester;
+  $('wi-credits').value = creditChoice(profile);
   $('wi-spring').checked = Boolean(profile.plannerSettings.terms.S);
   const select = $('wi-transfer');
   select.length = 1;   // keep "Not transferring / not sure"
@@ -207,6 +210,7 @@ function showConcentration() {
 }
 
 function setup() {
+  $('wi-credits-limit').innerHTML = creditLimitText(requirements.creditLimits);
   Object.keys(requirements.majors).forEach((m) => $('wi-major').add(new Option(m, m)));
   Object.keys(requirements.majors['Business Management'].concentrations || {})
     .forEach((c) => $('wi-concentration').add(new Option(c, c)));

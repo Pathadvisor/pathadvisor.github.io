@@ -106,9 +106,10 @@
         <form id="settings-form" novalidate>
           <div class="field">
             <label for="creditsPerSemester">Most credits per semester</label>
-            <input id="creditsPerSemester" type="number" inputmode="numeric" min="3" max="24" step="1"
-                   aria-describedby="credits-hint">
+            <input id="creditsPerSemester" type="number" inputmode="numeric" min="3" max="18" step="1"
+                   aria-describedby="credits-hint credits-limit">
             <p class="hint" id="credits-hint">Your choice. Leave room for minor and elective classes, which this plan doesn't include yet.</p>
+            <p class="hint" id="credits-limit"></p>
           </div>
 
           <fieldset class="field">

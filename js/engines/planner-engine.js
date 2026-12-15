@@ -11,7 +11,7 @@
    It places each remaining class in the earliest semester where:
      - its prerequisites are already done,
      - it's offered that semester,
-     - it fits under the student's credit limit,
+     - it fits under the student's credit limit and the school's (loadFor),
      - and (for religion) it's the only religion class that semester.
    ========================================================= */
 
@@ -21,6 +21,11 @@ const TERM_ORDER = ['W', 'S', 'F'];    // order of semesters within a calendar y
 
 // "acct 200", "ACCT200" and "ACCT-200" all become "ACCT200".
 const normCode = (code) => String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+// The school's credit limits in words, with links (HTML). Used by the Semester Planner and What If.
+const creditLimitText = ({ perTerm, source, requestPage }) =>
+  `<a href="${source}" target="_blank" rel="noopener">BYU–Hawaii's limit</a> is ${perTerm.F} credits in Fall or Winter and ${perTerm.S} in Spring, so your plan stays within that. `
+  + `To take more, <a href="${requestPage}" target="_blank" rel="noopener">ask your major program dean for approval</a>.`;
 
 // options.transferValue (optional): a function from transfer-engine.js that
 // says how much each class is worth at BYU. Used only when the student has
@@ -46,6 +51,12 @@ function createPlanner(profile, data, options = {}) {
     if (!a) return b;
     if (!b) return a;
     return GRADE_ORDER.indexOf(a) >= GRADE_ORDER.indexOf(b) ? a : b;
+  }
+
+  // Credits that fit in one semester ('F', 'W' or 'S'): the student's choice, up to the
+  // school's official limit. Everything that counts semesters uses this one rule.
+  function loadFor(term, wanted = profile.plannerSettings.creditsPerSemester) {
+    return Math.min(wanted, data.creditLimits.perTerm[term]);
   }
 
   function courseInfo(code) {
@@ -241,7 +252,6 @@ function createPlanner(profile, data, options = {}) {
   function buildPlan() {
     const { needs, notes, taken } = buildNeeds();
     const settings = profile.plannerSettings;
-    const limit = settings.creditsPerSemester;
 
     // Classes that unlock long chains of other classes go first.
     const unlocks = (n) => needs.filter((m) => m.prereqs.some((opts) => opts.some((o) => o.course && norm(o.course) === norm(n.code))));
@@ -280,6 +290,8 @@ function createPlanner(profile, data, options = {}) {
     const semesters = [];
     let t = firstPlanTerm();
     let attended = 0;
+    // Assume each semester adds a full load (major + minor classes) toward class standing.
+    let standing = startCredits;
 
     function prereqsMet(need, semNum) {
       return need.prereqs.every((options) => options.some((o) => {
@@ -299,8 +311,7 @@ function createPlanner(profile, data, options = {}) {
       if (!beforeTransfer(t)) { stoppedAtTransfer = true; break; }
       if (settings.terms[t.term]) {
         const semNum = attended;
-        // Assume each earlier semester adds a full load (major + minor classes) toward class standing.
-        const standing = startCredits + semNum * limit;
+        const limit = loadFor(t.term);
         const sem = { ...t, courses: [], credits: 0 };
         let religionCount = 0;
 
@@ -321,6 +332,7 @@ function createPlanner(profile, data, options = {}) {
           placedAt.set(key, semNum);
         }
         semesters.push(sem);
+        standing += limit;
         attended++;
       }
       t = nextTerm(t);
@@ -341,5 +353,5 @@ function createPlanner(profile, data, options = {}) {
 
 
 
-  return { buildPlan, chooseOneGroups, courseInfo, graduationTerm, transferTerm, beforeTransfer, termIndex, termName, firstPlanTerm, nextTerm, gradeRank };
+  return { buildPlan, loadFor, chooseOneGroups, courseInfo, graduationTerm, transferTerm, beforeTransfer, termIndex, termName, firstPlanTerm, nextTerm, gradeRank };
 }

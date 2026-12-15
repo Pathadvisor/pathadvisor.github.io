@@ -32,7 +32,7 @@ function open(day, profile, { byu = BYU_TOTALS } = {}) {
       const timeline = ok ? createCareerTimeline(profile, { career: data.career, marriott: data.marriott, planner }) : null;
       const radar = ok ? createRadar(profile, { radarData: data.radarData, planner, timeline }) : null;
       const path = createMyPath(profile, { radarData: data.radarData, planner, timeline, radar,
-        transfer: createTransferCheck(profile, { ...data, planner }), costs: createCostEstimator(profile, data.costData),
+        transfer: createTransferCheck(profile, { ...data, planner }), costs: createCostEstimator(profile, data.costData, planner),
         totals: { byuh: data.requirements.university.totalCredits, byu: byuTotals },
         plannerFor: (credits) => plannerOf({ ...profile, plannerSettings: { ...profile.plannerSettings, creditsPerSemester: credits } }) });
       return { profile, path, planner, setDone: (key) => AdvisorProfile.setDone(profile, key, true) };
@@ -233,14 +233,14 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
 {
   const est = (who, credits, day = '2027-04-06') => open(day, who).path.graduationEstimate(credits);
   const spring = est(ALEX_MOVES, 14).next.credits;
-  // Transferring: 120 - 27 - 14 in Spring = 79 left at BYU, Fall and Winter only.
-  //   14 a semester: 79 / 14 = 5.6, so 6 semesters: F27 W28 F28 W29 F29 W30 = April 2030 (the goal)
-  //   13 a semester: 79 / 13 = 6.1, so 7 semesters: ... F30 = December 2030 (1 later)
-  //   16 a semester: 79 / 16 = 4.9, so 5 semesters: ... F29 = December 2029 (1 sooner)
-  check(spring === 14, `expected 14 credits planned in Spring, got ${spring}`);
-  [[14, 'April 2030', 0], [13, 'December 2030', 1], [16, 'December 2029', -1]].forEach(([n, when, diff]) => {
+  // Transferring: 120 - 27 - 11 in Spring (its limit is 12) = 82 left at BYU, Fall and Winter only.
+  //   14 a semester: 82 / 14 = 5.9, so 6 semesters: F27 W28 F28 W29 F29 W30 = April 2030 (the goal)
+  //   13 a semester: 82 / 13 = 6.3, so 7 semesters: ... F30 = December 2030 (1 later)
+  //   17 a semester: 82 / 17 = 4.8, so 5 semesters: ... F29 = December 2029 (1 sooner)
+  check(spring === 11, `expected 11 credits planned in Spring, got ${spring}`);
+  [[14, 'April 2030', 0], [13, 'December 2030', 1], [17, 'December 2029', -1]].forEach(([n, when, diff]) => {
     const e = est(ALEX_MOVES, n);
-    check(e.finish.label === when && e.difference === diff && e.toGo === 79, `${n} credits: expected ${when} (${diff}), got ${e.finish.label} (${e.difference}), ${e.toGo} to go`);
+    check(e.finish.label === when && e.difference === diff && e.toGo === 82, `${n} credits: expected ${when} (${diff}), got ${e.finish.label} (${e.difference}), ${e.toGo} to go`);
   });
   // One extra BYU semester: $3,548 tuition + $8,156 living on campus.
   check(est(ALEX_MOVES, 13).cost.join() === '11704,11704', `wrong cost: ${est(ALEX_MOVES, 13).cost}`);
@@ -268,6 +268,21 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
 }
 
 check(BYU_TOTALS.totalCredits === 120 && BYU_TOTALS.residencyCredits === 30 && /^https:\/\/policy\.byu\.edu\//.test(BYU_TOTALS.source), 'BYU\'s graduation minimums or their source are missing');
+
+// BYU–Hawaii's credit limits: 18 in Fall and Winter, 12 in Spring, whatever the student chose.
+{
+  const { perTerm, source } = data.requirements.creditLimits;
+  check(perTerm.F === 18 && perTerm.W === 18 && perTerm.S === 12 && /^https:\/\/policies\.byuh\.edu\//.test(source), 'BYU–Hawaii\'s credit limits or their source are missing');
+  for (const who of [ALEX_MOVES, ALEX_STAYS, STAYER]) for (const n of [10, 15, 24]) {
+    const day = open('2027-04-06', { ...who, plannerSettings: { creditsPerSemester: n, terms: { F: true, W: true, S: true } } });
+    const most = (s) => Math.min(n, perTerm[s.term]);
+    const estimate = day.path.graduationEstimate(n).semesters.filter((s) => !s.byu);
+    const over = [...day.planner.buildPlan().semesters, ...estimate].filter((s) => s.credits > most(s));
+    check(!over.length, `${n} credits chosen, but ${over.map((s) => `${s.term} ${s.year} has ${s.credits}`).join(', ')}`);
+    check(day.planner.loadFor('S') === Math.min(n, 12) && day.planner.loadFor('F') === Math.min(n, 18), `${n} credits: wrong limit for a semester`);
+  }
+  check(open('2027-04-06', ALEX_STAYS).path.graduationEstimate(16).limited && !open('2027-04-06', ALEX_STAYS).path.graduationEstimate(12).limited, 'the estimate should say when the Spring limit changes it');
+}
 
 // 16. The next dates: staying and undecided students never see BYU Provo's.
 {
