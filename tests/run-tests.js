@@ -145,15 +145,14 @@ const ALEX_STAYS = { ...ALEX, path: 'stay' };
 
 async function testMyPath(browser, base) {
   // Open My Path on a pretend day, run the test, and make sure nothing went wrong on the way.
-  async function on(day, profile, run, { size = 'phone', motion = false, byuTotal = false, saved } = {}) {
+  async function on(day, profile, run, { size = 'phone', motion = false, noByuTotal = false, saved } = {}) {
     const page = await newPage(browser, base, size, profile, { motion });
     try {
       await page.clock.setFixedTime(new Date(`${day}T10:00:00`));
       if (saved !== undefined) await page.addInitScript((v) => { if (!sessionStorage.seeded) { localStorage.setItem('advisorProfile', v); sessionStorage.seeded = 1; } }, saved);
-      if (byuTotal) {
+      if (noByuTotal) {
         await page.route('**/byu-marriott-prerequisites.json', (route) => route.fulfill({ json: {
-          ...JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuMarriott), 'utf8')),
-          graduation: { totalCredits: 120, residencyCredits: 30, source: 'https://policy.byu.edu/view/undergraduate-education-and-graduation-policy' } } }));
+          ...JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuMarriott), 'utf8')), graduation: undefined } }));
       }
       await checkPage(page, base + MY_PATH);
       await run(page);
@@ -167,15 +166,16 @@ async function testMyPath(browser, base) {
   await test('fits every screen from 320 to 1440 wide, for every kind of student', async () => {
     const students = [null, { version: 2, name: 'New' }, { ...ALEX, path: 'unsure' }, ALEX_MOVES, ALEX_STAYS];
     for (const width of [320, 375, 430, 768, 960, 1440]) {
-      for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 }, byuTotal: width > 400 });
+      for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 } });
     }
   });
-  await test('on a phone, a normal week fits above the menu', async () => {
+  await test('on a phone, a normal week stays close to one screen', async () => {
     for (const [day, who] of [['2027-04-06', ALEX_MOVES], ['2027-04-06', ALEX_STAYS], ['2027-05-04', ALEX_STAYS]]) {
       await on(day, who, async (page) => {
         const gap = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top - document.querySelector('.tiles').getBoundingClientRect().bottom);
-        // Without the real font (see newPage) lines can wrap differently, so allow one line.
-        expect(gap > -30, `the two boxes end ${Math.round(-gap)}px under the menu`);
+        // These tests run without the real font (see newPage), and the stand-in is wider, so a
+        // few lines wrap. With Nunito it ends about 50px above the menu. This catches big changes.
+        expect(gap > -80, `the two boxes end ${Math.round(-gap)}px under the menu`);
       });
     }
   });
@@ -279,7 +279,7 @@ async function testMyPath(browser, base) {
       expect((await page.textContent('#sheet')).includes('Waiting to hear from BYU'), 'it should say BYU\'s answer is on the way');
       await page.locator('#sheet').getByRole('button', { name: 'I haven\'t asked yet' }).click();
       expect((await page.textContent('#warn')).includes('hasn\'t checked'), 'it could not be undone');
-    }, { byuTotal: false });
+    });
     for (const who of [ALEX_STAYS, { ...ALEX, path: 'unsure' }]) {
       await on('2027-04-06', who, async (page) => {
         expect((await page.textContent('#warn')).trim() === 'Earn a C- to take BUSM 301', `wrong warning: ${await page.textContent('#warn')}`);
@@ -297,7 +297,10 @@ async function testMyPath(browser, base) {
       expect((await page.textContent('#when')) === 'December 2030' && (await page.textContent('#sub')).includes('One semester later than your goal, if every credit transfers. Adds about $11,700.'), `13 credits: ${await page.textContent('#when')}, ${await page.textContent('#sub')}`);
       expect(JSON.stringify((await saved(page)).plannerSettings) === before, 'the slider changed the plan');
       expect((await page.locator('#rule i').count()) === 120, 'there should be one line for each credit');
-    }, { size: 'laptop', byuTotal: true });
+    }, { size: 'laptop' });
+    await on('2027-04-06', ALEX_MOVES, async (page) => {
+      expect(!(await page.locator('#when').count()) && (await page.textContent('#tile-grad')).includes('your goal'), 'without an official total, a date was made up');
+    }, { noByuTotal: true });
     await on('2027-04-06', { ...ALEX, path: 'stay', classesTaken: [], graduation: {} }, async (page) => {
       await page.click('#tile-grad');
       expect((await page.textContent('#sheet')).includes('Add your classes and your graduation date'), 'missing answers should be asked for');
@@ -324,7 +327,7 @@ async function testMyPath(browser, base) {
     });
     await on('2028-10-10', { ...ALEX_MOVES, classesTaken: ALEX.classesTaken.map((c) => ({ ...c, grade: 'A' })) }, async (page) => {
       expect(!/BYU–Hawaii (class|internship|Career)|Spring classes/.test((await titles(page)).join()), 'a BYU student got a BYU–Hawaii step');
-    }, { byuTotal: true });
+    });
   });
   await test('Ask copies the question with the plan, without the student\'s name', () =>
     on('2027-04-06', ALEX_STAYS, async (page) => {

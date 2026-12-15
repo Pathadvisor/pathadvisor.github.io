@@ -13,9 +13,8 @@ const ENGINES = ['js/shared/profile-store.js', 'js/engines/planner-engine.js', '
   'js/engines/career-engine.js', 'js/engines/radar-engine.js', 'js/engines/cost-engine.js', 'js/engines/path-engine.js']
   .map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 
-// BYU's official minimums, for checking the arithmetic:
-// https://policy.byu.edu/view/undergraduate-education-and-graduation-policy
-const BYU_TOTALS = { totalCredits: 120, residencyCredits: 30 };
+// BYU's official minimums (BYU's graduation policy; the link is in the data file).
+const BYU_TOTALS = data.marriott.graduation;
 
 // The app as one student sees it on one day. `profile` is kept between days.
 function open(day, profile, { byu = BYU_TOTALS } = {}) {
@@ -267,6 +266,8 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
   check(est({ version: 2 }, 14).missing.includes('major'), 'a missing major should be asked for');
   check(open('2027-04-06', ALEX_MOVES, { byu: null }).path.graduationEstimate(14).unknown, 'without an official BYU total there should be no estimate');
 }
+
+check(BYU_TOTALS.totalCredits === 120 && BYU_TOTALS.residencyCredits === 30 && /^https:\/\/policy\.byu\.edu\//.test(BYU_TOTALS.source), 'BYU\'s graduation minimums or their source are missing');
 
 // 16. The next dates: staying and undecided students never see BYU Provo's.
 {
