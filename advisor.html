@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ready for My Advisor · AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="AI Advisor">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=2f2a1697">
+</head>
+<body class="plan">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Ready for my advisor</h1>
+      <p class="intro">Questions to bring, from your own plan.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Shown when there's no major yet -->
+    <section class="card lead" id="setup-needed" hidden>
+      <h2>Choose your major first</h2>
+      <p>Your questions come from your own plan, and the plan starts with your major.</p>
+      <div class="actions"><a class="btn btn-primary btn-link" href="profile.html">Choose my major</a></div>
+    </section>
+    <!-- Shown if the data can't load -->
+    <section class="card" id="load-error" hidden>
+      <h2>Couldn't load your questions</h2>
+      <p>Check your connection and try again. If you opened this page straight from a file on your computer, use the <a href="https://pathadvisor.github.io/advisor.html">online version</a> instead.</p>
+      <button type="button" class="btn btn-secondary" onclick="location.reload()">Try again</button>
+    </section>
+
+    <div id="advisor" class="cols" hidden>
+      <div class="col">
+        <!-- The questions: worked out by advisor-engine.js -->
+        <section class="card lead" aria-labelledby="questions-heading">
+          <h2 id="questions-heading">Bring these questions</h2>
+          <p id="no-questions" hidden>Your plan doesn't raise any questions right now. Add your own below.</p>
+          <ol class="advisor-q" id="questions"></ol>
+          <div class="field" id="own-field" hidden>
+            <label for="own">What else do you want to ask?</label>
+            <input id="own" type="text" maxlength="300" autocomplete="off" aria-describedby="own-hint">
+            <p class="hint" id="own-hint">Kept only until you close this tab.</p>
+          </div>
+          <div class="actions"><button type="button" class="btn btn-primary" id="copy">Copy my questions</button><button type="button" class="btn btn-secondary" id="add-own">Add my own</button></div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <textarea id="copy-text" rows="8" readonly aria-label="Your questions" hidden></textarea>
+        </section>
+      </div>
+      <div class="col">
+        <section class="card" aria-labelledby="time-heading">
+          <h2 id="time-heading">Pick a time</h2>
+          <div id="time"></div>
+        </section>
+
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
+            <ul>
+              <li>The questions come from your semester plan and official school records, by fixed rules. No AI writes them.</li>
+              <li>Your name and grades are left out of what you copy. Nothing is sent until you send it yourself.</li>
+              <li>Your advisor decides what's right for your degree. Want to change something first? Open your <a href="planner.html">Semester Planner</a>.</li>
+            </ul>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+      <p>Not affiliated with BYU or BYU–Hawaii.</p>
+    </div>
+  </footer>
+
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+        <li><a href="advisor.html" aria-current="page">Ready for My Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=2f2a1697"></script>
+  <script src="js/shared/profile-store.js?v=2f2a1697"></script>
+  <script src="js/shared/nav.js?v=2f2a1697"></script>
+  <script src="js/shared/data-paths.js?v=2f2a1697"></script>
+  <script src="js/shared/testing.js?v=2f2a1697"></script>
+  <script src="js/shared/next-step.js?v=2f2a1697"></script>
+  <script src="js/engines/planner-engine.js?v=2f2a1697"></script>
+  <script src="js/engines/transfer-engine.js?v=2f2a1697"></script>
+  <script src="js/engines/ask-engine.js?v=2f2a1697"></script>
+  <script src="js/engines/advisor-engine.js?v=2f2a1697"></script>
+  <script src="js/shared/calendar.js?v=2f2a1697"></script>
+  <script src="js/shared/plan-time.js?v=2f2a1697"></script>
+  <script src="js/pages/advisor.js?v=2f2a1697"></script>
+</body>
+</html>

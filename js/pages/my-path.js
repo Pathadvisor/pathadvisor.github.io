@@ -192,17 +192,36 @@ function linkBody(item) {
   const own = { 'setup-major': 'Choose my major', 'setup-classes': 'Add my classes', 'setup-path': 'Choose now', 'setup-transfer': 'Choose my semester',
     'setup-graduation': 'Add my date', 'setup-goal': 'Add my goal', 'setup-concentration': 'Choose now' }[item.key];
   const doneWord = { 'application-deadline': 'I\'ve applied', 'application-opens': 'I\'ve started', 'peer-counselor': 'I\'ve met them', handshake: 'It\'s set up' }[item.id] || 'Done';
+  const done = (look) => item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), look);
+  // With an official page to open and a time to pick, "Done" moves to the last line so the step stays short.
+  const doneLast = official && item.meet;
+  // A campus office: what to do first, word for word, and the rest one tap away.
+  const [, about, toDo] = (item.meet === 'office' && /^(.+\.) ([^.]+\.)$/.exec(item.text)) || [];
   const actions = [
     official && link('Open official page', item.url, 'b.p'),
     !official && item.href && link(own || 'Open my résumé', item.href, 'b.p'),
-    item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), official || item.href ? 'b' : 'b.p')
+    item.meet && h(`button.b${official ? '' : '.p'}`, { type: 'button', 'aria-expanded': 'false', onclick: (e) => pickTime(e.currentTarget, item) }, 'Pick a time'),
+    !doneLast && done(official || item.href || item.meet ? 'b' : 'b.p')
   ];
   return [
     item.dateLabel && h('p.date', {}, item.dateLabel),
-    h('p', {}, item.text),
+    h('p', {}, toDo || item.text),
+    about && h('details.about', {}, h('summary', {}, 'What they help with'), h('p', {}, about)),
     h('div.acts', {}, actions),
-    footLine(item, official ? link(siteName(item.url), item.url, 'src') : item.type === 'tip' ? 'Tip' : 'From your plan')
+    footLine(item, doneLast ? done('lk') : official ? link(siteName(item.url), item.url, 'src') : item.type === 'tip' ? 'Tip' : 'From your plan')
   ].filter(Boolean);
+}
+
+// Opens "Pick a time" under the buttons; a second tap closes it.
+function pickTime(opener, item) {
+  const acts = opener.closest('.acts');
+  const isOpen = acts.nextElementSibling.classList.contains('pt');
+  opener.setAttribute('aria-expanded', String(!isOpen));
+  if (isOpen) { acts.nextElementSibling.remove(); return; }
+  acts.after(planTime({ key: item.key, title: item.title, office: item.meet === 'office', text: `${item.text}${item.url ? ` Source: ${item.url}` : ''}` }));
+  const picker = acts.nextElementSibling;
+  picker.querySelector('button').focus({ preventScroll: true });
+  picker.querySelector('.pt-go').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });   // clear of the menu
 }
 
 // --- Next semester's classes
@@ -217,10 +236,10 @@ function classesBody(item) {
     : yes ? `${yes === item.classes.length ? 'All' : word(yes)} count${yes === 1 && item.classes.length > 1 ? 's' : ''} at BYU.`
     : 'In the right order for your degree.';
   return [
-    h('p', {}, `${item.credits} credits. ${said} Check with your advisor first.`),
+    h('p', {}, `${item.credits} credits. ${said} `, link('Change classes', 'planner.html', 'change')),
     h('ul.codes', {}, item.classes.map((c) => h(`li${c.byu === 'maybe' || c.byu === 'no' ? '.not' : ''}`, { title: c.title },
       c.code + ({ maybe: ' might not', no: ' won\'t' }[c.byu] || '')))),
-    h('div.acts.two', {}, button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
+    h('div.acts.two', {}, link('Advisor questions', 'advisor.html', 'b.p'), button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)))),
     footLine(item, 'From ', link(atByu ? 'the catalog' : 'the BYU–Hawaii catalog', data.requirements.majors[profile.major].source, 'src'),
       atByu && ' and ', atByu && link('BYU\'s transfer records', data.equivalencies._about.source, 'src'))
   ];

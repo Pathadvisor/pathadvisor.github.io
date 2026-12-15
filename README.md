@@ -20,6 +20,7 @@ BYU Provo.
 | Résumé | Asks each semester what you did and keeps a résumé in the BYU Marriott format. |
 | Job Gap Finder | Compares a pasted job posting with your skills, classes and résumé. |
 | Recruiting Radar | Internship and recruiting reminders for your field, with a calendar file. |
+| Ready for My Advisor | Questions to bring to your advisor, worked out from your own plan, and a calendar reminder for the visit. |
 | Plan with Friends | Share your plan with a link and see which classes you could take together. |
 | Ask the Advisor | Copies your plan into a free AI chat to ask questions about it. |
 
@@ -36,9 +37,9 @@ BYU Provo.
 
 | Where | What's there |
 | --- | --- |
-| main folder | The 12 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| main folder | The 13 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
 | `js/pages/` | One script per page, same name as the page (`index.html` uses `my-path.js`, `profile.html` uses `app.js`) |
-| `js/engines/` | The rule logic: planner, transfer, career, radar, path, cost, import, backup |
+| `js/engines/` | The rule logic: planner, transfer, career, radar, path, advisor, cost, import, backup |
 | `js/shared/` | Shared by the pages: profile storage, menu, motion, the link back to My Path, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
 | `css/` | `styles.css`, one stylesheet for every page |
 | `assets/` | Icons and pictures |
