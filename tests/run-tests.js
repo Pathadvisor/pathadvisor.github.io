@@ -13,7 +13,8 @@
    - the class import reads every sample in tests/import-samples
    - every data file in js/shared/data-paths.js loads, is valid JSON and
      has its source and date
-   The import reader's own checks (tests/check-import.js) run first. */
+   The import reader's own checks (tests/check-import.js) and My Path's
+   (tests/check-path.js) run first. */
 const { execSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const http = require('http');
@@ -129,6 +130,11 @@ async function main() {
   const reader = spawnSync(process.execPath, [path.join(__dirname, 'check-import.js')], { encoding: 'utf8' });
   await test('import reader reads every sample correctly', () =>
     expect(reader.status === 0, (reader.stdout + reader.stderr).trim()));
+
+  console.log('\nMy Path (tests/check-path.js)');
+  const myPath = spawnSync(process.execPath, [path.join(__dirname, 'check-path.js')], { encoding: 'utf8' });
+  await test('My Path gives the right place and weekly list', () =>
+    expect(myPath.status === 0, (myPath.stdout + myPath.stderr).trim()));
 
   console.log('\nData files (js/shared/data-paths.js)');
   const DataFiles = require('../js/shared/data-paths.js');

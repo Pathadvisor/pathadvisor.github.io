@@ -40,6 +40,8 @@ The scripts:
 | `js/engines/planner-engine.js` | Builds the semester plan from the official requirements (prerequisites, offerings, credits, transfer semester). |
 | `js/engines/transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
 | `js/engines/career-engine.js` | Career timeline dates and steps. |
+| `js/engines/radar-engine.js` | Dated recruiting and application reminders, shared by the Recruiting Radar and My Path. |
+| `js/engines/path-engine.js` | My Path: where the student is, and a short list for this week. No page uses it yet; the My Path home will. |
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
 | `js/shared/nav.js` | Opens and closes the More menu on phones. |
@@ -74,6 +76,12 @@ date it was retrieved. See `data/README.md`.
   update it, copy `legacy/build/pdf.min.mjs` and `pdf.worker.min.mjs` from
   the new `pdfjs-dist` release into a new folder and change `PDFJS` in
   `js/pages/import.js`. Its paths are from the page, not from the script's folder.
+
+- **My Path** (`js/engines/path-engine.js`) adds no new advice: its items come from the Goals Profile,
+  planner, résumé check-in, Career Timeline and Recruiting Radar, and keep their source or "Tip" label.
+  The week starts on Monday and lists 3 items. A deadline within 14 days is always added.
+  Check-offs are saved with their date in `profile.radarDone`, so checking a reminder off on either
+  page counts on both. After changing it, run `node tests/check-path.js --show` to see sample weeks.
 
 - **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
   each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.

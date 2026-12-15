@@ -42,7 +42,7 @@ const AdvisorProfile = (() => {
         checkIns: {}                  // semester key ('F-2026') -> 'added' | 'none'
       },
       jobPosting: '',                 // last job posting pasted into the gap finder
-      radarDone: {},                  // Recruiting Radar reminders marked done (key -> true)
+      radarDone: {},                  // reminders and My Path items checked off: key -> 'YYYY-MM-DD' (older ones: true)
       shareName: '',                  // name shown to friends on Plan with Friends
       friends: [],                    // friends' shared plans: { id, name, major, concentration, sharedOn, semesters:[{term, courses}] }
       updatedAt: null
@@ -106,6 +106,24 @@ const AdvisorProfile = (() => {
   const isStarted = (p) => Boolean(p.name || p.major || p.careerGoal || (p.classesTaken && p.classesTaken.length)
     || (p.resume && p.resume.entries && p.resume.entries.length) || (p.friends && p.friends.length));
 
+  // Check an item off (or undo it), remembering the day. Shared by the
+  // Recruiting Radar and My Path, so checking it in one place counts in both.
+  const pad = (n) => String(n).padStart(2, '0');
+  const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  function setDone(profile, key, done) {
+    if (done) profile.radarDone[key] = dayKey(new Date()); else delete profile.radarDone[key];
+  }
+
+  // The BYU–Hawaii semester under way: Winter (Jan–Apr), Spring (May–Jun),
+  // Fall (Sep–Dec). July and August count as the Spring just finished.
+  function currentSemester(today = new Date()) {
+    const m = today.getMonth() + 1;
+    const y = today.getFullYear();
+    if (m <= 4) return { key: `W-${y}`, label: `Winter ${y}`, next: `Spring ${y}` };
+    if (m <= 8) return { key: `S-${y}`, label: `Spring ${y}`, next: `Fall ${y}` };
+    return { key: `F-${y}`, label: `Fall ${y}`, next: `Winter ${y + 1}` };
+  }
+
   // Choices for "First semester at BYU": BYU semesters and terms for the
   // next five years that haven't started yet, plus a saved choice that has.
   function byuTermOptions(saved, today = new Date()) {
@@ -122,7 +140,7 @@ const AdvisorProfile = (() => {
     return options;
   }
 
-  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted };
+  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted, dayKey, setDone, currentSemester };
 })();
 
 window.AdvisorProfile = AdvisorProfile;
