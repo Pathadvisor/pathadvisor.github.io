@@ -169,16 +169,21 @@ async function testMyPath(browser, base) {
       for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 } });
     }
   });
+  // For tests that measure what fits on a phone.
+  async function useStandInFont(page) {
+    // Tests run without the real font (see newPage), and each computer's stand-in has its own
+    // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
+    await page.addStyleTag({ content: `
+      @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
+      @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
+    const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
+    expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
+  }
+
   await test('on a phone, a normal week fits above the menu', async () => {
     for (const [day, who] of [['2027-04-06', ALEX_MOVES], ['2027-04-06', ALEX_STAYS], ['2027-05-04', ALEX_STAYS]]) {
       await on(day, who, async (page) => {
-        // Tests run without the real font (see newPage), and each computer's stand-in has its own
-        // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
-        await page.addStyleTag({ content: `
-          @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
-          @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
-        const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
-        expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
+        await useStandInFont(page);
         // iPhone Safari's visible size, then a small iPhone SE.
         const under = (what) => page.evaluate((sel) => Math.round(Math.max(...[...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom))
           - document.querySelector('.dock nav').getBoundingClientRect().top), what);
@@ -365,6 +370,7 @@ async function testMyPath(browser, base) {
     // The peer counselor step: what to do first, the rest one tap away, and every official word kept.
     for (const who of [ALEX_MOVES, ALEX_STAYS]) {
       await on('2027-01-12', who, async (page) => {
+        await useStandInFont(page);
         const step = page.locator('.step.open');
         const [about, toDo, full] = await step.evaluate((li) => [li.querySelector('.about p').textContent, li.querySelector('.in > p').textContent,
           steps().items.find((i) => i.id === 'peer-counselor').text]);
