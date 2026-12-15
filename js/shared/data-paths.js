@@ -14,6 +14,9 @@ const DataFiles = (() => {
   return {
     year: CATALOG_YEAR,
     schools: { from: 'BYU–Hawaii', to: 'BYU Provo' },   // names shown to students
+    // BYU–Hawaii Academic Advising's own pages, only ever opened as links (checked 2026-12-15).
+    // The advisor page links to this booking page as "Schedule an Appointment".
+    advising: { booking: 'https://app.acuityscheduling.com/schedule.php?owner=21315874', advisors: 'https://advising.byuh.edu/academic-advisors' },
     byuhRequirements: `data/${FROM}/${CATALOG_YEAR}/byuh-requirements.json`,
     byuTransfer: `data/${TO}/${CATALOG_YEAR}/byu-transfer-equivalencies.json`,
     byuMarriott: `data/${TO}/${CATALOG_YEAR}/byu-marriott-prerequisites.json`,

@@ -150,6 +150,11 @@ the app uses are set in one place: `js/shared/data-paths.js`.
 - `recruiting-radar.json` and `career-timeline.json`: recruiting calendars,
   BYU Marriott application dates
 
+**Every semester, in `js/shared/data-paths.js`** (`advising`): open both
+BYU–Hawaii Academic Advising links. Check that the advisor page's "Schedule an
+Appointment" still goes to the same booking page, and that the booking page
+still starts in Hawaii time, because Ready for My Advisor says so.
+
 `docs/DATA-CHECK.md` is the last full check of every source, with dates for
 the next updates.
 

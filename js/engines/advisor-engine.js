@@ -10,6 +10,8 @@
 
    A question: { id, title, why, source }   (source: { text, href } or null)
 
+   advisor.atByu is true once their first semester at BYU has started: their advisor is there now.
+
    Use: const advisor = createAdvisorQuestions(profile, { requirements, equivalencies, planner, transfer });
         advisor.questions();      advisor.text('the student\'s own question');
    ========================================================= */
@@ -121,5 +123,5 @@ function createAdvisorQuestions(profile, { requirements, equivalencies, planner,
       ...list.map(([title, ...rest], i) => [`${i + 1}. ${title}`, ...rest.map((r) => `   ${r}`)].join('\n'))].join('\n');
   }
 
-  return { questions, text };
+  return { questions, text, atByu };
 }

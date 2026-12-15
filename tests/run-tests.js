@@ -533,7 +533,7 @@ async function main() {
   const OWN_LISTS = ['job-skills.json'];
   const listed = new Set();
   for (const [key, rel] of Object.entries(DataFiles)) {
-    if (key === 'year' || key === 'schools') continue;   // not files
+    if (['year', 'schools', 'advising'].includes(key)) continue;   // not files
     listed.add(path.normalize(rel));
     await test(`data · ${rel}`, () => {
       const full = path.join(ROOT, rel);
@@ -1025,6 +1025,7 @@ async function main() {
           const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId });
           await page.clock.setFixedTime(new Date(now + offset));
           await checkPage(page, base + 'advisor.html');
+          await page.click('#time-fold summary');
           expect((await page.locator('.pt-days button').allTextContents()).join() === days, `${timezoneId} ${now}: offered ${await page.locator('.pt-days button').allTextContents()}`);
           // By keyboard only
           await page.locator('.pt-days button').last().focus();
@@ -1048,6 +1049,7 @@ async function main() {
       const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId: 'Pacific/Honolulu' });
       await page.clock.setFixedTime(new Date('2026-12-15T13:05:00-10:00'));
       await checkPage(page, base + 'advisor.html');
+      await page.click('#time-fold summary');
       const said = () => page.locator('.pt-said').textContent();
       const off = async () => (await page.locator('.pt-hours button:disabled').allTextContents()).join();
       await page.click('.pt-go');
@@ -1146,6 +1148,38 @@ async function main() {
       await checkPage(page, base + 'advisor.html');
       expect(await page.isVisible('#setup-needed') && !await page.isVisible('#advisor'), 'without a major it should send them to choose one');
       await page.context().close();
+    });
+    await test('Book with my advisor: opens the official page with nothing about the student, and not for students already at BYU', async () => {
+      const BOOKING = 'https://app.acuityscheduling.com/schedule.php?owner=21315874';
+      for (const who of [ALEX_MOVES, ALEX_STAYS, { ...ALEX, path: 'unsure' }]) {
+        const page = await newPage(browser, base, 'phone', who);
+        await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+        // Never opens the real booking page: a blank one stands in for it.
+        const asked = [];
+        await page.context().route(/acuityscheduling\.com|advising\.byuh\.edu/, (route) => {
+          asked.push({ url: route.request().url(), from: route.request().headers().referer || '' });
+          route.fulfill({ contentType: 'text/html', body: 'stand-in' });
+        });
+        await checkPage(page, base + 'advisor.html');
+        expect(!asked.length, 'the booking page was contacted before the student asked');
+        const order = await page.evaluate(() => [...document.querySelectorAll('#advisor .btn-primary')].filter((b) => b.offsetParent).map((b) => b.id).join());
+        expect(order === 'copy,book-link', `main buttons in order: ${order}`);
+        for (const [id, url] of [['book-link', BOOKING], ['advisors-link', 'https://advising.byuh.edu/academic-advisors']]) {
+          const [opened] = await Promise.all([page.waitForEvent('popup'), page.click(`#${id}`)]);
+          await opened.waitForLoadState();
+          const last = asked[asked.length - 1];
+          expect(last.url === url && !last.from, `opened ${JSON.stringify(last)}`);
+          await opened.close();
+        }
+        expect(!/booked|appointment is|confirmed/i.test(await page.textContent('main')), 'the page must not say anything is booked');
+        expect(!await page.isVisible('.pt'), '"Pick a time" should start folded');
+        await page.context().close();
+      }
+      const there = await newPage(browser, base, 'phone', { ...ALEX_MOVES, transferTerm: 'W-2027' });
+      await there.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+      await checkPage(there, base + 'advisor.html');
+      expect(await there.isVisible('#advisor') && !await there.isVisible('#book') && !await there.isVisible('#advisors-link'), 'a student at BYU was sent to BYU–Hawaii\'s advisors');
+      await there.context().close();
     });
     await test('the Recruiting Radar\'s calendar file keeps whole days and a week\'s notice', async () => {
       const page = await newPage(browser, base, 'phone', ALEX_MOVES);

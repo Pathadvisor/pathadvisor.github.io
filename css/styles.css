@@ -561,6 +561,9 @@ kbd { padding: 1px 6px; font: inherit; font-size: .8125rem; font-weight: 800; ba
 .pt .pt-note { margin: 8px 0 0; font-size: .9375rem; font-weight: 600; }
 
 /* Ready for my advisor */
+#book-link { width: 100%; }
+#book .hint { margin-top: 10px; }
+.advisors-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 800; }
 .advisor-q { display: grid; gap: 12px; margin: 10px 0 18px; padding: 0 0 0 24px; }
 .advisor-q li::marker { font-weight: 900; }
 .advisor-q strong { display: block; font-size: 1.0625rem; font-weight: 900; line-height: 1.25; text-wrap: balance; }

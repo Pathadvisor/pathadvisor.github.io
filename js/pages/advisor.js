@@ -53,6 +53,11 @@ function start(requirements, equivalencies, marriott) {
       : 'Couldn\'t copy automatically. The text below is selected: copy it with your keyboard or long-press.';
   });
 
+  // Booking happens on BYU–Hawaii's own page. This is only a link: nothing about the student goes with it.
+  $('book').hidden = advisor.atByu;
+  $('book-link').href = DataFiles.advising.booking;
+  $('advisors-link').href = DataFiles.advising.advisors;
+
   $('time').append(planTime({ key: 'advisor', title: 'Meet with my advisor', office: true,
     text: `Bring your questions: ${new URL('advisor.html', location.href).href}` }));
   $('advisor').hidden = false;
