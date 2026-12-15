@@ -710,6 +710,17 @@ function problem(title, text, label, href) {
 }
 const cantRead = () => problem('We couldn\'t read your saved plan', 'It\'s still on this device, and nothing here will change it. If you saved a backup file, you can bring your plan back from it.', 'Restore my plan', 'profile.html#backup');
 
+// Just loaded the sample student: start at the heading.
+function openAtTop() {
+  try {
+    if (!sessionStorage.getItem('openAtTop')) return;
+    sessionStorage.removeItem('openAtTop');
+  } catch { return; }
+  scrollTo(0, 0);
+  $('headline').focus({ preventScroll: true });
+  history.scrollRestoration = 'auto';
+}
+
 function start() {
   if (damaged()) { cantRead(); return; }
   $('ask-open').hidden = false;
@@ -722,6 +733,7 @@ function start() {
     if (!toDo.some((i) => i.key === openKey)) openKey = toDo[0] ? toDo[0].key : null;
     showOnly('app');
     draw();
+    openAtTop();
   } catch (error) {
     console.error(error);
     cantRead();

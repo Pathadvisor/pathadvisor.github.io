@@ -103,6 +103,7 @@ The résumé sheet is the exception: white paper, black Georgia, exactly as it p
 ## Layout
 - **Phones:** one column, up to 430px, with the menu floating at the bottom.
 - **Laptops (960px and up):** the menu on the left and two columns. The left column holds the bright card.
+  When the right side would hold only notes, use one centered column 720 wide with the notes underneath (`.cols.one`).
 - Fits every width from 320 to 1440 with no sideways scrolling. Anything you tap is at least 44px tall.
 
 ## Parts
@@ -110,7 +111,7 @@ The résumé sheet is the exception: white paper, black Georgia, exactly as it p
 - **Stack** (`.stack`): semesters and dates overlap like My Path's steps. Only the first starts open.
 - **Fold** (`.details-summary`): a line with an arrow. One step is open at a time in Career Timeline.
 - **Menu** (`.dock`): My Path, Planner, Transfer (or What If for students who are staying), Career and More,
-  with Ask beside it. It's the only see-through piece, because the page scrolls under it.
+  with Ask beside it. It's solid, so page text never shows behind the labels.
 - **Buttons** (`.btn`): filled for the main action, outlined for the rest. One filled button per card.
 - **Notice** (`.notice`): a panel; `.warning` adds a butter outline.
 - **Badges** (`.badge`, `.tag`): Counts, Maybe, Doesn't count, Official, Tip.

@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=79a0c4be">
+  <link rel="stylesheet" href="css/styles.css?v=965410d8">
 </head>
 <body class="career">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -42,11 +42,12 @@
         <!-- 3. Entries -->
         <section class="card" aria-labelledby="entries-heading">
           <h2 id="entries-heading">What you've done</h2>
-          <p class="empty" id="entries-empty">Nothing added yet. Add your first item below.</p>
+          <p class="empty" id="entries-empty">Nothing added yet. Job, Club, Service and Skill above are the quickest way to start.</p>
           <ul class="class-list" id="entry-list"></ul>
 
+          <details id="entry-details">
+            <summary class="details-summary"><h3 id="entry-form-heading">Add with dates and details</h3></summary>
           <form id="entry-form" class="class-form" novalidate>
-            <h3 id="entry-form-heading">Add to your résumé</h3>
             <div class="field">
               <label for="eSection">Section</label>
               <select id="eSection"></select>
@@ -101,6 +102,7 @@
               <button type="button" class="btn btn-secondary" id="entry-cancel" hidden>Cancel</button>
             </div>
           </form>
+          </details>
         </section>
 
         <!-- 2. Contact details -->
@@ -204,13 +206,13 @@
     </div>
   </dialog>
 
-  <script src="js/shared/motion.js?v=79a0c4be"></script>
-  <script src="js/shared/profile-store.js?v=79a0c4be"></script>
-  <script src="js/shared/nav.js?v=79a0c4be"></script>
-  <script src="js/shared/data-paths.js?v=79a0c4be"></script>
-  <script src="js/shared/testing.js?v=79a0c4be"></script>
-  <script src="js/shared/next-step.js?v=79a0c4be"></script>
-  <script src="js/shared/resume-kinds.js?v=79a0c4be"></script>
-  <script src="js/pages/resume.js?v=79a0c4be"></script>
+  <script src="js/shared/motion.js?v=965410d8"></script>
+  <script src="js/shared/profile-store.js?v=965410d8"></script>
+  <script src="js/shared/nav.js?v=965410d8"></script>
+  <script src="js/shared/data-paths.js?v=965410d8"></script>
+  <script src="js/shared/testing.js?v=965410d8"></script>
+  <script src="js/shared/next-step.js?v=965410d8"></script>
+  <script src="js/shared/resume-kinds.js?v=965410d8"></script>
+  <script src="js/pages/resume.js?v=965410d8"></script>
 </body>
 </html>

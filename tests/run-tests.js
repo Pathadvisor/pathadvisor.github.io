@@ -531,16 +531,26 @@ async function main() {
         expect(p.name === 'New Name' && p.transferSchool === 'Another school', 'the saved transfer school was changed');
       } finally { await page.context().close(); }
     });
-    await test('the welcome card shows only until something is filled in', async () => {
+    await test('the Goals Profile starts with the form, and shows credits once something is filled in', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
         await checkPage(page, base + 'profile.html');
-        expect(await page.isVisible('#welcome'), 'first-time visitors do not see the welcome card');
-        expect(!(await page.isVisible('#summary')), 'first-time visitors still see two zeros');
+        expect(await page.evaluate(() => document.querySelector('main').innerText.trim().startsWith('About you')), 'something comes before the form');
+        expect(!(await page.isVisible('#summary')), 'first-time visitors still see a zero');
         await page.fill('#name', 'Test Student');
         await page.reload();
-        expect(!(await page.isVisible('#welcome')), 'the welcome card is still there after filling something in');
-        expect(await page.isVisible('#summary'), 'the summary numbers are missing');
+        expect(await page.isVisible('#summary'), 'the summary number is missing');
+      } finally { await page.context().close(); }
+    });
+    await test('the sample student opens at the top, with focus on the heading', async () => {
+      const page = await newPage(browser, base, { width: 390, height: 660 }, null);
+      try {
+        await checkPage(page, base + MY_PATH);
+        await page.click('#sample-load');
+        await page.locator('#deck .step').first().waitFor();
+        await page.waitForTimeout(500);
+        const at = await page.evaluate(() => [scrollY, document.activeElement.id, document.querySelector('#headline').getBoundingClientRect().top]);
+        expect(at[0] === 0 && at[1] === 'headline' && at[2] >= 0, `scrolled to ${at[0]}, focus on ${at[1]}`);
       } finally { await page.context().close(); }
     });
 
@@ -639,6 +649,60 @@ async function main() {
         expect((await page.textContent('#resume-preview')).includes('Math tutor'), 'it is not on the résumé');
       } finally { await page.context().close(); }
     });
+    await test('a selected button keeps its dark fill under the mouse, and the menu is solid', async () => {
+      const page = await newPage(browser, base, 'laptop', { ...sample, careerGoal: '' });
+      const fill = (l) => l.evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color]; });
+      try {
+        for (const [file, group] of [['resume.html', '.kinds .btn'], ['profile.html', '#goal-picks .btn']]) {
+          await checkPage(page, base + file);
+          await page.locator(group).first().click();
+          const pressed = page.locator(`${group}[aria-pressed="true"]`);
+          await pressed.hover();
+          await page.waitForTimeout(300);
+          const under = await fill(pressed);
+          await page.mouse.move(2, 790);
+          await page.waitForTimeout(300);
+          expect(JSON.stringify(under) === JSON.stringify(await fill(pressed)) && !/rgba/.test(under[0]), `${file}: under the mouse it turns ${under.join(' with text ')}`);
+        }
+        expect(!/rgba|\//.test((await fill(page.locator('.dock nav')))[0]), 'page text can show through the menu');
+      } finally { await page.context().close(); }
+    });
+    await test('Résumé: the long form is folded, and Edit opens it filled in', async () => {
+      const page = await newPage(browser, base, 'phone', { ...sample, resume: { entries: [{ id: 'e1', section: 'experience', title: 'Math tutor', org: 'Reading Center', location: 'Laie, HI', start: '2026-09', end: '', bullets: ['Helped 12 students'] }], checkIns: {} } });
+      try {
+        await checkPage(page, base + 'resume.html');
+        expect(!(await page.isVisible('#eTitle')), 'the long form should start folded');
+        await page.click('[data-edit="e1"]');
+        expect(await page.isVisible('#eTitle') && await page.inputValue('#eOrg') === 'Reading Center' && await page.inputValue('#eStart') === '2026-09' && await page.inputValue('#eBullets') === 'Helped 12 students', 'Edit did not open the form filled in');
+        await page.fill('#eTitle', 'Lead tutor');
+        await page.click('#entry-submit');
+        expect(!(await page.isVisible('#eTitle')) && (await page.textContent('#entry-list')).includes('Lead tutor'), 'the change was not saved, or the form stayed open');
+        expect(await page.evaluate(() => document.activeElement.dataset.edit) === 'e1', 'focus was lost after saving');
+        await page.getByText('Add with dates and details').click();
+        await page.click('#entry-submit');
+        expect((await page.textContent('#entry-error')).length > 0 && await page.isVisible('#eTitle'), 'an empty item was accepted');
+        await page.fill('#eTitle', 'Cashier');
+        await page.fill('#eOrg', 'Campus Store');
+        await page.click('#entry-submit');
+        expect(await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')).resume.entries.length) === 2, 'adding with details did not work');
+      } finally { await page.context().close(); }
+    });
+    await test('laptops: one centered column when the right side has only notes', async () => {
+      const page = await newPage(browser, base, 'laptop', { ...ALEX_MOVES, jobPosting: '' });
+      const width = (id) => page.evaluate((q) => { const c = document.querySelectorAll(`${q} > .col`); return [c[0].offsetWidth, c[1].offsetTop > c[0].offsetTop]; }, id);
+      try {
+        for (const id of ['career', 'radar', 'gap']) {
+          await checkPage(page, `${base}${id}.html`);
+          const [w, under] = await width('#' + id);
+          expect(w === 720 && under, `${id}.html is ${w} wide${under ? '' : ', with notes beside it'}`);
+        }
+        await page.fill('#posting', 'Finance intern. Requirements: strong Excel skills, accounting coursework and clear written communication. Teamwork is a plus.');
+        await page.click('#compare');
+        expect(!(await width('#gap'))[1] && await page.isVisible('#results'), 'results should use two columns');
+        await page.click('#clear');
+        expect((await width('#gap'))[1], 'clearing should go back to one column');
+      } finally { await page.context().close(); }
+    });
     await test('the résumé prints on one page, with nothing else', async () => {
       const page = await newPage(browser, base, 'laptop', { ...sample, resume: { entries: [{ id: 'p1', section: 'experience', title: 'Math tutor', org: 'Reading Center', location: '', start: '2026-09', end: '', bullets: ['Helped 12 students a week'] }], checkIns: {} } });
       try {
@@ -654,7 +718,6 @@ async function main() {
       const page = await newPage(browser, base, 'phone', { ...sample, careerGoal: '', currentSchool: 'BYU–Hawaii' });
       try {
         await checkPage(page, base + 'profile.html');
-        expect(!(await page.isVisible('#sample-try')), 'a returning student is offered the sample student');
         const idea = page.locator('#goal-picks button').first();
         await idea.click();
         const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));

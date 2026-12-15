@@ -178,6 +178,7 @@ function renderEntries() {
       const buttons = el('div', 'class-buttons');
       const edit = el('button', 'btn btn-secondary btn-small', 'Edit');
       edit.type = 'button';
+      edit.dataset.edit = e.id;
       edit.setAttribute('aria-label', `Edit ${e.title}`);
       edit.addEventListener('click', () => startEdit(e.id));
       const del = el('button', 'btn btn-danger btn-small', 'Delete');
@@ -186,7 +187,7 @@ function renderEntries() {
       del.addEventListener('click', () => {
         if (!confirm(`Delete "${e.title}" from your résumé?`)) return;
         profile.resume.entries = profile.resume.entries.filter((x) => x.id !== e.id);
-        if (editingId === e.id) resetForm();
+        if (editingId === e.id) closeForm();
         save('Deleted');
         renderAll();
       });
@@ -211,10 +212,18 @@ function resetForm() {
   ['eTitle', 'eOrg', 'eLocation', 'eStart', 'eEnd', 'eBullets', 'eLine'].forEach((id) => { $(id).value = ''; });
   markEmptyMonths();
   $('entry-error').textContent = '';
-  $('entry-form-heading').textContent = 'Add to your résumé';
+  $('entry-form-heading').textContent = 'Add with dates and details';
   $('entry-submit').textContent = 'Add to résumé';
   $('entry-cancel').hidden = true;
   showFieldsFor($('eSection').value);
+}
+
+// Done with the form: fold it, and put focus back on the item or on the fold.
+function closeForm(id) {
+  resetForm();
+  $('entry-details').open = false;
+  const item = id && $('entry-list').querySelector(`[data-edit="${id}"]`);
+  (item || $('entry-details').querySelector('summary')).focus();
 }
 
 function startEdit(id) {
@@ -237,7 +246,8 @@ function startEdit(id) {
   $('entry-form-heading').textContent = 'Edit item';
   $('entry-submit').textContent = 'Save changes';
   $('entry-cancel').hidden = false;
-  $('entry-form').scrollIntoView({ behavior: 'smooth' });
+  $('entry-details').open = true;
+  $('entry-details').scrollIntoView({ behavior: 'smooth' });
   $('eSection').focus();
 }
 
@@ -393,7 +403,7 @@ function setup() {
 
   // Entry form
   $('eSection').addEventListener('change', () => showFieldsFor($('eSection').value));
-  $('entry-cancel').addEventListener('click', resetForm);
+  $('entry-cancel').addEventListener('click', () => closeForm(editingId));
   $('entry-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const { entry, error } = readForm();
@@ -407,8 +417,9 @@ function setup() {
       finishCheckIn(currentSemester().key, 'added');
       save('Added to your résumé');
     }
-    resetForm();
+    const id = editingId;
     renderAll();
+    closeForm(id);
   });
 
   // Print and copy

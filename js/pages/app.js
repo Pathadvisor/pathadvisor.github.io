@@ -32,9 +32,8 @@ AdvisorProfile.byuTermOptions(profile.transferTerm)
 // School names come from data-paths.js, so another school can be added there.
 document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = DataFiles.schools[e.dataset.school]; });
 
-// First visit: say who the app is for instead of showing two zeros.
+// First visit: start with the form, and leave out the zero.
 const firstVisit = !AdvisorProfile.isStarted(profile);
-$('welcome').hidden = !firstVisit;
 
 // Were the goals still missing a major (and concentration) when the page opened?
 const goalsReady = () => Boolean(profile.major && (profile.major !== 'Business Management' || profile.concentration));
