@@ -8,12 +8,13 @@
 
 /* ---------------------------------------------------------
    THE ONE PLACE TO SET THE FEEDBACK LINK.
-   PRESTON: replace the placeholder below with your real link
-   (a Google Form, an email "mailto:" link, etc.). While it
-   still says PASTE-FEEDBACK-LINK-HERE, pages show a plain
-   line with no link, so friends never hit a broken page.
+   It points to the "Path Advisor feedback" Google Form in
+   Preston's Drive (no sign-in, no emails collected). Any
+   https: or mailto: link works. If it's ever set to something
+   else, pages show a plain line with no link, so friends never
+   hit a broken page.
    --------------------------------------------------------- */
-const FEEDBACK_URL = 'PASTE-FEEDBACK-LINK-HERE';
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWjFr7nxUB60qFex6zS4DYW6LtFQ_ZwYm-g/viewform';
 
 (() => {
   const SAMPLE_FLAG = 'advisorSampleActive';     // '1' while the sample student is loaded

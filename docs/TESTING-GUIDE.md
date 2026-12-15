@@ -34,7 +34,9 @@ It isn't an official BYU or BYU–Hawaii site.
 
 ## How to give feedback
 
-Use the feedback line at the bottom of any page, or just text me. The most
+Tap **Give feedback** at the bottom of any page (or open the form directly:
+https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWjFr7nxUB60qFex6zS4DYW6LtFQ_ZwYm-g/viewform), or just text me. It takes about 2 minutes, and it doesn't ask for
+your name or email. The most
 helpful things to tell me:
 
 - Anything that looked broken, wrong or confusing, and which page it was on
