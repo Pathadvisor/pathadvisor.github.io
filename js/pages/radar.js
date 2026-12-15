@@ -85,7 +85,7 @@ function render() {
   const later = reminders.filter((r) => r.date >= cutoff);
 
   renderGroups($('upcoming'), soon);
-  if (!soon.length) $('upcoming').append(el('p', 'empty', `Nothing in the next 12 months. Add your ${AdvisorProfile.isStaying(profile) ? '' : 'first semester at BYU and '}expected graduation on the Goals Profile for more reminders.`));
+  if (!soon.length) $('upcoming').append(el('p', 'empty', `Nothing in the next 12 months. Add your ${AdvisorProfile.isTransferring(profile) ? 'first semester at BYU and ' : ''}expected graduation on the Goals Profile for more reminders.`));
   renderGroups($('later'), later);
   $('later-section').hidden = !later.length;
 
@@ -163,7 +163,7 @@ Promise.all([
     career = car;
     requirements = req;
     if (!requirements.majors[profile.major]) {
-      showSetup(`Pick your major on the Goals Profile, and add your expected graduation${AdvisorProfile.isStaying(profile) ? '' : ' and first semester at BYU'}, then come back for your recruiting reminders.`);
+      showSetup(`Pick your major on the Goals Profile, and add your expected graduation${AdvisorProfile.isTransferring(profile) ? ' and first semester at BYU' : ''}, then come back for your recruiting reminders.`);
       return;
     }
     planner = createPlanner(profile, requirements, { transferValue: transferValue(profile, { equivalencies, marriott }) });

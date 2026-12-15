@@ -42,7 +42,10 @@ function whatIfProfile() {
   const n = Math.round(Number($('wi-credits').value));
   p.plannerSettings.creditsPerSemester = Math.min(24, Math.max(3, n || 15));
   p.plannerSettings.terms.S = $('wi-spring').checked;
-  p.transferTerm = $('wi-transfer').value;
+  // Choosing a BYU semester means transferring. Taking one away leaves it open.
+  const term = $('wi-transfer').value;
+  if (term) AdvisorProfile.setPath(p, 'transfer', { school: p.transferSchool || DataFiles.schools.to, term });
+  else if (p.transferTerm) AdvisorProfile.setPath(p, 'unsure');
   return p;
 }
 

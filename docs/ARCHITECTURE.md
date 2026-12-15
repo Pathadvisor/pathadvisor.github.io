@@ -41,7 +41,7 @@ The scripts:
 | `js/engines/transfer-engine.js` | Decides whether each class counts at BYU, only from BYU's transfer records. |
 | `js/engines/career-engine.js` | Career timeline dates and steps. |
 | `js/engines/radar-engine.js` | Dated recruiting and application reminders, shared by the Recruiting Radar and My Path. |
-| `js/engines/path-engine.js` | My Path: where the student is, and a short list for this week. No page uses it yet; the My Path home will. |
+| `js/engines/path-engine.js` | My Path: this week's short list, the one warning that matters, the next dates and a graduation estimate. |
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `js/engines/backup-engine.js` | Turns the saved profile into a file and back, for "Back up my plan" on the Goals Profile. |
 | `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
@@ -78,6 +78,9 @@ date it was retrieved. See `data/README.md`.
   the new `pdfjs-dist` release into a new folder and change `PDFJS` in
   `js/pages/import.js`. Its paths are from the page, not from the script's folder.
 
+- **Who transfers:** `profile.path` is `'transfer'`, `'stay'`, `'unsure'` or `''` (not asked yet). Use
+  `AdvisorProfile.isTransferring()` and `isStaying()`, and change it only with `setPath()`. Students who
+  aren't transferring never see BYU Provo deadlines or warnings.
 - **My Path** (`js/engines/path-engine.js`) adds no new advice: its items come from the Goals Profile,
   planner, résumé check-in, Career Timeline and Recruiting Radar, and keep their source or "Tip" label.
   The week starts on Monday and lists 3 items. A deadline within 14 days is always added.

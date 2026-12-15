@@ -9,6 +9,9 @@ const AdvisorProfile = (() => {
   // The name of the "drawer" in the browser where the profile lives.
   const STORAGE_KEY = 'advisorProfile';
 
+  // The answers to "Where will you graduate?"
+  const PATHS = ['transfer', 'stay', 'unsure'];
+
   // What a brand-new profile looks like. Every saved profile has this shape.
   function blank() {
     return {
@@ -17,7 +20,8 @@ const AdvisorProfile = (() => {
       currentSchool: 'BYU–Hawaii',
       major: '',                      // 'Accounting' | 'Business Management'
       concentration: '',              // Business Management only: 'Finance' | 'Marketing' | 'Supply Chain Management'
-      transferSchool: 'BYU Provo',    // '' = staying at BYU–Hawaii to graduate
+      path: '',                       // where they'll graduate: 'transfer' | 'stay' | 'unsure' | '' = not asked yet
+      transferSchool: '',             // the school they're transferring to, e.g. 'BYU Provo'
       transferTerm: '',               // first semester at BYU, e.g. 'F-2027' (W, SP, SU, F) or '' if not sure
       careerGoal: '',
       graduation: { month: '', year: '' },  // month is '1'–'12'
@@ -43,6 +47,8 @@ const AdvisorProfile = (() => {
       },
       jobPosting: '',                 // last job posting pasted into the gap finder
       radarDone: {},                  // reminders and My Path items checked off: key -> 'YYYY-MM-DD' (older ones: true)
+      stepsAway: {},                  // My Path steps put away ("Not for me"): key -> 'YYYY-MM-DD'
+      byuAsked: {},                   // classes the student asked BYU to evaluate: code -> 'YYYY-MM-DD'
       shareName: '',                  // name shown to friends on Plan with Friends
       friends: [],                    // friends' shared plans: { id, name, major, concentration, sharedOn, semesters:[{term, courses}] }
       updatedAt: null
@@ -56,6 +62,12 @@ const AdvisorProfile = (() => {
     profile.transferSettings = { ...blank().transferSettings, ...(saved.transferSettings || {}) };
     profile.costSettings = { ...blank().costSettings, ...(saved.costSettings || {}) };
     profile.resume = { ...blank().resume, ...(saved.resume || {}) };
+    // Plans saved before the app asked "transfer, stay or not sure?": a first
+    // semester at BYU means transferring, and an emptied transfer school means
+    // staying. "BYU Provo" alone was filled in for everyone, so ask once.
+    if (!PATHS.includes(saved.path)) {
+      profile.path = saved.transferTerm ? 'transfer' : saved.transferSchool === '' && saved.path === undefined ? 'stay' : '';
+    }
     // Version 1 listed "Finance" as a major. At BYU–Hawaii, Finance is a
     // concentration inside Business Management.
     if (profile.major === 'Finance') {
@@ -99,8 +111,17 @@ const AdvisorProfile = (() => {
   // The program the student picked on the Transfer Check, or the matching one.
   const byuProgram = (profile) => profile.transferSettings.byuProgram || defaultProgram(profile);
 
-  // Staying at BYU–Hawaii to graduate: no transfer school and no first semester there.
-  const isStaying = (profile) => !profile.transferSchool && !profile.transferTerm;
+  // Where the student will graduate. Students who aren't sure yet are neither.
+  const isStaying = (profile) => profile.path === 'stay';
+  const isTransferring = (profile) => profile.path === 'transfer';
+
+  // Save the answer. Only students who transfer keep a transfer school and a
+  // first semester there, because the planner stops at that semester.
+  function setPath(profile, path, { school = '', term = '' } = {}) {
+    profile.path = PATHS.includes(path) ? path : '';
+    profile.transferSchool = path === 'transfer' ? school : '';
+    profile.transferTerm = path === 'transfer' ? term : '';
+  }
 
   // Has the student filled anything in yet?
   const isStarted = (p) => Boolean(p.name || p.major || p.careerGoal || (p.classesTaken && p.classesTaken.length)
@@ -140,7 +161,7 @@ const AdvisorProfile = (() => {
     return options;
   }
 
-  return { STORAGE_KEY, blank, upgrade, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted, dayKey, setDone, currentSemester };
+  return { STORAGE_KEY, blank, upgrade, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isTransferring, setPath, isStarted, dayKey, setDone, currentSemester };
 })();
 
 window.AdvisorProfile = AdvisorProfile;

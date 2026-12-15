@@ -52,17 +52,18 @@ function render() {
   const showTips = $('showTips').checked;
   const programName = AdvisorProfile.byuProgram(profile);
   const staying = AdvisorProfile.isStaying(profile);
+  const moving = AdvisorProfile.isTransferring(profile);
 
   // --- Summary ---
   $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : 'Not set yet';
-  $('summary-deadline').textContent = dates.deadlineText || (staying ? 'Not needed' : 'Not set yet');
+  $('summary-deadline').textContent = dates.deadlineText || (staying ? 'Not needed' : moving ? 'Not set yet' : 'Only if you transfer');
   $('goal').textContent = profile.careerGoal || 'Not set yet';
-  $('program').textContent = staying ? 'Not transferring' : programName;
+  $('program').textContent = staying ? 'Not transferring' : moving ? programName : 'Not decided yet';
 
   // --- Alerts ---
   const alerts = $('alerts');
   alerts.innerHTML = '';
-  if (!dates.transfer && !staying) {
+  if (!dates.transfer && moving) {
     alerts.append(notice('warning', 'Choose your first semester at BYU on your Goals Profile to see your BYU Marriott application dates.',
       { text: 'Go to Goals Profile', href: 'index.html' }));
   } else if (dates.transfer && timeline.sortKey(dates.transfer) <= timeline.sortKey(dates.now)) {
