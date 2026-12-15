@@ -11,6 +11,7 @@
    - an older saved profile (version 1) still loads
    - adding, editing and removing a class works on the Goals Profile
    - the class import reads every sample in tests/import-samples
+   - the app can be installed on a phone (manifest.webmanifest and icons)
    - every data file in js/shared/data-paths.js loads, is valid JSON and
      has its source and date
    The import reader's own checks (tests/check-import.js) and My Path's
@@ -52,7 +53,7 @@ async function launch(chromium) {
 
 /* ---------- a tiny local web server for this folder ---------- */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 
 function startServer() {
@@ -130,6 +131,24 @@ async function main() {
   const reader = spawnSync(process.execPath, [path.join(__dirname, 'check-import.js')], { encoding: 'utf8' });
   await test('import reader reads every sample correctly', () =>
     expect(reader.status === 0, (reader.stdout + reader.stderr).trim()));
+
+  console.log('\nPhone app (manifest.webmanifest)');
+  await test('the app can be installed from every page, and its icons exist', () => {
+    const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+    expect(app.name && app.short_name && app.display === 'standalone', 'the name or display setting is missing');
+    expect(fs.existsSync(path.join(ROOT, app.start_url)), `start page not found: ${app.start_url}`);
+    const pngSize = (file) => {
+      const b = fs.readFileSync(path.join(ROOT, file));
+      return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`;
+    };
+    app.icons.forEach((i) => expect(pngSize(i.src) === i.sizes, `${i.src} is ${pngSize(i.src)}, not ${i.sizes}`));
+    expect(pngSize('assets/app-icon-180.png') === '180x180', 'the iPhone icon is the wrong size');
+    PAGES.forEach((p) => {
+      const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+      ['rel="manifest" href="manifest.webmanifest"', 'rel="apple-touch-icon" href="assets/app-icon-180.png"']
+        .forEach((link) => expect(html.includes(link), `${p} is missing ${link}`));
+    });
+  });
 
   console.log('\nMy Path (tests/check-path.js)');
   const myPath = spawnSync(process.execPath, [path.join(__dirname, 'check-path.js')], { encoding: 'utf8' });
