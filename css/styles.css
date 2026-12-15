@@ -134,7 +134,7 @@ a:hover { text-decoration-thickness: 3.5px; }
   padding: 20px 0 28px;
 }
 /* Pages that open with summary numbers let them overlap the header's edge */
-body:has(.summary) .site-header { padding-bottom: 56px; }
+body:has(.summary:not([hidden])) .site-header { padding-bottom: 56px; }
 
 /* The app's name, with a small tangerine token in front */
 .eyebrow {
@@ -957,6 +957,13 @@ input[type="month"].is-empty:not(:focus)::-webkit-datetime-edit { color: transpa
 .source-choice input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
 .source-choice strong { display: block; }
 .source-choice .hint { display: block; margin: 2px 0 0; }
+/* Goals Profile: first-visit welcome card */
+.welcome .next-step-action { margin: 18px 0 4px; }
+/* Goals Profile: transfer or stay, side by side when there's room */
+#profile-form .source-choice input { min-height: 0; padding: 0; }
+@media (min-width: 768px) {
+  #profile-form .source-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .how-to { margin-top: 18px; }
 .how-to h3 { margin-bottom: 6px; }
 .how-to ol { margin: 0; padding-left: 22px; }

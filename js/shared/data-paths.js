@@ -13,6 +13,7 @@ const DataFiles = (() => {
   const TO = 'byu';      // the school they transfer to: BYU (Provo)
   return {
     year: CATALOG_YEAR,
+    schools: { from: 'BYU–Hawaii', to: 'BYU Provo' },   // names shown to students
     byuhRequirements: `data/${FROM}/${CATALOG_YEAR}/byuh-requirements.json`,
     byuTransfer: `data/${TO}/${CATALOG_YEAR}/byu-transfer-equivalencies.json`,
     byuMarriott: `data/${TO}/${CATALOG_YEAR}/byu-marriott-prerequisites.json`,

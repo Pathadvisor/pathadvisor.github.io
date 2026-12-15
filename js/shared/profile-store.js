@@ -17,7 +17,7 @@ const AdvisorProfile = (() => {
       currentSchool: 'BYU–Hawaii',
       major: '',                      // 'Accounting' | 'Business Management'
       concentration: '',              // Business Management only: 'Finance' | 'Marketing' | 'Supply Chain Management'
-      transferSchool: 'BYU Provo',
+      transferSchool: 'BYU Provo',    // '' = staying at BYU–Hawaii to graduate
       transferTerm: '',               // first semester at BYU, e.g. 'F-2027' (W, SP, SU, F) or '' if not sure
       careerGoal: '',
       graduation: { month: '', year: '' },  // month is '1'–'12'
@@ -99,6 +99,13 @@ const AdvisorProfile = (() => {
   // The program the student picked on the Transfer Check, or the matching one.
   const byuProgram = (profile) => profile.transferSettings.byuProgram || defaultProgram(profile);
 
+  // Staying at BYU–Hawaii to graduate: no transfer school and no first semester there.
+  const isStaying = (profile) => !profile.transferSchool && !profile.transferTerm;
+
+  // Has the student filled anything in yet?
+  const isStarted = (p) => Boolean(p.name || p.major || p.careerGoal || (p.classesTaken && p.classesTaken.length)
+    || (p.resume && p.resume.entries && p.resume.entries.length) || (p.friends && p.friends.length));
+
   // Choices for "First semester at BYU": BYU semesters and terms for the
   // next five years that haven't started yet, plus a saved choice that has.
   function byuTermOptions(saved, today = new Date()) {
@@ -115,7 +122,7 @@ const AdvisorProfile = (() => {
     return options;
   }
 
-  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions };
+  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted };
 })();
 
 window.AdvisorProfile = AdvisorProfile;

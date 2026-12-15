@@ -65,7 +65,7 @@
   <main id="main" class="container">
 
     <!-- Summary: updated by app.js -->
-    <section class="summary" aria-labelledby="summary-heading">
+    <section class="summary" id="summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading" class="visually-hidden">Summary</h2>
       <div class="stat">
         <span class="stat-number" id="summary-credits">0</span>
@@ -75,6 +75,18 @@
         <span class="stat-number" id="summary-classes">0</span>
         <span class="stat-label">Classes entered</span>
       </div>
+    </section>
+
+    <!-- First visit only: hidden by app.js once anything is filled in -->
+    <section class="card welcome" id="welcome" aria-labelledby="welcome-heading" hidden>
+      <h2 id="welcome-heading">New here? Start with your goals</h2>
+      <p>This is a free planner for <span data-school="from">BYU–Hawaii</span> students majoring in Accounting or Business Management, whether you're transferring to <span data-school="to">BYU Provo</span> or staying to graduate.</p>
+      <ol class="next-steps">
+        <li><strong>Fill in your goals</strong> and the classes you've taken.</li>
+        <li><strong>See your plan</strong> for each semester you have left.</li>
+        <li><strong>Check what transfers</strong>, if you're going to <span data-school="to">BYU Provo</span>.</li>
+      </ol>
+      <p class="next-step-action"><a class="btn btn-primary" href="#goals-heading">Fill in my goals</a></p>
     </section>
 
     <!-- Friend testing: load a made-up student to look around (testing.js) -->
@@ -118,12 +130,15 @@
           <p class="hint" id="concentration-hint">At BYU–Hawaii, Finance is a concentration within Business Management.</p>
         </div>
 
-        <div class="field">
-          <label for="transferSchool">Transfer school</label>
-          <input id="transferSchool" name="transferSchool" type="text">
-        </div>
+        <fieldset class="field full-width">
+          <legend>Where will you graduate?</legend>
+          <div class="source-choices">
+            <label class="source-choice"><input type="radio" name="path" id="path-transfer" value="transfer"><span>Transfer to <span data-school="to">BYU Provo</span></span></label>
+            <label class="source-choice"><input type="radio" name="path" id="path-stay" value="stay"><span>Stay at <span data-school="from">BYU–Hawaii</span></span></label>
+          </div>
+        </fieldset>
 
-        <div class="field">
+        <div class="field" id="transferTerm-field">
           <label for="transferTerm">First semester at BYU</label>
           <select id="transferTerm" name="transferTerm" aria-describedby="transferTerm-hint">
             <option value="">Not sure yet</option>
@@ -235,6 +250,7 @@
   <script src="js/shared/nav.js"></script>
   <script src="js/shared/motion.js"></script>
   <script src="js/shared/profile-store.js"></script>
+  <script src="js/shared/data-paths.js"></script>
   <script src="js/shared/testing.js"></script>
   <script src="js/pages/app.js"></script>
 </body>
