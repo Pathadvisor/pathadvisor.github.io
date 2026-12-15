@@ -54,6 +54,7 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
       currentSchool: 'BYU–Hawaii',
       major: 'Business Management',
       concentration: 'Finance',
+      path: 'transfer',
       transferSchool: 'BYU Provo',
       transferTerm: `F-${year + 1}`,
       careerGoal: 'Financial analyst',

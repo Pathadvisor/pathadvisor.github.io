@@ -8,27 +8,35 @@ const ROOT = path.join(__dirname, '..');
 const DataFiles = require('../js/shared/data-paths.js');
 const json = (key) => JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles[key]), 'utf8'));
 const data = { radarData: json('recruitingRadar'), career: json('careerTimeline'), requirements: json('byuhRequirements'),
-  equivalencies: json('byuTransfer'), marriott: json('byuMarriott') };
+  equivalencies: json('byuTransfer'), marriott: json('byuMarriott'), costData: json('semesterCosts') };
 const ENGINES = ['js/shared/profile-store.js', 'js/engines/planner-engine.js', 'js/engines/transfer-engine.js',
-  'js/engines/career-engine.js', 'js/engines/radar-engine.js', 'js/engines/path-engine.js']
+  'js/engines/career-engine.js', 'js/engines/radar-engine.js', 'js/engines/cost-engine.js', 'js/engines/path-engine.js']
   .map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 
+// BYU's official minimums, for checking the arithmetic:
+// https://policy.byu.edu/view/undergraduate-education-and-graduation-policy
+const BYU_TOTALS = { totalCredits: 120, residencyCredits: 30 };
+
 // The app as one student sees it on one day. `profile` is kept between days.
-function open(day, profile) {
+function open(day, profile, { byu = BYU_TOTALS } = {}) {
   const [y, m, d] = day.split('-').map(Number);
   const now = new Date(y, m - 1, d, 12).getTime();
   class PretendDate extends Date { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return now; } }
   const store = { advisorProfile: JSON.stringify(profile) };
-  const box = { Date: PretendDate, data, window: {}, localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } } };
+  const box = { Date: PretendDate, data, byuTotals: byu, window: {}, localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } } };
   return vm.runInNewContext(`${ENGINES}
     (() => {
       const profile = AdvisorProfile.load();
       const ok = data.requirements.majors[profile.major];
-      const planner = ok ? createPlanner(profile, data.requirements, { transferValue: transferValue(profile, data) }) : null;
+      const plannerOf = (p) => createPlanner(p, data.requirements, { transferValue: transferValue(p, data) });
+      const planner = ok ? plannerOf(profile) : null;
       const timeline = ok ? createCareerTimeline(profile, { career: data.career, marriott: data.marriott, planner }) : null;
       const radar = ok ? createRadar(profile, { radarData: data.radarData, planner, timeline }) : null;
-      const path = createMyPath(profile, { radarData: data.radarData, planner, timeline, radar });
-      return { profile, path, setDone: (key) => AdvisorProfile.setDone(profile, key, true) };
+      const path = createMyPath(profile, { radarData: data.radarData, planner, timeline, radar,
+        transfer: createTransferCheck(profile, { ...data, planner }), costs: createCostEstimator(profile, data.costData),
+        totals: { byuh: data.requirements.university.totalCredits, byu: byuTotals },
+        plannerFor: (credits) => plannerOf({ ...profile, plannerSettings: { ...profile.plannerSettings, creditsPerSemester: credits } }) });
+      return { profile, path, planner, setDone: (key) => AdvisorProfile.setDone(profile, key, true) };
     })()`, box);
 }
 
@@ -51,7 +59,7 @@ const keys = (list) => list.map((i) => i.key).join(', ');
 {
   const { path: p } = open('2027-02-10', { version: 2, major: 'Business Management' });
   const week = p.thisWeek();
-  check(keys(week.items) === 'setup-concentration, setup-classes, setup-transfer', `setup should come first, got: ${keys(week.items)}`);
+  check(keys(week.items) === 'setup-concentration, setup-classes, setup-path', `setup should come first, got: ${keys(week.items)}`);
   check(week.more.some((i) => i.key === 'setup-graduation'), 'the rest of the setup should be waiting in "more"');
 }
 
@@ -69,9 +77,9 @@ for (const day of ['2027-01-12', '2027-04-20', '2027-07-05', '2027-09-03', '2027
   const dec = open('2026-12-14', inProgress).path.thisWeek();
   const decAll = keys([...dec.items, ...dec.more]);
   check(decAll.includes('checkin-F-2026') && decAll.includes('plan-W-2027'), `December should have the check-in and next semester, got: ${decAll}`);
-  check(!decAll.includes('semester-grades'), 'grades should not be asked for while the semester is still going');
+  check(!decAll.includes('grades-'), 'grades should not be asked for while the semester is still going');
   const jan = open('2027-01-12', inProgress).path.thisWeek();
-  check(jan.items[0].key === 'semester-grades' && jan.items[0].text.includes('ACCT 200'), `January should ask for Fall grades first, got: ${keys(jan.items)}`);
+  check(jan.items[0].key === 'grades-F-2026' && jan.items[0].text.includes('ACCT 200'), `January should ask for Fall grades first, got: ${keys(jan.items)}`);
   const checkedIn = open('2026-12-14', { ...MOVER, resume: { checkIns: { 'F-2026': 'none' } } }).path.thisWeek();
   check(!keys([...checkedIn.items, ...checkedIn.more]).includes('checkin-'), 'a finished check-in is still listed');
 }
@@ -131,6 +139,145 @@ for (const who of [MOVER, STAYER, { ...MOVER, major: 'Business Management', conc
   check(there.path.whereAmI().atByu && !there.path.whereAmI().next, 'a student at BYU should have no BYU–Hawaii semester next');
   const list = [...there.path.thisWeek().items, ...there.path.thisWeek().more];
   check(!list.some((i) => /todo-(peer-counselor|handshake|pas|ohana|career-connect)|plan-/.test(i.key)), `a student at BYU still gets BYU–Hawaii steps: ${keys(list)}`);
+}
+
+// 10. Transfer, stay or not sure: old plans keep their answer, and new ones start with none.
+{
+  const pathOf = (p) => open('2027-01-12', p).profile;
+  check(pathOf({ version: 2 }).path === '', 'a new student should have no answer chosen');
+  check(pathOf({ version: 2, transferSchool: 'BYU Provo', transferTerm: 'F-2027' }).path === 'transfer', 'a saved first BYU semester should mean transferring');
+  check(pathOf({ version: 2, transferSchool: '', transferTerm: '' }).path === 'stay', 'an emptied transfer school should mean staying');
+  const unclear = pathOf({ version: 2, transferSchool: 'BYU Provo', transferTerm: '' });
+  check(unclear.path === '' && unclear.transferSchool === 'BYU Provo', 'a plan that only had the filled-in school should be asked, with nothing lost');
+  check(pathOf({ ...STAYER, path: 'unsure' }).path === 'unsure', '"not sure yet" was not kept');
+  const asks = (p) => keys(open('2027-02-10', p).path.thisWeek().items);
+  check(asks({ ...DONE_SETUP, transferSchool: 'BYU Provo' }).startsWith('setup-path'), 'an unanswered plan should be asked where they will graduate');
+  check(asks({ ...DONE_SETUP, path: 'transfer' }).startsWith('setup-transfer'), 'a transferring student should be asked for a first semester');
+  check(!/setup-/.test(asks({ ...DONE_SETUP, path: 'unsure' })), 'a student who is not sure should not be asked again');
+}
+
+// 11. The sample page's student: 13 credits finished and 14 this semester.
+const CLASSES = [['STDEV 101', 2, 'A'], ['ACCT 200', 3, 'A-'], ['MATH 110', 3, 'B+'], ['REL 200', 2, 'A'], ['ENGL 101', 3, 'B']]
+  .map(([code, credits, grade], i) => ({ id: `f${i}`, code, name: code, credits, grade, semester: 'Fall 2026' }))
+  .concat([['BUSM 186', 3], ['ACCT 210', 3], ['ECON 200', 3], ['MATH 121', 3], ['REL 225', 2]]
+    .map(([code, credits], i) => ({ id: `w${i}`, code, name: code, credits, grade: 'In progress', semester: 'Winter 2027' })));
+const ALEX = { version: 2, name: 'Alex', major: 'Business Management', concentration: 'Finance', careerGoal: 'Financial analyst',
+  graduation: { month: '4', year: '2030' }, classesTaken: CLASSES, plannerSettings: { creditsPerSemester: 14, terms: { F: true, W: true, S: true } } };
+const ALEX_MOVES = { ...ALEX, path: 'transfer', transferSchool: 'BYU Provo', transferTerm: 'F-2027' };
+const ALEX_STAYS = { ...ALEX, path: 'stay' };
+const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
+{
+  for (const who of [ALEX_MOVES, ALEX_STAYS]) {
+    const april = open('2027-04-06', who).path.thisWeek().items;
+    check(keys(april) === 'plan-S-2027, checkin-W-2027, todo-peer-counselor', `April: wrong order: ${keys(april)}`);
+    check(april[0].action === 'classes' && april[0].classes.length && april[1].action === 'resume', 'April: the steps can\'t be done on the page');
+    check(april[0].classes.some((c) => c.byu) === (who === ALEX_MOVES), 'only transferring students should see what BYU says about a class');
+    const may = open('2027-05-04', who).path.thisWeek().items;
+    check(keys(may) === 'grades-W-2027, todo-peer-counselor, todo-handshake', `May: wrong order: ${keys(may)}`);
+    check(may[0].classes.length === 5 && may[0].title === 'Add your Winter 2027 grades', 'May: the five classes are not ready for grades');
+  }
+}
+
+// 12. Grades and the résumé check-in count toward the week once they're done.
+{
+  const may = open('2027-05-04', ALEX_STAYS);
+  may.profile.classesTaken.forEach((c) => { if (c.grade === 'In progress') c.grade = 'B'; });
+  may.setDone('grades-W-2027');
+  const after = open('2027-05-06', may.profile).path.thisWeek();
+  check(after.doneCount === 1 && after.items.length === 3, `finished grades should stay on the week's list: ${keys(after.items)}`);
+  const april = open('2027-04-06', { ...ALEX_STAYS, resume: { checkIns: { 'W-2027': 'none' } } });
+  april.setDone('checkin-W-2027');
+  check(april.path.thisWeek().doneCount === 1, 'a finished résumé check-in should count toward the week');
+}
+
+// 13. "Not for me" brings in the next step, can be undone, and is never offered on deadlines, grades or setup.
+{
+  const day = open('2027-05-04', ALEX_STAYS);
+  const step = day.path.thisWeek().items[1];
+  check(step.canSkip, 'an optional step should offer "Not for me"');
+  day.path.putAway(step);
+  const week = day.path.thisWeek();
+  check(week.items.length === 3 && !week.items.some((i) => i.key === step.key) && week.away.length === 1, `the next step should take its place: ${keys(week.items)}`);
+  check(!open('2027-06-04', day.profile).path.thisWeek().away.length, 'a step put away last month should not be listed again');
+  day.path.putAway(step, false);
+  check(keys(day.path.thisWeek().items) === 'grades-W-2027, todo-peer-counselor, todo-handshake', 'undo should bring the step back');
+  day.path.putAway(day.path.thisWeek().items[0]);
+  check(!keys(day.path.thisWeek().items).includes('grades-'), '"I don\'t have them yet" should put grades away');
+  check(keys(open('2027-05-11', day.profile).path.thisWeek().items).startsWith('grades-'), 'grades should be asked for again a week later');
+  for (const d of ['2027-01-12', '2028-02-21', '2028-06-20']) {
+    const t = open(d, { ...ALEX_MOVES, concentration: '' }).path.thisWeek();
+    check([...t.items, ...t.more].every((i) => !i.canSkip || !/^(setup|grades|plan|checkin|application)/.test(i.key)), `${d}: "Not for me" is offered on something that matters`);
+  }
+}
+
+// 14. The warning: one real problem, or nothing.
+{
+  const moving = open('2027-04-06', ALEX_MOVES);
+  const w = moving.path.warning();
+  check(w.kind === 'byu-check' && w.codes.length && w.url, `a transferring student should hear about unchecked classes: ${JSON.stringify(w)}`);
+  moving.path.setAsked(w.codes);
+  const then = moving.path.warning();
+  check(!then || then.kind !== 'byu-check', 'the same classes are still listed after "I\'ve asked"');
+  moving.path.setAsked(w.codes, false);
+  check(moving.path.warning().kind === 'byu-check', '"I\'ve asked" could not be undone');
+
+  for (const who of [ALEX_STAYS, ALEX_UNSURE]) {
+    const s = open('2027-04-06', who).path.warning();
+    check(s.kind === 'min-grade' && s.needs.length && s.needs.every((n) => n.minGrade), `a student who isn't transferring should hear about minimum grades: ${JSON.stringify(s)}`);
+    check(open('2027-05-04', who).path.warning() === null, 'no warning once the semester is over');
+  }
+  check(open('2027-02-10', { ...STAYER, classesTaken: [CLASS] }).path.warning() === null, 'a student with no problem got a warning');
+}
+
+// 15. The graduation estimate, worked out by hand for the same student.
+//     27 credits done or in progress on April 6, 2027.
+{
+  const est = (who, credits, day = '2027-04-06') => open(day, who).path.graduationEstimate(credits);
+  const spring = est(ALEX_MOVES, 14).next.credits;
+  // Transferring: 120 - 27 - 14 in Spring = 79 left at BYU, Fall and Winter only.
+  //   14 a semester: 79 / 14 = 5.6, so 6 semesters: F27 W28 F28 W29 F29 W30 = April 2030 (the goal)
+  //   13 a semester: 79 / 13 = 6.1, so 7 semesters: ... F30 = December 2030 (1 later)
+  //   16 a semester: 79 / 16 = 4.9, so 5 semesters: ... F29 = December 2029 (1 sooner)
+  check(spring === 14, `expected 14 credits planned in Spring, got ${spring}`);
+  [[14, 'April 2030', 0], [13, 'December 2030', 1], [16, 'December 2029', -1]].forEach(([n, when, diff]) => {
+    const e = est(ALEX_MOVES, n);
+    check(e.finish.label === when && e.difference === diff && e.toGo === 79, `${n} credits: expected ${when} (${diff}), got ${e.finish.label} (${e.difference}), ${e.toGo} to go`);
+  });
+  // One extra BYU semester: $3,548 tuition + $8,156 living on campus.
+  check(est(ALEX_MOVES, 13).cost.join() === '11704,11704', `wrong cost: ${est(ALEX_MOVES, 13).cost}`);
+  // Staying, Fall and Winter only: 120 - 27 = 93 left, from Fall 2027.
+  //   14 a semester: 93 / 14 = 6.6, so 7 semesters: F27 W28 F28 W29 F29 W30 F30 = December 2030 (1 later)
+  const noSpring = { ...ALEX_STAYS, plannerSettings: { creditsPerSemester: 14, terms: { F: true, W: true, S: false } } };
+  const stay = est(noSpring, 14);
+  check(stay.finish.label === 'December 2030' && stay.difference === 1, `staying: expected December 2030 (1), got ${stay.finish.label} (${stay.difference})`);
+  // BYU needs 30 credits earned there, even if fewer are left.
+  const nearly = { ...ALEX_MOVES, classesTaken: [...CLASSES, { id: 'x', code: 'OLD 100', name: 'x', credits: 70, grade: 'A', semester: 'Fall 2025' }] };
+  const r = est(nearly, 15);
+  check(r.semesters.filter((s) => s.byu).reduce((n, s) => n + s.credits, 0) >= 30, 'a transferring student should earn at least 30 credits at BYU');
+  // Never before the planner's last semester, at any pace.
+  for (const who of [ALEX_STAYS, ALEX_UNSURE, noSpring, STAYER]) for (const n of [12, 14, 18]) {
+    const day = open('2027-04-06', { ...who, plannerSettings: { ...(who.plannerSettings || {}), creditsPerSemester: n } });
+    const last = day.planner.buildPlan().semesters.pop();
+    check(day.planner.termIndex(day.path.graduationEstimate(n).finish) >= day.planner.termIndex(last), `${n} credits: the estimate is before the planner's last semester`);
+  }
+  // Anything missing is asked for, not guessed.
+  check(est({ ...ALEX_STAYS, graduation: {}, classesTaken: [] }, 14).missing.join() === 'classes,graduation', 'missing answers should be asked for');
+  check(est({ version: 2 }, 14).missing.includes('major'), 'a missing major should be asked for');
+  check(open('2027-04-06', ALEX_MOVES, { byu: null }).path.graduationEstimate(14).unknown, 'without an official BYU total there should be no estimate');
+}
+
+// 16. The next dates: staying and undecided students never see BYU Provo's.
+{
+  const up = open('2028-03-06', ALEX_MOVES).path.comingUp();
+  check(up[0].id === 'application-deadline' && up[0].count === '16' && up[0].unit === 'weeks' && up[0].soon, `March 2028: expected 16 weeks to apply, got ${JSON.stringify(up[0])}`);
+  const start = open('2027-04-06', ALEX_MOVES).path.comingUp()[0];
+  check(start.id === 'byu-recruiting-season' && start.count === '5' && start.unit === 'months', `April 2027: expected 5 months to recruiting, got ${JSON.stringify(start)}`);
+  for (const who of [ALEX_STAYS, ALEX_UNSURE]) for (const d of ['2027-04-06', '2027-09-10', '2028-02-08', '2029-10-01']) {
+    const day = open(d, who).path;
+    const text = JSON.stringify([day.comingUp(), day.thisWeek(), day.warning()]).replace(/BYU[–-]Hawaii|byuh/gi, '');
+    check(!/Marriott|application-|byu-recruiting|byu-check/.test(text), `${d}: a student who isn't transferring got a BYU Provo date`);
+  }
+  check(open('2027-04-06', ALEX_STAYS).path.comingUp()[0].count === 'Fall 2027', 'the Career Fair has no set date, so it should show its season');
 }
 
 if (process.argv.includes('--show')) {

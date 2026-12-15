@@ -30,7 +30,8 @@ const PlanBackup = (() => {
     id: id(f.id, i), name: text(f.name), major: text(f.major), concentration: text(f.concentration), sharedOn: text(f.sharedOn),
     semesters: items(f.semesters).filter((s) => isObject(s) && /^[WSF]-\d{4}$/.test(s.term)).map((s) => ({ term: s.term, courses: texts(s.courses) })) }));
   const marks = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([, x]) => x === true || typeof x === 'string'));
-  const SPECIAL = { classesTaken: classes, entries, friends, choices: marks, checkIns: marks, radarDone: marks };
+  const SPECIAL = { classesTaken: classes, entries, friends, choices: marks, checkIns: marks, radarDone: marks,
+    stepsAway: marks, byuAsked: marks };
 
   // Keep the parts a blank profile has, when they're the same kind of value.
   function clean(saved, blank) {

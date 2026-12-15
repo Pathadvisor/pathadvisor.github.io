@@ -47,7 +47,7 @@ function fillProfileForm() {
   $('major').value = profile.major;
   $('concentration').value = profile.concentration;
   showConcentration();
-  $(AdvisorProfile.isStaying(profile) ? 'path-stay' : 'path-transfer').checked = true;
+  if (profile.path) $(`path-${profile.path}`).checked = true;   // nothing is chosen until the student answers
   showTransferTerm();
   $('transferTerm').value = profile.transferTerm;
   $('careerGoal').value = profile.careerGoal;
@@ -96,23 +96,22 @@ function showConcentration() {
   $('concentration-field').hidden = $('major').value !== 'Business Management';
 }
 
-// Transfer or stay. Staying clears the first semester at BYU too, because the
+// Transfer, stay or not sure. Anything but transferring clears the first semester at BYU too, because the
 // planner stops the BYU–Hawaii plan at that semester. It comes back if the
 // student switches back before leaving the page.
 let lastTransferTerm = '';
 document.querySelectorAll('input[name="path"]').forEach((radio) => radio.addEventListener('change', () => {
-  const staying = $('path-stay').checked;
-  if (staying) lastTransferTerm = $('transferTerm').value;
-  $('transferTerm').value = staying ? '' : lastTransferTerm;
-  profile.transferSchool = staying ? '' : DataFiles.schools.to;
-  profile.transferTerm = $('transferTerm').value;
+  const moving = radio.value === 'transfer';
+  if (profile.transferTerm) lastTransferTerm = profile.transferTerm;
+  $('transferTerm').value = moving ? lastTransferTerm : '';
+  AdvisorProfile.setPath(profile, radio.value, { school: DataFiles.schools.to, term: $('transferTerm').value });
   showTransferTerm();
   persist();
 }));
 
 // "First semester at BYU" only matters to students who transfer.
 function showTransferTerm() {
-  $('transferTerm-field').hidden = $('path-stay').checked;
+  $('transferTerm-field').hidden = !$('path-transfer').checked;
 }
 
 // Pressing Enter in a text box shouldn't reload the page.

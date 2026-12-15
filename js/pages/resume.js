@@ -51,6 +51,12 @@ function save(message = 'Saved') {
 
 const { currentSemester } = AdvisorProfile;
 
+// Also checks off My Path's step, so it counts toward the week.
+function finishCheckIn(semester, how) {
+  profile.resume.checkIns[semester] = how;
+  AdvisorProfile.setDone(profile, `checkin-${semester}`, true);
+}
+
 function renderCheckIn() {
   const sem = currentSemester();
   const status = profile.resume.checkIns[sem.key];
@@ -80,7 +86,7 @@ function renderCheckIn() {
   const none = el('button', 'btn btn-secondary', 'Nothing new this semester');
   none.type = 'button';
   none.addEventListener('click', () => {
-    profile.resume.checkIns[sem.key] = 'none';
+    finishCheckIn(sem.key, 'none');
     save();
     renderCheckIn();
   });
@@ -355,7 +361,7 @@ function setup() {
     } else {
       entry.id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;   // unique even if added in the same millisecond
       profile.resume.entries.push(entry);
-      profile.resume.checkIns[currentSemester().key] = 'added';
+      finishCheckIn(currentSemester().key, 'added');
       save('Added to your résumé');
     }
     resetForm();

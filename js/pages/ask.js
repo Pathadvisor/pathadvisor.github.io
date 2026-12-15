@@ -13,7 +13,7 @@ let profile = AdvisorProfile.load();
 let requirements, equivalencies, marriott, career, planner, transfer, timeline;
 
 const EXAMPLES = [
-  ...(AdvisorProfile.isStaying(profile) ? ['Am I on track to graduate on time?'] : [
+  ...(!AdvisorProfile.isTransferring(profile) ? ['Am I on track to graduate on time?'] : [
     'Which of my classes will count at BYU, and which should I check on?',
     'Am I on track to apply to my BYU Marriott program on time?'
   ]),
@@ -56,10 +56,11 @@ function profilePart() {
   lines.push(`School now: ${profile.currentSchool || 'BYU–Hawaii'}`);
   lines.push(`Major: ${major}`);
   const transferTerm = timeline.keyDates().transfer;
-  const staying = AdvisorProfile.isStaying(profile);
-  if (staying) lines.push('I plan to stay at BYU–Hawaii and graduate there (not transferring)');
+  const moving = AdvisorProfile.isTransferring(profile);
+  if (AdvisorProfile.isStaying(profile)) lines.push('I plan to stay at BYU–Hawaii and graduate there (not transferring)');
+  else if (!moving) lines.push('I haven\'t decided yet whether to stay at BYU–Hawaii or transfer to BYU in Provo');
   else lines.push(`Transfer school: ${profile.transferSchool || 'Not set'}; first semester there: ${transferTerm ? transferTerm.label : 'not chosen yet'}`);
-  if (profile.major && !staying) lines.push(`BYU program I'm aiming for: ${AdvisorProfile.byuProgram(profile)} (BYU Marriott School of Business)`);
+  if (profile.major && moving) lines.push(`BYU program I'm aiming for: ${AdvisorProfile.byuProgram(profile)} (BYU Marriott School of Business)`);
   lines.push(`Career goal: ${profile.careerGoal || 'Not set'}`);
   const g = profile.graduation;
   lines.push(`Expected graduation: ${g.month && g.year ? `${MONTHS[g.month - 1]} ${g.year}` : 'Not set'}`);
@@ -123,7 +124,7 @@ function careerPart() {
   const dates = timeline.keyDates();
   const steps = timeline.buildSteps(dates).filter((s) => s.type === 'official');
   const lines = steps.map((s) => `${s.at.label}: ${s.title}. ${s.text}`);
-  if (!dates.transfer && !AdvisorProfile.isStaying(profile)) lines.push('(I haven\'t chosen my first semester at BYU yet, so BYU Marriott application dates aren\'t included.)');
+  if (!dates.transfer && AdvisorProfile.isTransferring(profile)) lines.push('(I haven\'t chosen my first semester at BYU yet, so BYU Marriott application dates aren\'t included.)');
   return section(`MY CAREER TIMELINE (official steps from BYU–Hawaii and BYU pages, retrieved ${career._about.retrieved}; dates are estimates)`, lines);
 }
 

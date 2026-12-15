@@ -110,6 +110,8 @@ async function newPage(browser, base, size, profile) {
     if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`missing file (${r.status()}): ${r.url().slice(base.length)}`);
   });
   page.on('requestfailed', (r) => {
+    // The browser cancels downloads when a page reloads; that isn't a broken file.
+    if (r.failure() && r.failure().errorText === 'net::ERR_ABORTED') return;
     if (r.url().startsWith(base)) errors.push(`file failed to load: ${r.url().slice(base.length)}`);
   });
   page.on('dialog', (d) => d.accept());
@@ -258,6 +260,40 @@ async function main() {
         expect(!(await page.inputValue('#preview')).includes('BYU program I'), 'the AI text still names a BYU program');
       } finally { await page.context().close(); }
     });
+    await test('new students have nothing chosen, and "not sure yet" sees no transfer dates', async () => {
+      const page = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(page, base + 'index.html');
+        expect(await page.locator('input[name="path"]:checked').count() === 0, 'an answer is chosen for new students');
+        expect(!(await page.isVisible('#transferTerm')), 'first semester at BYU shows before the student chooses to transfer');
+        await page.selectOption('#major', 'Accounting');
+        await page.check('#path-unsure');
+        await page.reload();
+        expect(await page.isChecked('#path-unsure'), '"Not sure yet" was not remembered');
+        await checkPage(page, base + 'career.html');
+        expect((await page.textContent('#summary-deadline')).trim() === 'Only if you transfer', 'career page shows a BYU deadline');
+        expect(!(await page.textContent('#alerts')).includes('BYU'), 'career page asks for a semester at BYU');
+        await checkPage(page, base + 'ask.html');
+        expect((await page.inputValue('#preview')).includes('haven\'t decided yet'), 'the AI text does not say the student is undecided');
+        await checkPage(page, base + 'transfer.html');
+        expect(await page.isVisible('#transfer'), 'Transfer Check should still open');
+        await checkPage(page, base + 'whatif.html');
+        await page.selectOption('#wi-transfer', { index: 1 });
+        await page.click('#use-plan');
+        const p = await page.evaluate(() => AdvisorProfile.load());
+        expect(p.path === 'transfer' && p.transferSchool === 'BYU Provo' && p.transferTerm, 'using a What If plan with a BYU semester should mean transferring');
+      } finally { await page.context().close(); }
+    });
+    await test('a plan that never answered is asked once, and keeps everything', async () => {
+      const page = await newPage(browser, base, 'phone', { ...sample, transferTerm: '' });
+      try {
+        await checkPage(page, base + 'index.html');
+        expect(await page.locator('input[name="path"]:checked').count() === 0, 'an answer was guessed');
+        await page.check('#path-transfer');
+        const p = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
+        expect(p.path === 'transfer' && p.classesTaken.length === sample.classesTaken.length, 'the answer or the classes were lost');
+      } finally { await page.context().close(); }
+    });
     await test('a saved profile with another transfer school is not changed', async () => {
       const page = await newPage(browser, base, 'phone', { ...sample, transferSchool: 'Another school' });
       try {
@@ -321,7 +357,8 @@ async function main() {
 
     console.log('\nBack up my plan');
     await test('a full plan moves to another device unchanged', async () => {
-      const full = { ...sample, name: 'Backup Student', transferSchool: '', transferTerm: '', jobPosting: 'Excel and SQL',
+      const full = { ...sample, name: 'Backup Student', path: 'unsure', transferSchool: '', transferTerm: '',
+        stepsAway: { 'todo-handshake': '2026-12-14' }, byuAsked: { ACCT200: '2026-12-14' }, jobPosting: 'Excel and SQL',
         plannerSettings: { creditsPerSemester: 12, terms: { F: true, W: true, S: false }, mathPlacement: true, choices: { 'Pick one': 'ACCT 200' } },
         costSettings: { tuitionRate: 'nonMember', living: 'family', salary: 61000 }, transferSettings: { byuProgram: 'Finance' },
         resume: { phone: '1', email: 'a@example.com', linkedin: 'in/a', gpa: '3.5', checkIns: { 'F-2026': 'none' },
