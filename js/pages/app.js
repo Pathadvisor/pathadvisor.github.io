@@ -290,7 +290,73 @@ function makeId() {
 
 
 /* ---------------------------------------------------------
-   6. Start
+   6. Back up my plan (the file format is in backup-engine.js)
+   --------------------------------------------------------- */
+
+const backupStatus = (message) => { $('backup-status').textContent = message; };
+const RESTORED = 'advisorJustRestored';   // remembers, across the reload, to say it worked
+
+async function saveBackup() {
+  const plan = AdvisorProfile.load();     // the newest copy, even if another tab changed it
+  if (!AdvisorProfile.isStarted(plan)) { backupStatus('There\'s nothing to save yet. Fill in your goals first.'); return; }
+  const name = `my-plan-${AdvisorProfile.dayKey(new Date())}.json`;
+  const file = new File([PlanBackup.write(plan)], name, { type: 'application/json' });
+
+  // Opened from the home screen, phones handle files better through the Share menu.
+  const asApp = matchMedia('(display-mode: standalone)').matches;
+  if (asApp && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      backupStatus('Your plan was shared. Check that the file is where you sent it.');
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;   // the student closed the Share menu
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  backupStatus(`Check your downloads for ${name}. To use it on another device, send it there and choose "Restore from a file".`);
+}
+
+async function restoreBackup(file) {
+  let found;
+  try { found = PlanBackup.read(await file.text()); } catch { found = { error: 'That file couldn\'t be opened. Try again.' }; }
+  if (found.error) { backupStatus(found.error); return; }
+
+  if (AdvisorProfile.isStarted(AdvisorProfile.load())) {
+    const n = found.profile.classesTaken.length;
+    const details = [found.profile.name, found.savedOn && `saved ${found.savedOn}`, `${n} class${n === 1 ? '' : 'es'}`].filter(Boolean).join(', ');
+    if (!confirm(`Replace the plan on this device?\n\nFrom the file: ${details}.\n\n`
+      + 'The plan that\'s here now will be gone. To keep it, choose Cancel and save it to a file first.')) return;
+  }
+  try { AdvisorProfile.save(found.profile); } catch {
+    backupStatus('Could not restore your plan. Your browser may be blocking storage.');
+    return;
+  }
+  try { sessionStorage.setItem(RESTORED, '1'); } catch { /* only the message is skipped */ }
+  location.reload();
+}
+
+$('backup-save').addEventListener('click', saveBackup);
+$('backup-open').addEventListener('click', () => $('backup-file').click());
+$('backup-file').addEventListener('change', () => {
+  const file = $('backup-file').files[0];
+  $('backup-file').value = '';            // so the same file can be chosen again
+  if (file) restoreBackup(file);
+});
+try {
+  if (sessionStorage.getItem(RESTORED)) backupStatus('Your plan is restored on this device.');
+  sessionStorage.removeItem(RESTORED);
+} catch { /* storage blocked */ }
+
+
+/* ---------------------------------------------------------
+   7. Start
    --------------------------------------------------------- */
 
 $('classes-heading').tabIndex = -1;   // lets us move focus here after removing a class
