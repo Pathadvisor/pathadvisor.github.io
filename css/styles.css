@@ -535,6 +535,34 @@ kbd { padding: 1px 6px; font: inherit; font-size: .8125rem; font-weight: 800; ba
 .import-fields { padding-top: 8px; }
 @media (max-width: 360px) { .import-item .class-meta, .import-notes, .import-edit { margin-left: 0; } }
 
+/* "Pick a time" (plan-time.js), on My Path and Ready for my advisor */
+.pt { margin: 14px 0 4px; }
+.mp .step .pt { color-scheme: light; --btn: var(--dark); --btn-text: #fff; --ink: var(--dark); --box: rgb(255 255 255 / .5); --field: var(--dark); --focus: var(--dark); }
+.pt .pt-q { margin: 0 0 8px; font-weight: 800; }
+.pt-days, .pt-hours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.pt-hours { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pt.pt button {
+  min-height: var(--tap); padding: 4px 2px; font: inherit; font-weight: 800; line-height: 1.15; color: inherit;
+  background: none; border: 2px solid currentColor; border-radius: 13px; cursor: pointer; touch-action: manipulation;
+}
+.pt-days small { display: block; font-size: .875rem; font-weight: 700; }
+.pt.pt button[aria-pressed="true"] { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
+.pt.pt button:disabled { opacity: .5; border-style: dashed; cursor: not-allowed; }
+.pt.pt .pt-link { padding: 0; text-decoration: underline; text-underline-offset: 4px; border: 0; }
+.pt-other { display: flex; align-items: center; gap: 12px; }
+.pt-other input { flex: 1; min-width: 0; }
+.pt.pt .pt-go { width: 100%; margin-top: 12px; color: var(--btn-text); background: var(--btn); border-color: var(--btn); border-radius: 16px; }
+.pt .pt-said { margin: 10px 0 0; font-weight: 800; }
+.pt .pt-said:empty { display: none; }
+.pt .pt-note { margin: 8px 0 0; font-size: .9375rem; font-weight: 600; }
+
+/* Ready for my advisor */
+.advisor-q { display: grid; gap: 12px; margin: 10px 0 18px; padding: 0 0 0 24px; }
+.advisor-q li::marker { font-weight: 900; }
+.advisor-q strong { display: block; font-size: 1.0625rem; font-weight: 900; line-height: 1.25; text-wrap: balance; }
+.advisor-q p { margin: 3px 0 0; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.from-link { position: relative; padding: 11px 0; font-size: .9375rem; font-weight: 800; white-space: nowrap; }   /* tall enough to tap, without moving the lines */
+
 /* ---- 13. Motion (with motion.js) ----
    Everything is under 0.4 seconds, and all of it is skipped when the device
    asks for reduced motion (see the end of this file). */
@@ -589,6 +617,7 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 4px;
   background: none; border: 0;
 }
+.mp .change { padding: 11px 0; font-weight: 800; white-space: nowrap; }   /* tall enough to tap, without moving the lines */
 .mp .src { font-weight: 800; text-decoration: underline; }
 .mp .fine { margin-top: 14px; font-size: .875rem; color: var(--soft); max-width: 60ch; }
 

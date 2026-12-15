@@ -26,7 +26,7 @@ const DataFiles = require('../js/shared/data-paths.js');
 const ROOT = path.join(__dirname, '..');
 const SAMPLES = path.join(__dirname, 'import-samples');
 const PAGES = ['profile.html', 'import.html', 'planner.html', 'transfer.html', 'career.html', 'ask.html',
-  'whatif.html', 'resume.html', 'gap.html', 'radar.html', 'friends.html'];
+  'whatif.html', 'resume.html', 'gap.html', 'radar.html', 'friends.html', 'advisor.html'];
 // My Path isn't linked from the other pages yet, so it's checked on its own.
 const MY_PATH = 'index.html';
 const SIZES = { phone: { width: 375, height: 812 }, laptop: { width: 1280, height: 800 } };
@@ -90,9 +90,9 @@ async function test(name, fn) {
 function expect(ok, message) { if (!ok) throw new Error(message); }
 
 /* ---------- helpers ---------- */
-async function newPage(browser, base, size, profile, { motion = false } = {}) {
+async function newPage(browser, base, size, profile, { motion = false, timezoneId } = {}) {
   // Reduced motion, so summary numbers show their final value at once.
-  const context = await browser.newContext({ viewport: typeof size === 'string' ? SIZES[size] : size, reducedMotion: motion ? 'no-preference' : 'reduce' });
+  const context = await browser.newContext({ viewport: typeof size === 'string' ? SIZES[size] : size, reducedMotion: motion ? 'no-preference' : 'reduce', timezoneId });
   // Fonts come from Google; answer with empty files so the tests work offline.
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
     route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
@@ -337,6 +337,30 @@ async function testMyPath(browser, base) {
     });
     await on('2028-10-10', { ...ALEX_MOVES, classesTaken: ALEX.classesTaken.map((c) => ({ ...c, grade: 'A' })) }, async (page) => {
       expect(!/BYU–Hawaii (class|internship|Career)|Spring classes/.test((await titles(page)).join()), 'a BYU student got a BYU–Hawaii step');
+    });
+  });
+  await test('My Path: "Pick a time" is only on steps that happen with people', async () => {
+    const found = new Set();
+    for (const [day, who] of [['2027-01-12', ALEX_MOVES], ['2027-01-12', { ...ALEX_STAYS, major: 'Accounting', concentration: '' }], ['2027-04-06', ALEX_STAYS],
+      ['2027-05-04', ALEX_STAYS], ['2027-06-20', ALEX_MOVES], ['2027-01-12', { version: 2, major: 'Accounting' }]]) {
+      await on(day, who, async (page) => {
+        // Every step there is, not only this week's three
+        const all = await page.evaluate(() => { const w = path.thisWeek(); return [...w.items, ...w.more].map((i) => ({ id: i.id || i.key, meet: i.meet, dated: i.dateLabel, action: i.action,
+          button: stepBody(i).some((e) => [...e.querySelectorAll('button')].some((b) => b.textContent === 'Pick a time')) })); });
+        all.forEach((i) => {
+          expect(i.button === Boolean(i.meet), `${i.id}: the button doesn't match the step`);
+          expect(!i.button || (i.action === 'link' && !i.dated && !/^setup/.test(i.id)), `${i.id} shouldn't offer a time`);
+          if (i.button) found.add(i.id);
+        });
+      });
+    }
+    expect([...found].sort().join() === 'ohana,pas,peer-counselor,tip-informational,tip-professors', `offered on: ${[...found]}`);
+    await on('2027-01-12', ALEX_MOVES, async (page) => {
+      await tap(page, 'Pick a time');
+      expect(await page.evaluate(() => document.activeElement.closest('.pt-days') !== null), 'focus did not move to the days');
+      expect(/Check that they're open first/.test(await page.locator('.pt-note').textContent()), 'a campus office needs the opening-hours reminder');
+      await tap(page, 'Pick a time');
+      expect(await page.locator('.pt').count() === 0, 'a second tap should close it');
     });
   });
   await test('Ask copies the question with the plan, without the student\'s name', () =>
@@ -876,6 +900,124 @@ async function main() {
           await page.locator('#deck .step').first().waitFor();
         }
       } finally { await page.context().close(); }
+    });
+    await test('Pick a time: right day and hour in Hawaii and Pacific time, over a month end and a year end', async () => {
+      for (const [timezoneId, offset] of [['Pacific/Honolulu', '-10:00'], ['America/Los_Angeles', '-08:00']]) {
+        // [now, the five days offered, the last one's date in the file]
+        for (const [now, days, last] of [['2027-01-28T22:30:00', 'Fri29,Mon1,Tue2,Wed3,Thu4', '20270204'], ['2026-12-30T08:00:00', 'Thu31,Fri1,Mon4,Tue5,Wed6', '20270106']]) {
+          const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId });
+          await page.clock.setFixedTime(new Date(now + offset));
+          await checkPage(page, base + 'advisor.html');
+          expect((await page.locator('.pt-days button').allTextContents()).join() === days, `${timezoneId} ${now}: offered ${await page.locator('.pt-days button').allTextContents()}`);
+          // By keyboard only
+          await page.locator('.pt-days button').last().focus();
+          await page.keyboard.press('Enter');
+          await page.locator('.pt-hours').getByRole('button', { name: '1 PM', exact: true }).focus();
+          await page.keyboard.press('Space');
+          await page.locator('.pt-go').focus();
+          const [file] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Enter')]);
+          const text = fs.readFileSync(await file.path(), 'utf8');
+          for (const line of [`DTSTART:${last}T130000`, `DTEND:${last}T133000`, 'TRIGGER:-PT30M', 'SUMMARY:Meet with my advisor']) {
+            expect(text.split('\r\n').includes(line), `${timezoneId} ${now}: no "${line}" in\n${text}`);
+          }
+          const said = await page.locator('.pt-said').textContent();
+          expect(/at 1 PM\. Open the file to add it to your calendar\.$/.test(said), `it said: ${said}`);
+          expect(/doesn't book anything/.test(await page.locator('.pt-note').textContent()), 'it should say nothing is booked');
+          await page.context().close();
+        }
+      }
+    });
+    await test('Pick a time: "Another day" starts today, skips weekends, and never offers a time that has passed', async () => {
+      const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId: 'Pacific/Honolulu' });
+      await page.clock.setFixedTime(new Date('2026-12-15T13:05:00-10:00'));
+      await checkPage(page, base + 'advisor.html');
+      const said = () => page.locator('.pt-said').textContent();
+      const off = async () => (await page.locator('.pt-hours button:disabled').allTextContents()).join();
+      await page.click('.pt-go');
+      expect(await said() === 'Choose a day first.', `nothing chosen: ${await said()}`);
+      await page.locator('.pt-days button').first().click();
+      await page.getByRole('button', { name: '9 AM', exact: true }).click();
+      await page.getByRole('button', { name: 'Another day' }).click();
+      const other = page.locator('.pt-other input');
+      expect(await other.getAttribute('min') === '2026-12-15', 'the earliest day should be today');
+      await other.fill('2026-12-15');
+      expect(await off() === '9 AM,11 AM,1 PM', `turned off today at 1:05 PM: ${await off()}`);
+      await page.click('.pt-go');
+      expect(await said() === 'Choose a time first.', 'a chosen time that has passed should be cleared');
+      await other.fill('2026-12-19');
+      expect(/Saturday/.test(await said()), `a weekend: ${await said()}`);
+      await page.click('.pt-go');
+      expect(/Saturday/.test(await said()), 'a weekend day can\'t be used');
+      await other.fill('2026-12-14');
+      expect(/has passed/.test(await said()), 'a past day can\'t be used');
+      // Left open until the afternoon is over
+      await other.fill('2026-12-15');
+      await page.getByRole('button', { name: '3 PM', exact: true }).click();
+      await page.clock.setFixedTime(new Date('2026-12-15T15:30:00-10:00'));
+      await page.click('.pt-go');
+      expect(/Today's times have passed/.test(await said()), `too late: ${await said()}`);
+      await page.context().close();
+    });
+    await test('advisor questions: the right ones for each student, with no name or grades', async () => {
+      const copied = async (who, own = '') => {
+        const page = await newPage(browser, base, 'phone', who);
+        await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+        await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+        await checkPage(page, base + 'advisor.html');
+        if (own) {
+          await page.click('#add-own');
+          await page.keyboard.type(own);
+          await page.reload();
+          await page.waitForTimeout(300);
+          expect(await page.inputValue('#own') === own, 'their question should stay until the tab is closed');
+          expect(!(await page.evaluate(() => localStorage.getItem('advisorProfile'))).includes(own), 'their question should not be saved in the plan');
+        }
+        await page.click('#copy');
+        await page.waitForFunction(() => /^Copied/.test(document.getElementById('copy-status').textContent));
+        const text = await page.evaluate(() => navigator.clipboard.readText());
+        expect(!/Alex|Kahananui/.test(text), 'the name was copied');
+        expect(!/grade|\b[A-D][+-]|\(A\)/i.test(text), `grades were copied:\n${text}`);
+        expect((text.match(/^\d\. /gm) || []).length <= 4 + (own ? 1 : 0), 'too many questions');
+        await page.context().close();
+        return text;
+      };
+      const stay = await copied(ALEX_STAYS, 'Can I study abroad?');
+      expect(!/transfer|BYU Provo|BYU's/i.test(stay), `a staying student saw a transfer question:\n${stay}`);
+      expect(/1\. Are these the right classes for Spring 2027\?/.test(stay) && /minors or certificates/.test(stay) && /\d\. Can I study abroad\?$/.test(stay), stay);
+
+      for (const path of ['unsure', '']) {
+        const text = await copied({ ...ALEX, path });
+        expect(/whether I stay or transfer/.test(text) && !/BYU's records|BYU has no record|minors|before I transfer/.test(text), `undecided:\n${text}`);
+      }
+
+      // A planned class that BYU counts only as an elective is asked about second, in BYU's words.
+      const move = await copied({ ...ALEX_MOVES, transferTerm: 'F-2028' });
+      const second = move.split('\n').find((l) => l.startsWith('2. '));
+      expect(/^2\. Should I still take (these \d+ classes|[A-Z]+ \d+) here if I'm transferring\?$/.test(second), move);
+      const records = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuTransfer), 'utf8')).classes;
+      const [, electives] = /records say (.+?) counts? as elective/.exec(move) || [];
+      expect(electives, move);
+      electives.match(/[A-Z]+ \d+/g).forEach((code) => expect(records.some((r) => r.code.replace(/\W/g, '') === code.replace(/\W/g, '') && r.accepted && !r.byuEquivalent), `${code} isn't elective-only in BYU's records`));
+      expect(!/drop|skip|avoid|don't take/i.test(move), 'it should never suggest dropping a class');
+
+      // Already at BYU: nothing about next semester at BYU–Hawaii
+      const there = await copied({ ...ALEX_MOVES, transferTerm: 'W-2027' });
+      expect(!/right classes|before I transfer|still take/.test(there), `already at BYU:\n${there}`);
+
+      const page = await newPage(browser, base, 'phone', null);
+      await checkPage(page, base + 'advisor.html');
+      expect(await page.isVisible('#setup-needed') && !await page.isVisible('#advisor'), 'without a major it should send them to choose one');
+      await page.context().close();
+    });
+    await test('the Recruiting Radar\'s calendar file keeps whole days and a week\'s notice', async () => {
+      const page = await newPage(browser, base, 'phone', ALEX_MOVES);
+      await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+      await checkPage(page, base + 'radar.html');
+      const [file] = await Promise.all([page.waitForEvent('download'), page.click('#download-ics')]);
+      const text = fs.readFileSync(await file.path(), 'utf8');
+      const count = (re) => (text.match(re) || []).length;
+      expect(count(/BEGIN:VEVENT/g) > 0 && count(/DTSTART;VALUE=DATE:\d{8}\r/g) === count(/BEGIN:VEVENT/g) && count(/TRIGGER:-P7D/g) === count(/BEGIN:VEVENT/g), text.slice(0, 600));
+      await page.context().close();
     });
     await test('a share link made before the change still opens', async () => {
       // Copied from the live site on December 15, 2026 (a made-up student). Don't update this link.

@@ -195,7 +195,8 @@ function linkBody(item) {
   const actions = [
     official && link('Open official page', item.url, 'b.p'),
     !official && item.href && link(own || 'Open my résumé', item.href, 'b.p'),
-    item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), official || item.href ? 'b' : 'b.p')
+    item.meet && h(`button.b${official ? '' : '.p'}`, { type: 'button', 'aria-expanded': 'false', onclick: (e) => pickTime(e.currentTarget, item) }, 'Pick a time'),
+    item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), official || item.href || item.meet ? 'b' : 'b.p')
   ];
   return [
     item.dateLabel && h('p.date', {}, item.dateLabel),
@@ -203,6 +204,16 @@ function linkBody(item) {
     h('div.acts', {}, actions),
     footLine(item, official ? link(siteName(item.url), item.url, 'src') : item.type === 'tip' ? 'Tip' : 'From your plan')
   ].filter(Boolean);
+}
+
+// Opens "Pick a time" under the buttons; a second tap closes it.
+function pickTime(opener, item) {
+  const acts = opener.closest('.acts');
+  const isOpen = acts.nextElementSibling.classList.contains('pt');
+  opener.setAttribute('aria-expanded', String(!isOpen));
+  if (isOpen) { acts.nextElementSibling.remove(); return; }
+  acts.after(planTime({ key: item.key, title: item.title, office: item.meet === 'office', text: `${item.text}${item.url ? ` Source: ${item.url}` : ''}` }));
+  acts.nextElementSibling.querySelector('button').focus({ preventScroll: true });
 }
 
 // --- Next semester's classes
@@ -217,10 +228,10 @@ function classesBody(item) {
     : yes ? `${yes === item.classes.length ? 'All' : word(yes)} count${yes === 1 && item.classes.length > 1 ? 's' : ''} at BYU.`
     : 'In the right order for your degree.';
   return [
-    h('p', {}, `${item.credits} credits. ${said} Check with your advisor first.`),
+    h('p', {}, `${item.credits} credits. ${said} `, link('Change classes', 'planner.html', 'change')),
     h('ul.codes', {}, item.classes.map((c) => h(`li${c.byu === 'maybe' || c.byu === 'no' ? '.not' : ''}`, { title: c.title },
       c.code + ({ maybe: ' might not', no: ' won\'t' }[c.byu] || '')))),
-    h('div.acts.two', {}, button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
+    h('div.acts.two', {}, link('Advisor questions', 'advisor.html', 'b.p'), button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)))),
     footLine(item, 'From ', link(atByu ? 'the catalog' : 'the BYU–Hawaii catalog', data.requirements.majors[profile.major].source, 'src'),
       atByu && ' and ', atByu && link('BYU\'s transfer records', data.equivalencies._about.source, 'src'))
   ];

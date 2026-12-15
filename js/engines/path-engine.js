@@ -18,6 +18,8 @@
                false: it goes away by itself once it's done in the app
      action    what the student can do on My Path itself: 'classes' (with
                classes and credits), 'grades' (with classes), 'resume' or 'link'
+     meet      'office' or 'person' for steps that happen with people, so "Pick a time"
+               makes sense. Never setup, grades, the résumé or deadlines.
      canSkip   true: "Not for me" may put it away. Never deadlines, grades or setup.
 
    Use: const path = createMyPath(profile, { radarData, planner, timeline, radar, transfer, costs, totals, plannerFor });
@@ -196,13 +198,16 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
         urgent: r.date >= day && r.date - day <= URGENT_DAYS * DAY }));
   }
 
+  // Steps that happen with people. 'office' is a campus office with its own hours.
+  const MEET = { 'peer-counselor': 'office', pas: 'person', ohana: 'person', 'tip-informational': 'person', 'tip-professors': 'person' };
+
   // Career Timeline steps for "now": official ones first, then tips.
   function anytimeItems(today) {
     if (!timeline) return [];
     const steps = timeline.buildSteps(timeline.keyDates())
       .filter((s) => s.when === 'now' && !(atByu(today) && /^byuh/.test(s.source || '')));
     return [...steps.filter((s) => s.type === 'official'), ...steps.filter((s) => s.type !== 'official')]
-      .map((s) => ({ key: `todo-${s.id}`, id: s.id, type: s.type, title: stepTitle(s.id, s.title), action: 'link', canSkip: true, text: s.text, url: s.url, checkable: true }));
+      .map((s) => ({ key: `todo-${s.id}`, id: s.id, type: s.type, title: stepTitle(s.id, s.title), action: 'link', meet: MEET[s.id], canSkip: true, text: s.text, url: s.url, checkable: true }));
   }
 
   // Small habits that come back every week.

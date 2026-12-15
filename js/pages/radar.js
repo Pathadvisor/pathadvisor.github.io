@@ -97,41 +97,12 @@ function render() {
    2. Calendar file (.ics)
    --------------------------------------------------------- */
 
-const icsDate = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-// Calendar text: escape special characters and fold long lines.
-const icsText = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-const fold = (line) => line.match(/.{1,70}/g).join('\r\n ');
-
-function calendarFile(items) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AI Advisor//Recruiting Radar//EN', 'CALSCALE:GREGORIAN'];
-  items.forEach((r) => {
-    const end = new Date(r.date);
-    end.setDate(end.getDate() + 1);
-    lines.push('BEGIN:VEVENT',
-      `UID:${r.key}@ai-advisor-recruiting-radar`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${icsDate(r.date)}`,
-      `DTEND;VALUE=DATE:${icsDate(end)}`,
-      fold(`SUMMARY:${icsText(r.title)}`),
-      fold(`DESCRIPTION:${icsText(`${r.dateLabel}. ${r.text}${r.type === 'tip' ? ' (General tip)' : ''}${r.url ? ` Source: ${r.url}` : ''}`)}`),
-      'BEGIN:VALARM', 'ACTION:DISPLAY', fold(`DESCRIPTION:${icsText(r.title)}`), 'TRIGGER:-P7D', 'END:VALARM',
-      'END:VEVENT');
-  });
-  lines.push('END:VCALENDAR');
-  return lines.join('\r\n') + '\r\n';
-}
-
 function downloadCalendar() {
   const items = reminders.filter((r) => !profile.radarDone[r.key]);
-  const blob = new Blob([calendarFile(items)], { type: 'text/calendar' });
-  const a = el('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'recruiting-radar.ics';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  CalendarFile.download('recruiting-radar.ics', CalendarFile.build('Recruiting Radar', items.map((r) => ({
+    uid: `${r.key}@ai-advisor-recruiting-radar`, date: r.date, title: r.title, remind: 'P7D',
+    text: `${r.dateLabel}. ${r.text}${r.type === 'tip' ? ' (General tip)' : ''}${r.url ? ` Source: ${r.url}` : ''}`
+  }))));
   $('ics-status').textContent = `Downloaded ${items.length} reminder${items.length === 1 ? '' : 's'}. Open the file to add them to your calendar.`;
 }
 
