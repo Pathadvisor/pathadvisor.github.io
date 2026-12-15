@@ -154,14 +154,16 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
     }
     for (const parts of options) {
       const found = parts.map((c) => coveredBy(c, items));
-      if (found.every((f) => f.length)) {
-        const all = found.flat();
-        const taken = all.filter((i) => i.source === 'taken');
-        const names = all.map((i) => `${i.code}${i.source === 'planned' ? ' (planned ' + termLabel(i.when) + ')' : ''}`).join(', ');
-        return { status: 'counts', badge: 'Covered', label,
-          headline: taken.length ? `Covered by your ${names}` : `Covered by ${names} in your plan`,
-          detail: 'Transfer prerequisites must be graded and on your BYU transcript before the application deadline, and their grades are discounted one step on the application (for example, A to A-).' };
-      }
+      if (!found.every((f) => f.length)) continue;
+      // Finished classes first. A planned or in-progress class only covers it once it's passed.
+      const finished = (i) => i.source === 'taken' && i.grade !== 'In progress';
+      const used = found.map((f) => (f.some(finished) ? f.filter(finished) : f)).flat();
+      const waiting = used.filter((i) => !finished(i));
+      const names = (list) => [...new Set(list.map((i) => i.code))].join(' and ');
+      return { status: 'counts', badge: waiting.length ? 'Once you pass' : 'Covered', label,
+        headline: waiting.length ? `${names(waiting)} will cover this once you pass ${new Set(waiting.map((i) => i.code)).size === 1 ? 'it' : 'them'}`
+          : `Covered by your ${names(used)}`,
+        detail: 'Transfer prerequisites must be graded and on your BYU transcript before the application deadline, and their grades are discounted one step on the application (for example, A to A-).' };
     }
     return { status: 'maybe', badge: 'Not covered yet', label, headline: 'Not covered by your BYU–Hawaii classes yet',
       detail: 'None of your taken or planned BYU–Hawaii classes is listed by BYU as equal to this course. Plan to take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.' };

@@ -823,6 +823,8 @@ body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /
 .next-step-action .btn { min-height: var(--tap); }
 .counts-fold { margin-top: 8px; border-top: 2px dashed var(--ink); padding-top: 4px; }
 .counts-fold:first-child { margin-top: 0; border-top: 0; }
+.choice-names { margin: 8px 0 16px; padding-left: 20px; }
+.choice-names li { margin: 6px 0; }
 .sub-heading { margin: 24px 0 8px; font-size: 1rem; }
 
 /* ---- Career Timeline ---- */

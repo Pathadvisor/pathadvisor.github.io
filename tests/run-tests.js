@@ -590,6 +590,49 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
+    await test('Transfer Check: choices a student doesn\'t need carry no warning, and staying students can skip it', async () => {
+      // The example class comes from BYU's real records, so it stays right when they change.
+      const eq = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuTransfer), 'utf8')).classes;
+      const program = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuMarriott), 'utf8')).programs.Finance;
+      const match = eq.find((r) => r.accepted && program.chooseCredits.from.includes(r.byuEquivalent) && r.credits >= 3 && r.validFrom <= '20265' && r.validThrough >= '20265');
+      expect(match, 'no BYU–Hawaii class covers a choice any more, so this test needs a new example');
+      const who = (classesTaken) => ({ ...sample, major: 'Business Management', concentration: 'Finance', path: 'transfer', classesTaken,
+        plannerSettings: { creditsPerSemester: 15, terms: { F: false, W: false, S: false } } });
+      const open = async (profile) => { const page = await newPage(browser, base, 'phone', profile); await checkPage(page, base + 'transfer.html'); return page; };
+      const done = await open(who([{ id: 'x', code: match.code, name: match.title, credits: 3, grade: 'A', semester: 'Fall 2026' }]));
+      try {
+        const others = program.chooseCredits.from.length - 1;
+        expect(await done.locator('#marriott summary', { hasText: `See ${others} other choices` }).count() === 1, 'the other choices are not folded away');
+        expect(await done.locator('#marriott .badge', { hasText: /^Covered$/ }).count() === 1, `${match.code} should cover one choice`);
+        expect(await done.locator('#marriott .badge').count() === program.required.length + 1, 'choices that are not needed still carry a label');
+        expect(!/credits? (is|are) (met|covered)|don't need/i.test(await done.textContent('#marriott')), 'it claims the credits are met, which the data can\'t confirm');
+      } finally { await done.context().close(); }
+      // A class that isn't passed yet never says "Covered". The date is fixed, so the plan doesn't change.
+      const planned = { ...who([]), transferTerm: 'F-2028', plannerSettings: { creditsPerSemester: 18, terms: { F: true, W: true, S: false } } };
+      for (const [label, profile] of [['in progress', who([{ id: 'x', code: match.code, name: match.title, credits: 3, grade: 'In progress', semester: 'Fall 2026' }])], ['planned', planned]]) {
+        const page = await newPage(browser, base, 'phone', profile);
+        try {
+          await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'));
+          await checkPage(page, base + 'transfer.html');
+          const box = await page.textContent('#marriott');
+          expect(/will cover this once you pass (it|them)/.test(box), `${label}: it does not say the class must be passed: ${box.slice(0, 500)}`);
+          expect(!(await page.locator('#marriott .badge', { hasText: /^Covered$/ }).count()), `${label}: it says "Covered" before the class is passed`);
+        } finally { await page.context().close(); }
+      }
+      const none = await open(who([{ id: 'x', code: 'REL 121', name: 'Religion', credits: 2, grade: 'A', semester: 'Fall 2026' }]));
+      try {
+        expect((await none.textContent('#byuProgram')).includes('your major'), 'the student\'s own program is not marked');
+        expect(await none.locator('#marriott summary', { hasText: `See all ${program.chooseCredits.from.length} choices` }).count() === 1, 'the choices are missing');
+        expect(await none.locator('#marriott .badge').count() === program.required.length, 'a choice carries a warning label');
+      } finally { await none.context().close(); }
+      const fresh = await open(null);
+      try { expect(!(await fresh.textContent('#byuProgram')).includes('your major'), 'a new student is told they have a major'); } finally { await fresh.context().close(); }
+      const stay = await open({ ...sample, path: 'stay', transferSchool: '', transferTerm: '' });
+      try {
+        expect(await stay.isVisible('#staying') && !(await stay.isVisible('#transfer')) && !(await stay.isVisible('#summary')), 'a staying student should see only the short card');
+      } finally { await stay.context().close(); }
+    });
+
     await test('plans stay within BYU–Hawaii\'s credit limits, and the pages say why', async () => {
       // A plan saved before the limits were added.
       const page = await newPage(browser, base, 'phone', { ...sample, path: 'stay', transferSchool: '', transferTerm: '',

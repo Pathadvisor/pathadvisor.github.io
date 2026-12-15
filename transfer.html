@@ -69,8 +69,18 @@
 
   <main id="main" class="container">
 
+    <!-- Shown instead of the check when the student is staying -->
+    <section class="card" id="staying" aria-labelledby="staying-heading" hidden>
+      <h2 id="staying-heading">You're staying, so there's nothing to check</h2>
+      <p>This page compares your classes with <span data-school="to">BYU Provo</span>'s records. Thinking about transferring? Try it first. Nothing changes until you say so.</p>
+      <div class="actions">
+        <a class="btn btn-link btn-primary" href="whatif.html">Try a transfer</a>
+        <a class="btn btn-link btn-secondary" href="index.html#goals-heading">Change my plan</a>
+      </div>
+    </section>
+
     <!-- Summary: updated by transfer.js -->
-    <section class="summary summary-3" aria-labelledby="summary-heading">
+    <section class="summary summary-3" id="summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading" class="visually-hidden">Summary</h2>
       <div class="stat">
         <span class="stat-number status-counts-text" id="summary-counts">–</span>
@@ -130,12 +140,13 @@
         <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
         <!-- Closed on phones, open on laptops (set in transfer.js) -->
         <details class="settings-fold" id="key-fold">
-        <summary class="details-summary">Show all 6 labels</summary>
+        <summary class="details-summary">Show all 7 labels</summary>
         <ul class="key">
           <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
           <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
           <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
           <li><span class="badge status-counts">Covered</span> A BYU Marriott prerequisite one of your classes counts for.</li>
+          <li><span class="badge status-counts">Once you pass</span> A class you're taking or planning will cover this prerequisite after you pass it.</li>
           <li><span class="badge status-maybe">Not covered yet</span> None of your classes counts for this prerequisite yet.</li>
           <li><span class="badge status-take">Take at BYU</span> BYU Marriott only accepts this prerequisite from BYU itself, so plan it there.</li>
         </ul>
