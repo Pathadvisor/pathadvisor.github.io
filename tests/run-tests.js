@@ -1000,6 +1000,14 @@ async function main() {
       electives.match(/[A-Z]+ \d+/g).forEach((code) => expect(records.some((r) => r.code.replace(/\W/g, '') === code.replace(/\W/g, '') && r.accepted && !r.byuEquivalent), `${code} isn't elective-only in BYU's records`));
       expect(!/drop|skip|avoid|don't take/i.test(move), 'it should never suggest dropping a class');
 
+      // Questions that depend on what's missing from the plan
+      const open = await copied({ ...ALEX_STAYS, concentration: '' });
+      expect(/Which concentration fits my goals\?\n   Finance, Marketing and Supply Chain Management are the choices/.test(open), open);
+      const late = await copied({ ...ALEX_STAYS, graduation: { month: '12', year: '2027' } });
+      expect(/How could I still graduate in Fall 2027\?/.test(late) && !/Can I finish/.test(late), late);
+      const full = await copied({ ...ALEX_STAYS, plannerSettings: { creditsPerSemester: 14, terms: { F: false, W: false, S: true } } });
+      expect(/How can I fit in [A-Z]+ \d+/.test(full) && !/Can I finish|still graduate/.test(full), full);
+
       // Already at BYU: nothing about next semester at BYU–Hawaii
       const there = await copied({ ...ALEX_MOVES, transferTerm: 'W-2027' });
       expect(!/right classes|before I transfer|still take/.test(there), `already at BYU:\n${there}`);
