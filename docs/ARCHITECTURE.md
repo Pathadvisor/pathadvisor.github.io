@@ -111,6 +111,9 @@ date it was retrieved. See `data/README.md`.
   credits per semester, kept within BYU–Hawaii's official limit (`creditLimits` in
   `byuh-requirements.json`). Plans, costs, career dates and the graduation estimate all use it.
   BYU semesters use the student's own choice, because that limit isn't BYU's.
+- **File versions:** browsers keep files for about 10 minutes, so every page asks for `styles.css?v=…`
+  and `….js?v=…`. **After changing anything in `css/` or `js/`, run `node tests/set-version.js`.**
+  The tests fail if you forget.
 - **The link at the end of each page** (`js/shared/next-step.js`) always goes back to My Path, or to the
   Goals Profile when there's no major yet.
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in

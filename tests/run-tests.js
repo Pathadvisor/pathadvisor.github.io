@@ -381,6 +381,12 @@ async function main() {
   await test('My Path gives the right place and weekly list', () =>
     expect(myPath.status === 0, (myPath.stdout + myPath.stderr).trim()));
 
+  console.log('\nFile versions (tests/set-version.js)');
+  await test('every page asks for the newest stylesheet and scripts', async () => {
+    const old = require('./set-version.js').outOfDate();
+    expect(!old.length, `run "node tests/set-version.js": ${old.join(', ')} would load older files`);
+  });
+
   console.log('\nData files (js/shared/data-paths.js)');
   // The app's own lists have no official source; they must say so instead.
   const OWN_LISTS = ['job-skills.json'];
@@ -762,6 +768,20 @@ async function main() {
         await page.goto(base + 'my-path.html');
         await page.waitForURL('**/index.html');
         await page.locator('#deck .step').first().waitFor();
+        // Everything after ? and # is kept, each address forwards once, and Back doesn't get stuck.
+        for (const [from, to] of [['my-path.html?a=1&b=2#main', 'index.html?a=1&b=2#main'], ['index.html?a=1#backup', 'profile.html?a=1#backup'], ['my-path.html?a=1#classes-heading', 'profile.html?a=1#classes-heading']]) {
+          await page.goto(base + 'planner.html');
+          let loads = 0;
+          const count = (f) => { if (f === page.mainFrame()) loads++; };
+          page.on('framenavigated', count);
+          await page.evaluate((u) => { location.href = u; }, base + from);
+          await page.waitForURL(base + to);
+          await page.waitForTimeout(400);
+          page.off('framenavigated', count);
+          expect(page.url() === base + to && loads <= 3, `${from} went to ${page.url()} in ${loads} loads`);
+          await page.goBack();
+          await page.waitForURL(base + 'planner.html');
+        }
         // The installed app and the plain address both open My Path.
         const start = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')).start_url;
         for (const address of [start, './']) {
