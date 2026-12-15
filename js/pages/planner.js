@@ -36,6 +36,9 @@ function el(tag, className, text) {
   return e;
 }
 
+// Always in view, right under the first semester, because a "finished" plan still needs these.
+const missing = () => el('p', 'hint not-in-plan', 'Not in this plan yet: your two minors or certificates, and electives to reach 120 credits.');
+
 function render() {
   const settings = profile.plannerSettings;
   const { semesters, notes, unplaced, leftAtTransfer, total } = planner.buildPlan();
@@ -109,7 +112,9 @@ function render() {
       card.append(list);
     }
     plan.append(card);
+    if (i === 0) plan.append(missing());
   });
+  if (!semesters.length) plan.append(missing());
 
   // --- Summary ---
   // When the plan stops at transfer, count only the classes planned here,

@@ -20,7 +20,7 @@
   <header class="site-header">
     <div class="container">
       <h1>Semester Planner</h1>
-      <p class="intro">A semester-by-semester plan for your remaining BYU–Hawaii requirements, with prerequisites in order.</p>
+      <p class="intro">Your BYU–Hawaii classes, in the right order.</p>
     </div>
   </header>
 
@@ -104,7 +104,8 @@
 
         <!-- Costs: filled in by planner.js using cost-engine.js -->
         <section class="card" aria-labelledby="costs-heading">
-          <h2 id="costs-heading">Semester costs</h2>
+          <details>
+          <summary class="details-summary"><h2 id="costs-heading">What a semester costs</h2></summary>
           <details class="settings-fold" id="cost-fold">
           <summary class="details-summary" id="cost-summary">Change cost settings</summary>
           <form id="cost-form" novalidate>
@@ -134,19 +135,21 @@
           <div id="cost-details"></div>
           <p class="hint">Estimates from official 2026–27 figures. Not included: class fees, loan fees, scholarships and grants. Prices usually rise each year.</p>
           <p class="sources">Sources: <span id="cost-sources"></span></p>
+          </details>
         </section>
 
         <!-- What isn't included, and sources -->
-        <section class="card" aria-labelledby="about-heading">
-          <h2 id="about-heading">About this plan</h2>
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
           <ul>
-            <li>It includes your major, BYU–Hawaii's core classes (Holokai Foundations, English, math) and religion classes.</li>
-            <li><strong>Not included yet:</strong> your two minors or certificates, and electives to reach 120 credits.</li>
-            <li>It does <strong>not</strong> check what transfers to BYU Provo. See the <a href="transfer.html">Transfer Check</a> for that.</li>
-            <li>Class offerings change. Always confirm your plan with your academic advisor and the class schedule.</li>
-          </ul>
-          <p class="sources">Requirements from the official BYU–Hawaii catalog (retrieved <span id="retrieved"></span>):
-            <span id="source-links"></span></p>
+              <li>It includes your major, BYU–Hawaii's core classes (Holokai Foundations, English, math) and religion classes.</li>
+              <li>It does <strong>not</strong> check what transfers to BYU Provo. See the <a href="transfer.html">Transfer Check</a> for that.</li>
+              <li>Class offerings change. Always confirm your plan with your academic advisor and the class schedule.</li>
+            </ul>
+            <p class="sources">Requirements from the official BYU–Hawaii catalog (retrieved <span id="retrieved"></span>):
+              <span id="source-links"></span></p>
+          </details>
         </section>
       </div>
     </div>

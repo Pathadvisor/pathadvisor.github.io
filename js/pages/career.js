@@ -48,16 +48,7 @@ function notice(kind, text, link) {
 function render() {
   const dates = timeline.keyDates();
   const steps = timeline.buildSteps(dates);
-  const showTips = $('showTips').checked;
-  const programName = AdvisorProfile.byuProgram(profile);
-  const staying = AdvisorProfile.isStaying(profile);
   const moving = AdvisorProfile.isTransferring(profile);
-
-  // --- Summary ---
-  $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : 'Not set yet';
-  $('summary-deadline').textContent = dates.deadlineText || (staying ? 'Not needed' : moving ? 'Not set yet' : 'Only if you transfer');
-  $('goal').textContent = profile.careerGoal || 'Not set yet';
-  $('program').textContent = staying ? 'Not transferring' : moving ? programName : 'Not decided yet';
 
   // --- Alerts ---
   const alerts = $('alerts');
@@ -88,7 +79,7 @@ function render() {
   const box = $('timeline');
   box.innerHTML = '';
   const groups = [];
-  steps.filter((s) => showTips || s.type !== 'tip').forEach((s) => {
+  steps.forEach((s) => {
     const label = s.at.label;
     const last = groups[groups.length - 1];
     if (last && last.label === label) last.steps.push(s);
@@ -112,39 +103,50 @@ function render() {
     const official = grp.steps.filter((s) => s.type !== 'tip');
     const tips = grp.steps.filter((s) => s.type === 'tip');
     const foldTips = tips.length >= 2 && official.length > 0;
-    section.append(stepList(foldTips ? official : grp.steps));
+    section.append(stepList(foldTips ? official : grp.steps, 'steps-' + grp.label, true));
     if (foldTips) {
       const label = (open) => `${open ? 'Hide' : 'Show'} ${tips.length} general tips`;
       const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, false);
       const sum = el('summary', 'details-summary', label(fold.open));
       fold.addEventListener('toggle', () => { sum.textContent = label(fold.open); });
-      fold.append(sum, stepList(tips));
+      fold.append(sum, stepList(tips, 'steps-' + grp.label, false));
       section.append(fold);
     }
     box.append(section);
   });
 }
 
-function stepList(steps) {
-    const ul = el('ul', 'check-list');
-    steps.forEach((s) => {
-      const li = el('li', 'check-item');
-      const top = el('div', 'check-top');
-      top.append(el('strong', '', s.title), el('span', 'tag category', s.category));
-      const text = el('p', 'check-detail', s.text);
-      const foot = el('p', 'step-source');
-      if (s.type === 'tip') {
-        foot.append(el('span', 'badge tip', 'General tip'), document.createTextNode(' Not an official requirement.'));
-      } else if (s.url) {
-        foot.append('Source: ');
-        const a = el('a', '', new URL(s.url).hostname + (s.url.endsWith('.pdf') ? ' (flowchart PDF)' : ''));
-        a.href = s.url;
-        foot.append(a);
-      }
-      li.append(top, text, foot);
-      ul.append(li);
-    });
-    return ul;
+// Steps show their titles; one is open at a time, like My Path. Details that share
+// a name close each other (older browsers just leave more than one open).
+function stepList(steps, name, openFirst) {
+  const ul = el('ul', 'check-list');
+  steps.forEach((s, i) => {
+    const li = el('li', 'check-item step-item');
+    const step = el('details');
+    step.name = name;
+    step.open = openFirst && i === 0;
+    step.append(el('summary', 'details-summary', s.title), el('p', 'check-detail', wording(s)));
+    const foot = el('p', 'step-source');
+    if (s.type === 'tip') {
+      foot.append(el('span', 'badge tip', 'General tip'), document.createTextNode(' Not an official requirement.'));
+    } else if (s.url) {
+      foot.append('Source: ');
+      const a = el('a', '', new URL(s.url).hostname + (s.url.endsWith('.pdf') ? ' (flowchart PDF)' : ''));
+      a.href = s.url;
+      foot.append(a);
+    }
+    step.append(foot);
+    li.append(step);
+    ul.append(li);
+  });
+  return ul;
+}
+
+// General tips are cut to one sentence. Official steps keep every word, because the
+// second sentence is often the one that matters ("apply before reaching 90 credit hours").
+function wording(s) {
+  const first = s.type === 'tip' && !/application/.test(s.text) && /^.+?[.!?](?=\s+[A-Z])/.exec(s.text);
+  return first ? first[0] : s.text;
 }
 
 
@@ -153,8 +155,6 @@ function stepList(steps) {
    --------------------------------------------------------- */
 
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
-
-$('showTips').addEventListener('change', render);
 
 Promise.all([
   getJSON(DataFiles.careerTimeline),

@@ -92,13 +92,11 @@
           <div id="planned"></div>
         </section>
 
-        <section class="card" aria-labelledby="key-heading">
-          <h2 id="key-heading">What the labels mean</h2>
-          <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
-          <!-- Closed on phones, open on laptops (set in transfer.js) -->
-          <details class="settings-fold" id="key-fold">
-          <summary class="details-summary">Show all 7 labels</summary>
-          <ul class="key">
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
+            <p>This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask. What the labels mean:</p>
+            <ul class="key">
             <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
             <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
             <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
@@ -107,20 +105,16 @@
             <li><span class="badge status-maybe">Not covered yet</span> None of your classes counts for this prerequisite yet.</li>
             <li><span class="badge status-take">Take at BYU</span> BYU Marriott only accepts this prerequisite from BYU itself, so plan it there.</li>
           </ul>
-          </details>
-        </section>
-
-        <section class="card" aria-labelledby="about-heading">
-          <h2 id="about-heading">About this check</h2>
           <ul>
-            <li>BYU's transfer records are for planning and can change. BYU makes the final decision when it evaluates your transcript.</li>
-            <li>Whether an elective-credit class can fill a <strong>major</strong> requirement is decided by the BYU major advisement center.</li>
-            <li>Not evaluated yet? <a href="https://commtech.byu.edu/noauth/transferEquivalency/request/request.php">Request a BYU transfer evaluation</a>. BYU says it responds within three business days.</li>
-          </ul>
-          <p class="sources">Sources (retrieved <span id="retrieved"></span>):
-            <a href="https://commtech.byu.edu/noauth/transferEquivalency/">BYU Transfer Equivalency Search</a>,
-            <a href="https://marriott.byu.edu/advisement/applying/prerequisites/">BYU Marriott prerequisites</a>,
-            <a href="https://marriott.byu.edu/advisement/applying/application-information/">BYU Marriott application information</a>.</p>
+              <li>BYU's transfer records are for planning and can change. BYU makes the final decision when it evaluates your transcript.</li>
+              <li>Whether an elective-credit class can fill a <strong>major</strong> requirement is decided by the BYU major advisement center.</li>
+              <li>Not evaluated yet? <a href="https://commtech.byu.edu/noauth/transferEquivalency/request/request.php">Request a BYU transfer evaluation</a>. BYU says it responds within three business days.</li>
+            </ul>
+            <p class="sources">Sources (retrieved <span id="retrieved"></span>):
+              <a href="https://commtech.byu.edu/noauth/transferEquivalency/">BYU Transfer Equivalency Search</a>,
+              <a href="https://marriott.byu.edu/advisement/applying/prerequisites/">BYU Marriott prerequisites</a>,
+              <a href="https://marriott.byu.edu/advisement/applying/application-information/">BYU Marriott application information</a>.</p>
+          </details>
         </section>
       </div>
     </div>

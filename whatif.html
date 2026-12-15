@@ -63,37 +63,42 @@
         <section class="card" aria-labelledby="compare-heading">
           <h2 id="compare-heading">2. Compare</h2>
           <p class="hint" id="changes-summary"></p>
-          <div class="table-wrap">
-            <table class="compare">
-              <thead>
-                <tr><th scope="col">What</th><th scope="col">Now</th><th scope="col">What if</th></tr>
-              </thead>
-              <tbody id="compare-rows"></tbody>
-            </table>
-          </div>
-          <p class="cost-summary" id="cost-summary"></p>
-          <p class="hint">Highlighted rows are different. Dates, credits and costs are estimates from the same rules and official figures as the other pages. Change your tuition rate, where you live or expected salary on the <a href="planner.html">Semester Planner</a>.</p>
-
-          <details class="whatif-plan">
-            <summary>See the what-if semester plan</summary>
-            <div id="whatif-plan"></div>
-          </details>
-
-          <div class="actions">
-            <button type="button" class="btn btn-primary" id="use-plan">Use this plan</button>
-            <button type="button" class="btn btn-secondary" id="start-over">Start over</button>
+          <!-- Hidden until something is tried -->
+          <div id="results" hidden>
+            <div class="table-wrap">
+              <table class="compare">
+                <thead>
+                  <tr><th scope="col">What</th><th scope="col">Now</th><th scope="col">What if</th></tr>
+                </thead>
+                <tbody id="compare-rows"></tbody>
+              </table>
+            </div>
+            <p class="cost-summary" id="cost-summary"></p>
+            <p class="hint">Dates, credits and costs are estimates from the same rules and official figures as the other pages. Change your tuition rate, where you live or expected salary on the <a href="planner.html">Semester Planner</a>.</p>
+  
+            <details class="whatif-plan">
+              <summary class="details-summary">See the what-if semester plan</summary>
+              <div id="whatif-plan"></div>
+            </details>
+  
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="use-plan">Use this plan</button>
+              <button type="button" class="btn btn-secondary" id="start-over">Start over</button>
+            </div>
           </div>
           <p class="copy-status" id="use-status" role="status" aria-live="polite"></p>
         </section>
 
-        <section class="card" aria-labelledby="about-heading">
-          <h2 id="about-heading">About What If</h2>
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
           <ul>
-            <li>"Use this plan" changes your Goals Profile and planner settings. Every other page then uses it.</li>
-            <li>Minors aren't included yet.</li>
-            <li>Costs cover BYU–Hawaii semesters only (tuition, food, housing and other costs from official 2026–27 figures), not class fees, loan fees or scholarships.</li>
-            <li>Before you change your major or transfer date for real, talk with your BYU–Hawaii academic advisor.</li>
-          </ul>
+              <li>"Use this plan" changes your Goals Profile and planner settings. Every other page then uses it.</li>
+              <li>Minors aren't included yet.</li>
+              <li>Costs cover BYU–Hawaii semesters only (tuition, food, housing and other costs from official 2026–27 figures), not class fees, loan fees or scholarships.</li>
+              <li>Before you change your major or transfer date for real, talk with your BYU–Hawaii academic advisor.</li>
+            </ul>
+          </details>
         </section>
       </div>
     </div>

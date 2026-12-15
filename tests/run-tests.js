@@ -218,8 +218,8 @@ async function testMyPath(browser, base) {
     }));
   await test('résumé: one line is a complete entry, a job needs where, and undo removes it', () =>
     on('2027-04-06', ALEX_STAYS, async (page) => {
-      await tap(page, 'Looks right');
-      expect((await saved(page)).radarDone['plan-S-2027'] === '2027-04-06', '"Looks right" was not saved');
+      await tap(page, 'I\'ve checked these');
+      expect((await saved(page)).radarDone['plan-S-2027'] === '2027-04-06', '"I\'ve checked these" was not saved');
       await page.fill('[name=what]', 'Math tutor');
       await tap(page, 'Add');
       expect((await page.textContent('.step.open .error')).includes('where'), 'a job without a place was accepted');
@@ -280,7 +280,7 @@ async function testMyPath(browser, base) {
   });
   await test('the warning: "I\'ve asked" is remembered and can be undone; staying students get their own', async () => {
     await on('2027-04-06', ALEX_MOVES, async (page) => {
-      expect((await page.textContent('#warn')).includes('BYU hasn\'t checked 4 classes'), 'the warning is missing');
+      expect((await page.textContent('#warn')).includes('BYU hasn\'t checked 4 earlier classes'), 'the warning is missing');
       await page.click('#warn button');
       await page.locator('#sheet').getByRole('button', { name: 'I\'ve asked' }).click();
       expect(Object.keys((await saved(page)).byuAsked).length === 4, '"I\'ve asked" was not saved');
@@ -328,7 +328,7 @@ async function testMyPath(browser, base) {
       expect(await page.evaluate(() => localStorage.getItem('advisorProfile')) === '{"name":"Al', 'the damaged plan was overwritten');
     }, { saved: '{"name":"Al' });
     await on('2027-04-06', ALEX_STAYS, async (page) => {
-      await tap(page, 'Looks right');
+      await tap(page, 'I\'ve checked these');
       await tap(page, 'Nothing to add');
       await tap(page, 'I\'ve met them');
       expect((await page.textContent('#headline')) === 'You\'re done this week' && (await page.locator('.step.done').count()) === 3, 'three finished steps should finish the week');
@@ -476,7 +476,7 @@ async function main() {
         expect((await page.textContent('#summary-remaining-label')).trim() === 'Classes left', 'planner still plans for a transfer');
         await checkPage(page, base + 'career.html');
         expect(!(await page.textContent('#alerts')).includes('first semester at BYU'), 'career page still asks for a semester at BYU');
-        expect((await page.textContent('#summary-deadline')).trim() === 'Not needed', 'career page still shows a BYU deadline');
+        expect(!(await page.textContent('#timeline')).includes('BYU Marriott application'), 'career page still shows a BYU deadline');
         await checkPage(page, base + 'ask.html');
         expect((await page.inputValue('#preview')).includes('stay at BYU–Hawaii'), 'the AI text does not say the student is staying');
         expect(!(await page.inputValue('#preview')).includes('BYU program I'), 'the AI text still names a BYU program');
@@ -493,7 +493,7 @@ async function main() {
         await page.reload();
         expect(await page.isChecked('#path-unsure'), '"Not sure yet" was not remembered');
         await checkPage(page, base + 'career.html');
-        expect((await page.textContent('#summary-deadline')).trim() === 'Only if you transfer', 'career page shows a BYU deadline');
+        expect(!(await page.textContent('#timeline')).includes('BYU Marriott application'), 'career page shows a BYU deadline');
         expect(!(await page.textContent('#alerts')).includes('BYU'), 'career page asks for a semester at BYU');
         await checkPage(page, base + 'ask.html');
         expect((await page.inputValue('#preview')).includes('haven\'t decided yet'), 'the AI text does not say the student is undecided');
@@ -538,30 +538,115 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
-    console.log('\nThe next step on every page');
-    for (const [label, profile, skipTransfer] of [['transferring', sample, false],
-      ['staying', { ...sample, transferSchool: '', transferTerm: '' }, true]]) {
-      await test(`every page leads to a real next page (${label})`, async () => {
+    console.log('\nEvery page leads back to My Path');
+    await test('the link at the end goes to My Path, or to choosing a major first', async () => {
+      for (const [profile, text, href] of [[sample, 'Back to My Path', MY_PATH], [null, 'Choose your major first', 'profile.html']]) {
         const page = await newPage(browser, base, 'phone', profile);
         try {
-          const next = {};
           for (const file of PAGES) {
             await checkPage(page, base + file);
-            expect(await page.isVisible('#next-page'), `${file} has no next step`);
-            next[file] = await page.getAttribute('#next-page', 'href');
-            expect(PAGES.includes(next[file]) && next[file] !== file, `${file} leads to ${next[file]}`);
+            const asks = !profile && (file === 'profile.html' || await page.isVisible('#setup-needed'));   // already asks for a major
+            expect(await page.isVisible('#next-page') === !asks, `${file}: the link is ${asks ? 'repeated' : 'missing'}`);
+            if (!asks) expect((await page.textContent('#next-page')).trim() === text && await page.getAttribute('#next-page', 'href') === href, `${file} leads to ${await page.getAttribute('#next-page', 'href')}`);
           }
-          // Following the links from the Goals Profile visits each page once and comes back.
-          const path = ['profile.html'];
-          while (next[path[path.length - 1]] !== 'profile.html') {
-            path.push(next[path[path.length - 1]]);
-            expect(path.length <= PAGES.length, `the links go in circles: ${path.join(' > ')}`);
-          }
-          expect(path.includes('transfer.html') !== skipTransfer, `wrong path: ${path.join(' > ')}`);
-          expect(path.length === (skipTransfer ? 7 : 8), `wrong path: ${path.join(' > ')}`);
         } finally { await page.context().close(); }
-      });
-    }
+      }
+    });
+    await test('one menu on every page: it marks the page you are on, and More lists every page', async () => {
+      for (const [path, shown, hidden] of [['transfer', '#nav-transfer', '#nav-whatif'], ['stay', '#nav-whatif', '#nav-transfer']]) {
+        const page = await newPage(browser, base, 'phone', { ...sample, path });
+        try {
+          for (const file of [MY_PATH, ...PAGES]) {
+            await checkPage(page, base + file);
+            const marked = await page.evaluate(() => [...document.querySelectorAll('.dock [aria-current]')].filter((e) => e.offsetParent).map((e) => e.getAttribute('href') || 'more'));
+            expect(marked.length === 1 && (marked[0] === file || marked[0] === 'more'), `${file} marks ${marked.join(', ') || 'nothing'}`);
+            if (file !== 'transfer.html' && file !== 'whatif.html') expect(await page.isVisible(shown) && !(await page.isVisible(hidden)), `${file}: wrong menu for ${path}`);
+            await page.click('.dock [data-dialog="more"]');
+            const links = await page.$$eval('#more a', (a) => a.map((x) => x.getAttribute('href')));
+            expect(PAGES.every((f) => f === 'import.html' || links.includes(f)), `${file}: More is missing a page`);
+            await page.keyboard.press('Escape');
+            expect(!(await page.isVisible('#more')), `${file}: More did not close`);
+          }
+        } finally { await page.context().close(); }
+      }
+    });
+
+    console.log('\nEach page shows the useful part first');
+    await test('every page fits from 320 to 1440 wide', async () => {
+      for (const width of [320, 768, 960, 1440]) {
+        const page = await newPage(browser, base, { width, height: 800 }, ALEX_MOVES);
+        try { for (const file of PAGES) await checkPage(page, base + file); } finally { await page.context().close(); }
+      }
+    });
+    await test('planner, career and transfer: one thing open, and nothing important is dropped', async () => {
+      const page = await newPage(browser, base, 'phone', ALEX_MOVES);
+      try {
+        await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+        await checkPage(page, base + 'planner.html');
+        expect(await page.locator('#plan > details[open]').count() === 1, 'only the first semester should be open');
+        expect(await page.evaluate(() => document.querySelector('#plan').children[1].textContent.startsWith('Not in this plan yet: your two minors or certificates, and electives')), 'what the plan leaves out is not right under the first semester');
+        await checkPage(page, base + 'career.html');
+        const steps = page.locator('#timeline > details').first().locator('.step-item > details');
+        expect(await steps.evaluateAll((d) => d.filter((x) => x.open && x.offsetParent).length) === 1, 'one step should be open under the first date');
+        await steps.nth(1).locator('summary').click();
+        expect(await steps.nth(1).evaluate((d) => d.open) && !(await steps.nth(0).evaluate((d) => d.open)), 'opening a step should close the other');
+        const text = await page.textContent('#timeline');
+        expect(text.includes('Apply before reaching 90 credit hours'), 'the 90-credit warning is gone');
+        expect(!/Not set yet/.test(await page.textContent('main')), '"Not set yet" is still on the page');
+        await checkPage(page, base + 'transfer.html');
+        expect(await page.locator('.next-steps details[open]').count() === 0, 'the explanations should start folded');
+        expect(await page.locator('.next-steps').getByText('Request a BYU evaluation').isVisible(), 'the evaluation button is hidden');
+        const [steps1, counts] = await page.evaluate(() => ['#next-steps', '#summary'].map((q) => document.querySelector(q).getBoundingClientRect().top));
+        expect(steps1 < counts, 'the next steps should come before the counts');
+        expect((await page.textContent('.key')).includes('BYU Marriott only accepts this prerequisite from BYU itself'), 'the label meanings are gone');
+      } finally { await page.context().close(); }
+    });
+    await test('What If shows only what a change affects', async () => {
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        await checkPage(page, base + 'whatif.html');
+        expect(!(await page.isVisible('#results')), 'results show before anything is tried');
+        await page.selectOption('#wi-major', 'Business Management');
+        await page.selectOption('#wi-concentration', 'Finance');
+        expect(await page.isVisible('#results'), 'trying a change shows nothing');
+        const rows = await page.$$eval('#compare-rows tr', (all) => all.map((r) => [...r.children].map((c) => c.textContent)));
+        expect(rows.length && rows.every((r) => r.length === 1 || r[1] !== r[2] || r[2].includes('⚠')), `an unchanged row shows: ${JSON.stringify(rows)}`);
+        await page.click('#use-plan');
+        expect(await page.isVisible('#use-status'), 'saving is not confirmed');
+      } finally { await page.context().close(); }
+    });
+    await test('Résumé check-in: a button opens its short form, and one line is saved', async () => {
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        await checkPage(page, base + 'resume.html');
+        const card = page.locator('#checkin-body');
+        expect(await card.locator('.kinds .btn').allTextContents().then((t) => t.join()) === 'Job,Club,Service,Skill', 'the four buttons are missing');
+        expect(!(await card.locator('input').count()), 'a form is open before a button is tapped');
+        await card.getByRole('button', { name: 'Job' }).click();
+        await card.locator('input').first().fill('Math tutor');
+        await card.getByRole('button', { name: 'Add', exact: true }).click();
+        expect((await card.locator('.error').textContent()).includes('where'), 'a job without a place was accepted');
+        await card.locator('input').nth(1).fill('Reading Center');
+        await card.getByRole('button', { name: 'Add', exact: true }).click();
+        const r = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')).resume);
+        expect(r.entries.length === 1 && r.entries[0].org === 'Reading Center' && r.entries[0].section === 'experience' && Object.values(r.checkIns)[0] === 'added', `wrong entry: ${JSON.stringify(r)}`);
+        expect((await page.textContent('#resume-preview')).includes('Math tutor'), 'it is not on the résumé');
+      } finally { await page.context().close(); }
+    });
+    await test('Goals Profile: a career goal is one tap, and the saved school stays', async () => {
+      const page = await newPage(browser, base, 'phone', { ...sample, careerGoal: '', currentSchool: 'BYU–Hawaii' });
+      try {
+        await checkPage(page, base + 'profile.html');
+        expect(!(await page.isVisible('#sample-try')), 'a returning student is offered the sample student');
+        const idea = page.locator('#goal-picks button').first();
+        await idea.click();
+        const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
+        expect((await stored()).careerGoal === await idea.textContent() && (await stored()).currentSchool === 'BYU–Hawaii', 'the goal was not saved, or the school was lost');
+        await page.fill('#careerGoal', 'Beekeeper');
+        expect((await stored()).careerGoal === 'Beekeeper', 'a typed goal was not saved');
+      } finally { await page.context().close(); }
+    });
+
     await test('choosing a major for the first time shows what to do next, once', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
@@ -571,7 +656,7 @@ async function main() {
         expect(!(await page.isVisible('#goals-saved')), 'message shows before a concentration is chosen');
         await page.selectOption('#concentration', 'Finance');
         expect(await page.isVisible('#goals-saved'), 'the saved message did not show');
-        expect(await page.getAttribute('#next-page', 'href') === 'planner.html', 'the next page should be the planner');
+        expect(await page.getAttribute('#next-page', 'href') === MY_PATH, 'the link at the end should lead to My Path');
         await page.reload();
         expect(!(await page.isVisible('#goals-saved')), 'the saved message came back after reloading');
       } finally { await page.context().close(); }

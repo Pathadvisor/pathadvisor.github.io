@@ -165,6 +165,7 @@ dialog::backdrop { background: rgb(20 6 14 / .7); }
 /* ---- 6. Cards, stacks and numbers ---- */
 .card { padding: 18px 18px 18px 20px; background: var(--up); border-radius: var(--radius); box-shadow: var(--shine), var(--lift); }
 .card > :last-child, .card > :last-child > :last-child { margin-bottom: 0; }
+.card :where(ul, ol) { padding-left: 20px; }
 /* "How this works": plain text, no panel */
 .card.quiet { padding: 0 4px; color: var(--soft); background: none; box-shadow: none; }
 .quiet ul { margin: 4px 0 12px; padding-left: 18px; }
@@ -304,6 +305,7 @@ input[type="file"]::file-selector-button { min-height: 36px; margin-right: 12px;
 /* ---- 9. Badges and tags ---- */
 /* Badges: counts / maybe / doesn't count. Each shows a word, never color alone. */
 .badge, .tag { display: inline-block; flex: none; padding: 3px 10px; font-size: .875rem; font-weight: 800; line-height: 1.4; white-space: nowrap; border-radius: 10px; }
+.check-top > .tag { margin-left: 0; }
 .tag { margin-left: 6px; font-size: .8125rem; background: var(--tip); }
 .status-counts, .status-maybe, .status-no, .tag-warn { color: var(--dark); }
 .status-counts { background: var(--counts); }
@@ -341,7 +343,8 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .save-status.is-saved::before { content: "✓ " / ""; color: #0E4A2B; }
 .save-status.is-error { color: #7A1A12; }
 .save-status.is-gone { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
-.copy-status { min-height: 1.5em; margin: 10px 0 0; font-weight: 800; }
+.copy-status { margin: 10px 0 0; font-weight: 800; }
+.copy-status:empty { margin: 0; }
 
 .next-page { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; margin-top: 8px; padding: 12px 20px; text-decoration: none; border-radius: 22px; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .next-page strong { font-weight: 800; }
@@ -385,6 +388,12 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .class-form { padding-top: 16px; }
 .class-list:not(:empty) + .class-form { border-top: var(--line); }
 .import-link { margin: 0 0 18px; }
+/* "13 of 120 credits finished" */
+.credits-done { margin: 0 0 12px; font-weight: 700; color: var(--soft); }
+.credits-done strong { margin-right: 4px; font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: var(--mint); }
+/* Buttons you pick one of */
+.goal-picks, .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.btn[aria-pressed="true"] { color: var(--btn-text); background: var(--btn); }
 .goals-saved { margin: 4px 0 0; padding: 12px 14px; background: var(--box); border-radius: var(--radius-sm); }
 .backup-status { margin: 14px 0 0; font-weight: 800; overflow-wrap: anywhere; }
 .backup-status:empty { display: none; }
@@ -395,6 +404,8 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .semester-head { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
 .semester-credits { font-size: .9375rem; font-weight: 700; white-space: nowrap; }
 .semester.is-late:not([open]) { box-shadow: inset 0 0 0 1.5px var(--butter); }
+.not-in-plan { margin: 10px 4px 12px; }
+.stack > .card:last-of-type + .not-in-plan { margin-bottom: 0; }
 .semester-cost { margin: 2px 0 4px; font-size: .9375rem; font-weight: 600; color: var(--soft); }
 .course { display: flex; justify-content: space-between; gap: 12px; }
 .course > div { min-width: 0; overflow-wrap: anywhere; }
@@ -416,9 +427,12 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .key li { margin-bottom: 12px; }
 .key .badge { margin-right: 6px; }
 .next-steps { margin: 12px 0 0; padding-left: 24px; }
-.next-steps > li { margin-bottom: 14px; padding-left: 4px; }
-.next-steps > li::marker { font-weight: 900; }
-.next-step-action { margin-top: 10px; }
+.next-steps > li { margin-bottom: 4px; padding-left: 4px; }
+/* A step or a date's step: the title opens the why */
+.next-steps summary, .step-item summary { min-height: 44px; }
+.next-steps summary::before, .step-item summary::before { order: 2; margin-left: auto; }
+.step-item { padding: 2px 0; }
+.next-step-action { margin: 4px 0 10px; }
 .choice-names { margin: 4px 0 8px; padding-left: 20px; font-weight: 600; color: var(--soft); }
 .choice-names li { margin: 7px 0; }
 @media (max-width: 480px) {
@@ -456,6 +470,9 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .whatif-semesters li { margin-bottom: 6px; }
 
 /* Résumé: the sheet itself stays white paper, the way it prints */
+.short-form { display: grid; gap: 10px; }
+.short-form .error { margin: 0; }
+.short-form .btn { justify-self: start; }
 .guide-list { margin: 0; padding-left: 20px; }
 .guide-list li { margin-bottom: 8px; }
 .resume-sheet { color-scheme: light; --soft: #000; margin-top: 16px; padding: 24px 20px; color: #000; background: #fff; border-radius: 8px; font: 400 .9375rem/1.35 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
@@ -751,6 +768,8 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   .mp .in > p { line-height: 1.35; }
   .mp .in .acts { margin-top: 10px; }
   .mp .in .b { min-height: 46px; }
+  .mp .in .acts.two { flex-wrap: wrap; gap: 8px; }
+  .mp .in .acts.two .b { flex: 1 1 auto; padding-inline: 8px; font-size: .9375rem; }   /* both fit on one line from 360 wide */
   .mp .codes { margin-top: 8px; }
   .mp .gs { margin: 8px 0 10px; }
   .mp .foot { margin-top: 0; }

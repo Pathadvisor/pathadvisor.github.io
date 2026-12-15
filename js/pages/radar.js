@@ -168,11 +168,6 @@ Promise.all([
     const program = AdvisorProfile.byuProgram(profile);
     $('radar-for').textContent = `For ${profile.major}${profile.concentration ? ` (${profile.concentration})` : ''}` +
       (profile.transferTerm ? `, applying to BYU ${program}` : '') + '.';
-    $('weekly').append(...radarData.weekly.map((w) => {
-      const li = el('li');
-      li.append(el('span', 'tag tag-tip', 'Tip'), document.createTextNode(' ' + w.text));
-      return li;
-    }));
     $('download-ics').addEventListener('click', downloadCalendar);
     $('radar').hidden = false;
     render();

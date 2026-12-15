@@ -108,7 +108,7 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
   // The "Try with a sample student" box (Goals Profile only)
   const tryBox = document.getElementById('sample-try');
   if (tryBox) {
-    tryBox.hidden = sampleActive();
+    tryBox.hidden = sampleActive() || hasOwnProfile();   // only for new visitors
     document.getElementById('sample-load').addEventListener('click', loadSample);
   }
   // Save and restore are for the student's own plan, so they wait until the sample is cleared.

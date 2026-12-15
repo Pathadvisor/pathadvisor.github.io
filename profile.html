@@ -26,21 +26,11 @@
 
   <main id="main" class="container">
 
-    <!-- Summary: updated by app.js -->
-    <section class="summary" id="summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
-      <div class="stat">
-        <span class="stat-number" id="summary-credits">0</span>
-        <span class="stat-label">Credits completed</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number" id="summary-classes">0</span>
-        <span class="stat-label">Classes entered</span>
-      </div>
-    </section>
-
     <div class="cols">
       <div class="col">
+        <!-- Updated by app.js -->
+        <p class="credits-done" id="summary"><strong id="summary-credits">0</strong> of 120 credits finished</p>
+
         <!-- Friend testing: load a made-up student to look around (testing.js) -->
         <section class="sample-try" id="sample-try" aria-label="Try the app with a sample student">
           <button type="button" class="btn btn-secondary" id="sample-load">Try with a sample student</button>
@@ -68,11 +58,6 @@
             <div class="field">
               <label for="name">Name</label>
               <input id="name" name="name" type="text" autocomplete="name">
-            </div>
-
-            <div class="field">
-              <label for="currentSchool">Current school</label>
-              <input id="currentSchool" name="currentSchool" type="text">
             </div>
 
             <div class="field">
@@ -116,7 +101,8 @@
               <label for="careerGoal">Career goal</label>
               <input id="careerGoal" name="careerGoal" type="text" maxlength="120"
                      aria-describedby="careerGoal-hint">
-              <p class="hint" id="careerGoal-hint">For example: Audit at a Big 4 firm</p>
+              <div class="goal-picks" id="goal-picks" role="group" aria-label="Career goal ideas"></div>
+            <p class="hint" id="careerGoal-hint">Tap an idea or type your own. You can leave it blank or change it any time.</p>
             </div>
 
             <fieldset class="field full-width">
@@ -138,7 +124,7 @@
             </fieldset>
           </form>
           <!-- Shown once, when the major is first chosen (app.js) -->
-          <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or <a id="goals-saved-link" href="planner.html">see your semester plan</a>.</p></div>
+          <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or <a id="goals-saved-link" href="index.html">see your next steps on My Path</a>.</p></div>
         </section>
       </div>
       <div class="col">

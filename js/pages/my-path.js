@@ -15,16 +15,6 @@ const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 const GRADES = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E', 'P'];
 const COLORS = ['sky', 'coral', 'pink'];
 
-// What one line on the résumé can be. `section` is from data/shared/resume-guide.json.
-const KINDS = [
-  { id: 'Job', section: 'experience', what: 'Job title, like Math tutor', where: 'Where you worked' },
-  { id: 'Club', section: 'education', what: 'Club and your role' },
-  { id: 'Service', section: 'leadership', what: 'Your role', where: 'Group or organization' },
-  { id: 'Skill', section: 'skills', what: 'Skill, language or award' }
-];
-
-try { sessionStorage.setItem('fromMyPath', '1'); } catch { /* storage blocked */ }   // other pages link back (next-step.js)
-
 let data;              // the official data files
 let profile;
 let path;              // from path-engine.js
@@ -230,7 +220,7 @@ function classesBody(item) {
     h('p', {}, `${item.credits} credits. ${said} Check with your advisor first.`),
     h('ul.codes', {}, item.classes.map((c) => h(`li${c.byu === 'maybe' || c.byu === 'no' ? '.not' : ''}`, { title: c.title },
       c.code + ({ maybe: ' might not', no: ' won\'t' }[c.byu] || '')))),
-    h('div.acts', {}, button('Looks right', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
+    h('div.acts.two', {}, button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
     footLine(item, 'From ', link(atByu ? 'the catalog' : 'the BYU–Hawaii catalog', data.requirements.majors[profile.major].source, 'src'),
       atByu && ' and ', atByu && link('BYU\'s transfer records', data.equivalencies._about.source, 'src'))
   ];
@@ -307,7 +297,7 @@ function saveGrades(item) {
 // --- The résumé: one line is a complete entry
 function resumeBody(item) {
   const line = session.line;
-  const kind = KINDS.find((k) => k.id === line.kind) || KINDS[0];
+  const kind = RESUME_KINDS.find((k) => k.id === line.kind) || RESUME_KINDS[0];
   const added = ((session.undo[item.key] || {}).added || []).map((a) => a.entry);
   const type = (key) => (e) => { line[key] = e.target.value; remember(); };
   const what = h('input', { 'aria-label': kind.what, placeholder: kind.what, autocomplete: 'off', maxlength: 160, oninput: type('what'), name: 'what' });
@@ -328,8 +318,8 @@ function resumeBody(item) {
   };
   return [
     h('p', {}, 'What did you do? One line is enough.'),
-    added.length > 0 && h('ul.lines', {}, added.map((a) => h('li', {}, h('small', {}, KINDS.find((k) => k.section === a.section).id), [a.title, a.org].filter(Boolean).join(', ')))),
-    h('div.chips', { role: 'group', 'aria-label': 'Type' }, KINDS.map((k) => h('button', { type: 'button', 'aria-pressed': String(k === kind),
+    added.length > 0 && h('ul.lines', {}, added.map((a) => h('li', {}, h('small', {}, RESUME_KINDS.find((k) => k.section === a.section).id), [a.title, a.org].filter(Boolean).join(', ')))),
+    h('div.chips', { role: 'group', 'aria-label': 'Type' }, RESUME_KINDS.map((k) => h('button', { type: 'button', 'aria-pressed': String(k === kind),
       onclick: () => { line.kind = k.id; remember(); redrawBody(item); stepEl(item.key).querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } }, k.id))),
     h('form.add', { onsubmit: submit, novalidate: true }, what, where, h(`button.b${added.length ? '' : '.p'}`, { type: 'submit' }, 'Add')),
     error,
@@ -447,7 +437,7 @@ function drawWarning() {
   if (!w) { $('warn').replaceChildren(); return; }
   const n = w.codes && w.codes.length;
   const grade = w.needs && w.needs[0].minGrade;
-  const title = { 'byu-check': `BYU hasn't checked ${n === 1 ? w.codes[0] : `${n} classes`}`,
+  const title = { 'byu-check': `BYU hasn't checked ${n === 1 ? w.codes[0] : `${n} earlier classes`}`,
     'min-grade': w.needs && `Earn a ${grade} to take ${w.course}`, 'byu-waiting': 'Waiting to hear from BYU' }[w.kind];
   $('warn').replaceChildren(h(`button.warn${w.kind === 'byu-waiting' ? '.ok' : ''}`, { type: 'button', onclick: () => openSheet('warn', warningDetails(w, title)) },
     icon('triangle-alert'), h('span', {}, title), icon('chevron-right', 'go')));

@@ -23,6 +23,7 @@ function el(tag, className, text) {
   return e;
 }
 
+const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;   // unique even if added in the same millisecond
 const sectionOf = (id) => guide.sections.find((s) => s.id === id);
 
 
@@ -57,41 +58,83 @@ function finishCheckIn(semester, how) {
   AdvisorProfile.setDone(profile, `checkin-${semester}`, true);
 }
 
+let kind = null;   // the button that's open: Job, Club, Service or Skill
+
 function renderCheckIn() {
   const sem = currentSemester();
   const status = profile.resume.checkIns[sem.key];
   const body = $('checkin-body');
   body.innerHTML = '';
   $('checkin-heading').textContent = `${sem.label} check-in`;
+  body.append(el('p', '', !status ? 'What did you do this semester? Tap one. One line is enough.'
+    : `✓ Done. ${status === 'added' ? 'You added to your résumé' : 'Nothing new'} for ${sem.label}. Next check-in: ${sem.next}.`));
 
-  if (status) {
-    body.append(el('p', '', status === 'added'
-      ? `✓ Done. You added to your résumé for ${sem.label}. Next check-in: ${sem.next}.`
-      : `✓ Done. Nothing new for ${sem.label}. Next check-in: ${sem.next}.`));
-    const again = el('button', 'btn btn-secondary btn-small', 'Add something else');
-    again.type = 'button';
-    again.addEventListener('click', () => $('eSection').focus());
-    body.append(again);
-    return;
-  }
-
-  body.append(el('p', '', 'What did you do this semester? Think about:'));
-  const ul = el('ul');
-  guide.checkInQuestions.forEach((q) => ul.append(el('li', '', q)));
-  body.append(ul);
-  const actions = el('div', 'actions');
-  const add = el('button', 'btn btn-primary', 'Add something');
-  add.type = 'button';
-  add.addEventListener('click', () => { $('entry-form').scrollIntoView({ behavior: 'smooth' }); $('eSection').focus(); });
-  const none = el('button', 'btn btn-secondary', 'Nothing new this semester');
-  none.type = 'button';
-  none.addEventListener('click', () => {
-    finishCheckIn(sem.key, 'none');
-    save();
-    renderCheckIn();
+  const picks = el('div', 'kinds');
+  picks.setAttribute('role', 'group');
+  picks.setAttribute('aria-label', 'What to add');
+  RESUME_KINDS.forEach((k) => {
+    const b = el('button', 'btn btn-secondary', k.id);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(k === kind));
+    b.addEventListener('click', () => {
+      kind = k === kind ? null : k;
+      renderCheckIn();
+      (body.querySelector('input') || body.querySelectorAll('.kinds .btn')[RESUME_KINDS.indexOf(k)]).focus();
+    });
+    picks.append(b);
   });
-  actions.append(add, none);
-  body.append(actions);
+  body.append(picks);
+  if (kind) body.append(shortForm(sem));
+
+  if (!status && !kind) {
+    const none = el('button', 'btn btn-secondary', 'Nothing new this semester');
+    none.type = 'button';
+    none.addEventListener('click', () => {
+      finishCheckIn(sem.key, 'none');
+      save();
+      renderCheckIn();
+    });
+    body.append(none);
+  }
+}
+
+// One line is a complete entry, the same as on My Path. Dates and details can come later.
+function shortForm(sem) {
+  const form = el('form', 'short-form');
+  form.noValidate = true;
+  const box = (label) => {
+    const input = el('input');
+    input.type = 'text';
+    input.placeholder = label;
+    input.maxLength = 160;
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', label);
+    form.append(input);
+    return input;
+  };
+  const what = box(kind.what);
+  const where = kind.where ? box(kind.where) : null;
+  const error = el('p', 'error');
+  error.setAttribute('role', 'alert');
+  const add = el('button', 'btn btn-primary', 'Add');
+  add.type = 'submit';
+  form.append(error, add);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const empty = !what.value.trim() ? what : where && !where.value.trim() ? where : null;
+    if (empty) {
+      error.textContent = empty === what ? 'Type what you did first.' : `Add ${kind.where.toLowerCase()} too, so it's complete.`;
+      empty.focus();
+      return;
+    }
+    profile.resume.entries.push({ id: newId(), section: kind.section, title: what.value.trim(), org: where ? where.value.trim() : '', location: '', start: '', end: '', bullets: [] });
+    finishCheckIn(sem.key, 'added');
+    save('Added to your résumé');
+    kind = null;
+    renderAll();
+    $('checkin-body').querySelector('.kinds .btn').focus();
+  });
+  return form;
 }
 
 
@@ -359,7 +402,7 @@ function setup() {
       Object.assign(profile.resume.entries.find((x) => x.id === editingId), entry);
       save('Changes saved');
     } else {
-      entry.id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;   // unique even if added in the same millisecond
+      entry.id = newId();
       profile.resume.entries.push(entry);
       finishCheckIn(currentSemester().key, 'added');
       save('Added to your résumé');

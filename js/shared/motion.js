@@ -8,7 +8,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const watch = (el, fn) => new MutationObserver(fn).observe(el, { childList: true, characterData: true, subtree: true });
 
-  // ---- 1. Summary numbers count up ----
+  // ---- 1. Summary numbers count to their new value when a change moves them ----
   // Only text made of numbers ("21", "$14,744–$16,948"); words and dates like "Spring 2027" stay as they are.
   const NUMBERS_ONLY = /^[\s$\d.,–+-]*\d[\s$\d.,–+-]*$/;
   const written = new WeakMap(); // the last text this script wrote into each number
@@ -27,7 +27,7 @@
     const start = (i) => (old.length === parts.length && NUMBERS_ONLY.test(from) ? value(old[i]) : 0);
     const began = performance.now();
     const step = (now) => {
-      const t = Math.min(1, (now - began) / 700);
+      const t = Math.min(1, (now - began) / 380);
       const ease = 1 - Math.pow(1 - t, 3);
       const text = t < 1
         ? parts.map((p, i) => (i % 2 ? format(start(i) + (value(p) - start(i)) * ease, p) : p)).join('')
@@ -47,8 +47,7 @@
       if (text === written.get(el)) return; // our own frame
       const from = last;
       last = text;
-      if (!calm.matches && NUMBERS_ONLY.test(text) && text !== from) countUp(el, from, text);
-      celebrateNumber(el, text);
+      if (!calm.matches && NUMBERS_ONLY.test(from) && NUMBERS_ONLY.test(text) && text !== from) countUp(el, from, text);
     });
   });
 
@@ -76,7 +75,7 @@
     });
   });
 
-  // ---- 3. Small celebrations ----
+  // ---- 3. A small celebration, only for something the student just did ----
   const COLORS = ['#A6D3FF', '#FF8A69', '#FFB0D0', '#FFD56B', '#A9E5C0'];
   function burst(anchor) {
     if (calm.matches || !anchor) return;
@@ -97,17 +96,6 @@
         { transform: 'translate(-50%, -50%)', opacity: 1 },
         { transform: `translate(${Math.cos(angle) * reach - 4}px, ${Math.sin(angle) * reach + 30}px) rotate(${Math.round(Math.random() * 360)}deg) scale(.6)`, opacity: 0 },
       ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = () => bit.remove();
-    }
-  }
-
-  // Planner: every class is planned ("Done"). Transfer Check: more classes count than last time.
-  function celebrateNumber(el, text) {
-    if (el.id === 'summary-finish' && text === 'Done') burst(el.closest('.stat'));
-    if (el.id === 'summary-counts' && /^\d+$/.test(text)) {
-      const key = 'advisorSeenCounts'; // separate from the saved profile
-      let seen = NaN;
-      try { seen = parseInt(localStorage.getItem(key), 10); localStorage.setItem(key, text); } catch {}
-      if (Number(text) > (Number.isNaN(seen) ? 0 : seen)) setTimeout(() => burst(el.closest('.stat')), 600);
     }
   }
 
