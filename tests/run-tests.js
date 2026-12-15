@@ -25,10 +25,10 @@ const DataFiles = require('../js/shared/data-paths.js');
 
 const ROOT = path.join(__dirname, '..');
 const SAMPLES = path.join(__dirname, 'import-samples');
-const PAGES = ['index.html', 'import.html', 'planner.html', 'transfer.html', 'career.html', 'ask.html',
+const PAGES = ['profile.html', 'import.html', 'planner.html', 'transfer.html', 'career.html', 'ask.html',
   'whatif.html', 'resume.html', 'gap.html', 'radar.html', 'friends.html'];
 // My Path isn't linked from the other pages yet, so it's checked on its own.
-const MY_PATH = 'my-path.html';
+const MY_PATH = 'index.html';
 const SIZES = { phone: { width: 375, height: 812 }, laptop: { width: 1280, height: 800 } };
 
 // A version 1 profile, as the first version of the app saved it.
@@ -213,7 +213,7 @@ async function testMyPath(browser, base) {
       expect((await titles(page))[0] === 'Add Winter grades', 'undo did not bring the step back');
       for (let i = 0; i < 5; i++) await page.locator(`.gs button[data-grade=\"${'A-'}\"]`).click();
       await tap(page, 'Save my grades');
-      await page.goto(base + 'index.html');
+      await page.goto(base + 'profile.html');
       expect(!(await page.textContent('main')).includes('BUSM 186 · In progress') && (await saved(page)).classesTaken[5].grade === 'A-', 'the grade is not on the Goals Profile');
     }));
   await test('résumé: one line is a complete entry, a job needs where, and undo removes it', () =>
@@ -439,7 +439,7 @@ async function main() {
     await test('version 1 profile loads on the Goals Profile', async () => {
       const page = await newPage(browser, base, 'laptop', OLD_PROFILE);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         expect(await page.inputValue('#name') === 'Old Test Student', 'name was not filled in');
         expect(await page.inputValue('#major') === 'Business Management', 'old "Finance" major was not moved to Business Management');
         expect(await page.inputValue('#concentration') === 'Finance', 'Finance concentration was not set');
@@ -458,7 +458,7 @@ async function main() {
     await test('staying clears the transfer plan everywhere, and switching back restores it', async () => {
       const page = await newPage(browser, base, 'phone', sample);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
         expect(await page.isChecked('#path-transfer'), 'transfer should be chosen for a transferring student');
         await page.check('#path-stay');
@@ -485,7 +485,7 @@ async function main() {
     await test('new students have nothing chosen, and "not sure yet" sees no transfer dates', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         expect(await page.locator('input[name="path"]:checked').count() === 0, 'an answer is chosen for new students');
         expect(!(await page.isVisible('#transferTerm')), 'first semester at BYU shows before the student chooses to transfer');
         await page.selectOption('#major', 'Accounting');
@@ -509,7 +509,7 @@ async function main() {
     await test('a plan that never answered is asked once, and keeps everything', async () => {
       const page = await newPage(browser, base, 'phone', { ...sample, transferTerm: '' });
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         expect(await page.locator('input[name="path"]:checked').count() === 0, 'an answer was guessed');
         await page.check('#path-transfer');
         const p = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
@@ -519,7 +519,7 @@ async function main() {
     await test('a saved profile with another transfer school is not changed', async () => {
       const page = await newPage(browser, base, 'phone', { ...sample, transferSchool: 'Another school' });
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         await page.fill('#name', 'New Name');
         const p = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
         expect(p.name === 'New Name' && p.transferSchool === 'Another school', 'the saved transfer school was changed');
@@ -528,7 +528,7 @@ async function main() {
     await test('the welcome card shows only until something is filled in', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         expect(await page.isVisible('#welcome'), 'first-time visitors do not see the welcome card');
         expect(!(await page.isVisible('#summary')), 'first-time visitors still see two zeros');
         await page.fill('#name', 'Test Student');
@@ -552,8 +552,8 @@ async function main() {
             expect(PAGES.includes(next[file]) && next[file] !== file, `${file} leads to ${next[file]}`);
           }
           // Following the links from the Goals Profile visits each page once and comes back.
-          const path = ['index.html'];
-          while (next[path[path.length - 1]] !== 'index.html') {
+          const path = ['profile.html'];
+          while (next[path[path.length - 1]] !== 'profile.html') {
             path.push(next[path[path.length - 1]]);
             expect(path.length <= PAGES.length, `the links go in circles: ${path.join(' > ')}`);
           }
@@ -565,7 +565,7 @@ async function main() {
     await test('choosing a major for the first time shows what to do next, once', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         expect(!(await page.isVisible('#goals-saved')) && !(await page.isVisible('#next-page')), 'next step shows before there is a major');
         await page.selectOption('#major', 'Business Management');
         expect(!(await page.isVisible('#goals-saved')), 'message shows before a concentration is chosen');
@@ -581,7 +581,7 @@ async function main() {
       const page = await newPage(browser, base, 'phone', null);
       try {
         await checkPage(page, base + MY_PATH);
-        await Promise.all([page.waitForURL('**/index.html*'), page.click('#welcome .b.p')]);
+        await Promise.all([page.waitForURL('**/profile.html*'), page.click('#welcome .b.p')]);
         await page.selectOption('#major', 'Accounting');
         expect(await page.getAttribute('#goals-saved-link', 'href') === MY_PATH, 'the saved message does not lead back');
         expect(await page.getAttribute('#next-page', 'href') === MY_PATH, 'the link at the end does not lead back');
@@ -653,7 +653,51 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
-    console.log('\nMy Path, the one-screen home (my-path.html)');
+    console.log('\nOld links and saved plans (My Path became the home page in December 2026)');
+    await test('old links to the Goals Profile and My Path still lead there', async () => {
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        for (const part of ['goals-heading', 'classes-heading', 'backup']) {
+          await page.goto('about:blank');
+          await page.goto(base + 'index.html#' + part);
+          await page.waitForURL('**/profile.html#' + part);
+          expect(await page.locator('#' + part).count() === 1, `#${part} is not on the Goals Profile`);
+        }
+        await page.goto(base + 'my-path.html');
+        await page.waitForURL('**/index.html');
+        await page.locator('#deck .step').first().waitFor();
+        // The installed app and the plain address both open My Path.
+        const start = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')).start_url;
+        for (const address of [start, './']) {
+          await page.goto(new URL(address, base).href);
+          await page.locator('#deck .step').first().waitFor();
+        }
+      } finally { await page.context().close(); }
+    });
+    await test('a share link made before the change still opens', async () => {
+      // Copied from the live site on December 15, 2026 (a made-up student). Don't update this link.
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        await checkPage(page, base + 'friends.html#plan=eyJ2IjoxLCJuIjoiQWxleCIsIm0iOiJCdXNpbmVzcyBNYW5hZ2VtZW50IiwiYyI6IkZpbmFuY2UiLCJkIjoiMjAyNi0xMi0xNSIsInMiOltbIlctMjAyNyIsWyJSRUwgMjUwIiwiQlVTTSAzMDEiLCJCVVNNIDMyMCIsIkJVU00gMzEwIiwiQlVTTSAzNjEiXV0sWyJTLTIwMjciLFsiUkVMIDI3NSIsIkJVU00gMzA0IiwiRUNPTiAyMDEiLCJCVVNNIDM0MiJdXSxbIkYtMjAyNyIsWyJGSU4gMzYwIiwiQlVTTSA0OTkiLCJFQ09OIDM1MyJdXSxbIlctMjAyOCIsWyJFTkdMIDMxNSIsIkZJTiAzNzAiLCJGSU4gNDMyIl1dXX0');
+        expect(/Alex.*shared a plan with \d+ BYU–Hawaii classes/.test(await page.textContent('#incoming-text')), `the link says: ${await page.textContent('#incoming-text')}`);
+        await page.click('#incoming-add');
+        expect((await page.textContent('#friends')).includes('Alex'), 'the friend was not added');
+      } finally { await page.context().close(); }
+    });
+    await test('a plan saved before the change opens unchanged on every page', async () => {
+      // Exactly what the app saved in December 2026. Don't update this when the app changes.
+      const old = { version: 2, name: 'Old Plan', currentSchool: 'BYU–Hawaii', major: 'Accounting', concentration: '', path: 'transfer', transferSchool: 'BYU Provo', transferTerm: 'F-2028',
+        careerGoal: 'Auditor', graduation: { month: '4', year: '2030' }, classesTaken: [{ id: 'a', code: 'ACCT 200', name: 'Principles of Accounting I', credits: 3, grade: 'A', semester: 'Fall 2026' }],
+        plannerSettings: { creditsPerSemester: 14, terms: { F: true, W: true, S: false }, mathPlacement: true, choices: {} } };
+      const page = await newPage(browser, base, 'phone', old);
+      try {
+        for (const file of [MY_PATH, ...PAGES]) await checkPage(page, base + file);
+        const now = await page.evaluate(() => JSON.parse(JSON.stringify(AdvisorProfile.load())));
+        for (const key of Object.keys(old)) expect(JSON.stringify(now[key]) === JSON.stringify(old[key]), `${key} changed: ${JSON.stringify(now[key])}`);
+      } finally { await page.context().close(); }
+    });
+
+    console.log('\nMy Path, the one-screen home (index.html)');
     await testMyPath(browser, base);
 
     console.log('\nBack up my plan');
@@ -669,10 +713,10 @@ async function main() {
       const from = await newPage(browser, base, 'laptop', full);
       const to = await newPage(browser, base, 'phone', null);
       try {
-        await checkPage(from, base + 'index.html');
+        await checkPage(from, base + 'profile.html');
         const [download] = await Promise.all([from.waitForEvent('download'), from.click('#backup-save')]);
         const file = { name: 'plan.json', mimeType: 'application/json', buffer: fs.readFileSync(await download.path()) };
-        await checkPage(to, base + 'index.html');
+        await checkPage(to, base + 'profile.html');
         await Promise.all([to.waitForEvent('load'), to.setInputFiles('#backup-file', file)]);
         expect((await to.textContent('#backup-status')).includes('restored'), 'it did not say the plan was restored');
         expect(await to.inputValue('#name') === 'Backup Student', 'the name is not on the page');
@@ -689,7 +733,7 @@ async function main() {
     await test('wrong or damaged files never harm the plan that is there', async () => {
       const page = await newPage(browser, base, 'phone', sample);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         const saved = () => page.evaluate(() => localStorage.getItem('advisorProfile'));
         const before = await saved();
         const give = (text) => page.setInputFiles('#backup-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) });
@@ -720,7 +764,7 @@ async function main() {
     await test('add, edit and remove a class', async () => {
       const page = await newPage(browser, base, 'phone', null);
       try {
-        await checkPage(page, base + 'index.html');
+        await checkPage(page, base + 'profile.html');
         const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile') || '{"classesTaken":[]}').classesTaken);
 
         // Add
@@ -801,7 +845,7 @@ async function main() {
           expect(saved.length > 0 && saved.length <= checked, `saved ${saved.length} classes, ${checked} were checked`);
 
           // The classes show up on the Goals Profile.
-          await page.goto(base + 'index.html');
+          await page.goto(base + 'profile.html');
           expect(await page.locator('#class-list li').count() === saved.length, 'imported classes are not on the Goals Profile');
           expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
         } finally { await page.context().close(); }

@@ -42,7 +42,7 @@ const goalsWereReady = goalsReady();
 // Students who came from My Path go back there (next-step.js does the same at the end of the page).
 try {
   if (sessionStorage.getItem('fromMyPath')) {
-    $('goals-saved-link').href = 'my-path.html';
+    $('goals-saved-link').href = 'index.html';
     $('goals-saved-link').textContent = 'go back to My Path';
   }
 } catch { /* storage blocked: the link still leads to the planner */ }

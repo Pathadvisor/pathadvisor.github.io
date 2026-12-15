@@ -60,7 +60,7 @@ function setup() {
     p.className = 'hint';
     p.append('Pick your major on your ');
     const a = document.createElement('a');
-    a.href = 'index.html';
+    a.href = 'profile.html';
     a.textContent = 'Goals Profile';
     p.append(a, ' to include a semester plan.');
     $('setup-note').append(p);

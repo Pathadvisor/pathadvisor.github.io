@@ -13,7 +13,7 @@
 
   // The pages a student can be sent to, and why to go there.
   const PAGES = {
-    'index.html': ['Goals Profile', 'Add this semester\'s classes to keep your plan up to date.'],
+    'profile.html': ['Goals Profile', 'Add this semester\'s classes to keep your plan up to date.'],
     'planner.html': ['Semester Planner', 'See which classes to take each semester.'],
     'transfer.html': ['Transfer Check', `See which classes count at ${DataFiles.schools.to}.`],
     'career.html': ['Career Timeline', 'See when to work on internships, clubs and your résumé.'],
@@ -26,7 +26,7 @@
   // The main path, in order. The last page leads back to the first.
   const PATH = Object.keys(PAGES);
   // Pages beside the path, and where they lead.
-  const SIDE = { 'import.html': 'index.html', 'whatif.html': 'planner.html', 'ask.html': 'planner.html' };
+  const SIDE = { 'import.html': 'profile.html', 'whatif.html': 'planner.html', 'ask.html': 'planner.html' };
 
   const here = location.pathname.split('/').pop() || 'index.html';
 
@@ -59,23 +59,23 @@
     let reason = next && PAGES[next][1];
     // Nothing works without a major, so everything leads to the goals first.
     if (!profile.major) {
-      next = here === 'index.html' ? null : 'index.html';
+      next = here === 'profile.html' ? null : 'profile.html';
       reason = 'Choose your major first. Every other page uses it.';
       // These pages already show a "set up your profile" card.
       if (document.getElementById('setup-needed')) next = null;
     }
     if (profile.major && fromMyPath) {
-      next = 'my-path.html';
+      next = 'index.html';
       reason = 'See what to do this week.';
     }
     link.hidden = !next;
     if (!next) return;
     link.href = next;
-    title.textContent = next === 'my-path.html' ? 'Back to My Path' : `Next: ${PAGES[next][0]}`;
+    title.textContent = next === 'index.html' ? 'Back to My Path' : `Next: ${PAGES[next][0]}`;
     why.textContent = reason;
   }
 
   render();
   // The Goals Profile can change the next page (choosing a major, or staying).
-  if (here === 'index.html') document.addEventListener('change', render);
+  if (here === 'profile.html') document.addEventListener('change', render);
 })();

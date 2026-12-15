@@ -98,24 +98,24 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
   function setupItems() {
     const item = (key, title, text, href) => ({ key: `setup-${key}`, type: 'app', title, text, href, checkable: false, action: 'link' });
     // Nothing else works without a major, so ask for that alone.
-    if (!planner) return [item('major', 'Choose your major', 'Every plan in the app starts from it.', 'index.html')];
+    if (!planner) return [item('major', 'Choose your major', 'Every plan in the app starts from it.', 'profile.html')];
     const list = [];
     if (profile.major === 'Business Management' && !profile.concentration) {
-      list.push(item('concentration', 'Choose your concentration', 'It decides which classes you need.', 'index.html'));
+      list.push(item('concentration', 'Choose your concentration', 'It decides which classes you need.', 'profile.html'));
     }
     if (!profile.classesTaken.length) {
       list.push(item('classes', 'Add the classes you\'ve taken', 'Import them so your plan skips what you\'ve finished.', 'import.html'));
     }
     if (!profile.path) {
-      list.push(item('path', 'Choose where you\'ll graduate', 'Transfer, stay at BYU–Hawaii or not sure yet. Your steps and dates depend on it.', 'index.html'));
+      list.push(item('path', 'Choose where you\'ll graduate', 'Transfer, stay at BYU–Hawaii or not sure yet. Your steps and dates depend on it.', 'profile.html'));
     } else if (transferring && !profile.transferTerm) {
-      list.push(item('transfer', 'Choose your first semester at BYU', 'It sets your application dates and where your BYU–Hawaii plan stops.', 'index.html'));
+      list.push(item('transfer', 'Choose your first semester at BYU', 'It sets your application dates and where your BYU–Hawaii plan stops.', 'profile.html'));
     }
     if (!profile.graduation.month || !profile.graduation.year) {
-      list.push(item('graduation', 'Add your expected graduation', 'It helps check that your plan finishes on time.', 'index.html'));
+      list.push(item('graduation', 'Add your expected graduation', 'It helps check that your plan finishes on time.', 'profile.html'));
     }
     if (!profile.careerGoal) {
-      list.push(item('goal', 'Add a career goal', 'A rough idea is fine. You can change it any time.', 'index.html'));
+      list.push(item('goal', 'Add a career goal', 'A rough idea is fine. You can change it any time.', 'profile.html'));
     }
     return list;
   }
@@ -143,7 +143,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     if (gradesKey) {
       const several = new Set(waiting.map((c) => termKey(c.semester))).size > 1;
       const term = gradesKey.split('-')[1];
-      list.push({ key: gradesKey, type: 'app', checkable: false, href: 'index.html', action: 'grades',
+      list.push({ key: gradesKey, type: 'app', checkable: false, href: 'profile.html', action: 'grades',
         title: several || !planner ? 'Add your final grades' : `Add ${planner.termName(term)} grades`,
         text: waiting.length ? `Still marked "In progress": ${waiting.map((c) => c.code).join(', ')}.` : '',
         classes: waiting.map((c) => ({ id: c.id, code: c.code, title: c.name, credits: Number(c.credits) || 0 })) });

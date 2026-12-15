@@ -512,8 +512,8 @@ function drawDates() {
    7. The graduation estimate
    --------------------------------------------------------- */
 
-const MISSING = { major: ['your major', 'index.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'index.html'],
-  transfer: ['your first semester at BYU', 'index.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
+const MISSING = { major: ['your major', 'profile.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'profile.html'],
+  transfer: ['your first semester at BYU', 'profile.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
 const LIVING = { onCampus: 'on-campus', offCampus: 'off-campus', family: 'living-with-family' };
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -571,7 +571,7 @@ function drawEstimate(e) {
   $('sub').className = e.difference > 0 ? 'sub late' : 'sub ok';
   $('sub').replaceChildren(h('b', {}, n ? `${many} ${e.difference > 0 ? 'later' : 'sooner'} than your goal` : 'Right on your goal'),
     `${if_}.${n && e.cost ? ` ${e.difference > 0 ? 'Adds' : 'Saves'} about ${cost}.` : ''}`,
-    ...(e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'index.html', 'src')] : []));
+    ...(e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'profile.html', 'src')] : []));
 
   // One line for each credit, grouped by semester
   const groups = e.segments.map((s) => ({ kind: s.kind, n: Math.round(s.credits) })).filter((s) => s.n > 0);
@@ -719,7 +719,7 @@ function problem(title, text, label, href) {
   $('ask-open').hidden = true;
   showOnly('problem');
 }
-const cantRead = () => problem('We couldn\'t read your saved plan', 'It\'s still on this device, and nothing here will change it. If you saved a backup file, you can bring your plan back from it.', 'Restore my plan', 'index.html#backup');
+const cantRead = () => problem('We couldn\'t read your saved plan', 'It\'s still on this device, and nothing here will change it. If you saved a backup file, you can bring your plan back from it.', 'Restore my plan', 'profile.html#backup');
 
 function start() {
   if (damaged()) { cantRead(); return; }
@@ -760,4 +760,4 @@ Promise.all([DataFiles.byuhRequirements, DataFiles.byuTransfer, DataFiles.byuMar
     let timer;
     addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (wide.matches && sheetFrom !== 'warn') closeSheet(); drawRuler(); }, 80); });
   })
-  .catch(() => problem('My Path couldn\'t load', 'Check your connection and try again. Your plan is safe on this device.', 'Try again', 'my-path.html'));
+  .catch(() => problem('My Path couldn\'t load', 'Check your connection and try again. Your plan is safe on this device.', 'Try again', 'index.html'));

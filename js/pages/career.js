@@ -65,10 +65,10 @@ function render() {
   alerts.innerHTML = '';
   if (!dates.transfer && moving) {
     alerts.append(notice('warning', 'Choose your first semester at BYU on your Goals Profile to see your BYU Marriott application dates.',
-      { text: 'Go to Goals Profile', href: 'index.html' }));
+      { text: 'Go to Goals Profile', href: 'profile.html' }));
   } else if (dates.transfer && timeline.sortKey(dates.transfer) <= timeline.sortKey(dates.now)) {
     alerts.append(notice('warning', `Your first semester at BYU (${dates.transfer.label}) is in the past. Update it on your Goals Profile if your plans changed.`,
-      { text: 'Go to Goals Profile', href: 'index.html' }));
+      { text: 'Go to Goals Profile', href: 'profile.html' }));
   }
   if (dates.transfer && dates.creditsAtApplication > career.marriott.maxCreditsToApply) {
     alerts.append(notice('warning', `Rough estimate: you may have about ${Math.round(dates.creditsAtApplication)} credits by the ${dates.appYear} deadline. BYU Marriott asks students to apply before reaching 90 credit hours, or to meet with an advisor first. Consider an earlier transfer and talk to BYU Marriott advisement.`));

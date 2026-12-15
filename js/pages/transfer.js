@@ -84,7 +84,7 @@ function renderNextSteps(taken, planned, required) {
   if (!all.length) {
     box.append(el('p', '', 'Add the classes you\'ve taken and pick your major, and this page will check each one against BYU\'s records.'));
     const actions = el('div', 'actions');
-    actions.append(linkButton('Go to Goals Profile', 'index.html', 'btn-primary'), linkButton('Import my classes', 'import.html', 'btn-secondary'));
+    actions.append(linkButton('Go to Goals Profile', 'profile.html', 'btn-primary'), linkButton('Import my classes', 'import.html', 'btn-secondary'));
     box.append(actions);
     return;
   }
@@ -227,7 +227,7 @@ function render() {
     const p = el('p', 'empty');
     p.append('No classes yet. Add them on your ');
     const a = el('a', '', 'Goals Profile');
-    a.href = 'index.html';
+    a.href = 'profile.html';
     p.append(a, '.');
     takenBox.append(p);
   }

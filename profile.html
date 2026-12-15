@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goals Profile · AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="AI Advisor">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="app-nav" aria-label="Pages">
+    <p class="app-brand">AI Academic &amp; Career Advisor</p>
+
+    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
+    <div class="tab-bar">
+      <a class="tab" href="profile.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
+      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" class="tab tab-more" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </div>
+
+    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-menu-head">
+        <p class="nav-menu-title">All pages</p>
+        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
+      </div>
+      <!-- The AI helper sits on its own at the top, so it's easy to find -->
+      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
+      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
+      <ul aria-labelledby="nav-plan">
+        <li><a href="profile.html" aria-current="page">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
+      <ul aria-labelledby="nav-career">
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
+      <ul aria-labelledby="nav-together">
+        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
+      <h1>Your Goals Profile</h1>
+      <p class="intro">Tell us where you are and where you're headed. Everything saves automatically in this browser.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Summary: updated by app.js -->
+    <section class="summary" id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <div class="stat">
+        <span class="stat-number" id="summary-credits">0</span>
+        <span class="stat-label">Credits completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="summary-classes">0</span>
+        <span class="stat-label">Classes entered</span>
+      </div>
+    </section>
+
+    <!-- First visit only: hidden by app.js once anything is filled in -->
+    <section class="card welcome" id="welcome" aria-labelledby="welcome-heading" hidden>
+      <h2 id="welcome-heading">New here? Start with your goals</h2>
+      <p>This is a free planner for <span data-school="from">BYU–Hawaii</span> students majoring in Accounting or Business Management, whether you're transferring to <span data-school="to">BYU Provo</span> or staying to graduate.</p>
+      <ol class="next-steps">
+        <li><strong>Fill in your goals</strong> and the classes you've taken.</li>
+        <li><strong>See your plan</strong> for each semester you have left.</li>
+        <li><strong>Check what transfers</strong>, if you're going to <span data-school="to">BYU Provo</span>.</li>
+      </ol>
+      <p class="next-step-action"><a class="btn btn-primary" href="#goals-heading">Fill in my goals</a></p>
+      <p class="hint">Already made a plan on another device? <a href="#backup">Bring it here</a>.</p>
+    </section>
+
+    <!-- Friend testing: load a made-up student to look around (testing.js) -->
+    <section class="sample-try" id="sample-try" aria-label="Try the app with a sample student">
+      <button type="button" class="btn btn-secondary" id="sample-load">Try with a sample student</button>
+      <p class="hint">Just looking around? Load a made-up student to see every page filled in. You can clear it any time.</p>
+    </section>
+
+    <!-- About you and your goals -->
+    <section class="card" aria-labelledby="goals-heading">
+      <h2 id="goals-heading">About you</h2>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="currentSchool">Current school</label>
+          <input id="currentSchool" name="currentSchool" type="text">
+        </div>
+
+        <div class="field">
+          <label for="major">Major</label>
+          <select id="major" name="major">
+            <option value="">Choose your major</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Business Management">Business Management</option>
+          </select>
+        </div>
+
+        <div class="field" id="concentration-field" hidden>
+          <label for="concentration">Concentration</label>
+          <select id="concentration" name="concentration" aria-describedby="concentration-hint">
+            <option value="">Choose a concentration</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Supply Chain Management">Supply Chain Management</option>
+          </select>
+          <p class="hint" id="concentration-hint">At BYU–Hawaii, Finance is a concentration within Business Management.</p>
+        </div>
+
+        <fieldset class="field full-width">
+          <legend>Where will you graduate?</legend>
+          <div class="source-choices">
+            <label class="source-choice"><input type="radio" name="path" id="path-transfer" value="transfer"><span>Transfer to <span data-school="to">BYU Provo</span></span></label>
+            <label class="source-choice"><input type="radio" name="path" id="path-stay" value="stay"><span>Stay at <span data-school="from">BYU–Hawaii</span></span></label>
+            <label class="source-choice"><input type="radio" name="path" id="path-unsure" value="unsure"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="transferTerm-field">
+          <label for="transferTerm">First semester at BYU</label>
+          <select id="transferTerm" name="transferTerm" aria-describedby="transferTerm-hint">
+            <option value="">Not sure yet</option>
+          </select>
+          <p class="hint" id="transferTerm-hint">When you plan to start at your transfer school. Used by the Career Timeline.</p>
+        </div>
+
+        <div class="field full-width">
+          <label for="careerGoal">Career goal</label>
+          <input id="careerGoal" name="careerGoal" type="text" maxlength="120"
+                 aria-describedby="careerGoal-hint">
+          <p class="hint" id="careerGoal-hint">For example: Audit at a Big 4 firm</p>
+        </div>
+
+        <fieldset class="field full-width">
+          <legend>Expected graduation</legend>
+          <div class="row">
+            <div>
+              <label for="gradMonth">Month</label>
+              <select id="gradMonth" name="gradMonth">
+                <option value="">Month</option>
+              </select>
+            </div>
+            <div>
+              <label for="gradYear">Year</label>
+              <select id="gradYear" name="gradYear">
+                <option value="">Year</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <!-- Shown once, when the major is first chosen (app.js) -->
+      <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or <a id="goals-saved-link" href="planner.html">see your semester plan</a>.</p></div>
+    </section>
+
+    <!-- Classes already taken -->
+    <section class="card" aria-labelledby="classes-heading">
+      <h2 id="classes-heading">Classes already taken</h2>
+      <div class="import-link">
+        <a class="btn btn-secondary btn-link" href="import.html">Import my classes</a>
+        <p class="hint">From your degree audit, transcript or Canvas, so you don't type each one.</p>
+      </div>
+
+      <p class="empty" id="classes-empty">No classes yet. Add your first one below.</p>
+      <ul class="class-list" id="class-list"></ul>
+
+      <form id="class-form" class="class-form" novalidate>
+        <h3 id="class-form-heading">Add a class</h3>
+
+        <div class="row">
+          <div class="field">
+            <label for="classCode">Course code</label>
+            <input id="classCode" name="code" type="text" required
+                   aria-describedby="classCode-hint">
+            <p class="hint" id="classCode-hint">As it appears on your transcript</p>
+          </div>
+          <div class="field">
+            <label for="classCredits">Credits</label>
+            <input id="classCredits" name="credits" type="number" inputmode="decimal"
+                   min="0" max="12" step="0.5" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="className">Course name</label>
+          <input id="className" name="name" type="text" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="classGrade">Grade</label>
+            <select id="classGrade" name="grade">
+              <option value="">Choose</option>
+              <option>A</option><option>A-</option>
+              <option>B+</option><option>B</option><option>B-</option>
+              <option>C+</option><option>C</option><option>C-</option>
+              <option>D+</option><option>D</option><option>D-</option>
+              <option>E</option>
+              <option value="P">P (Pass)</option>
+              <option value="In progress">In progress</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="classSemester">Semester taken</label>
+            <input id="classSemester" name="semester" type="text"
+                   aria-describedby="classSemester-hint">
+            <p class="hint" id="classSemester-hint">For example: Fall 2025</p>
+          </div>
+        </div>
+
+        <p class="error" id="class-error" role="alert"></p>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="class-submit">Add class</button>
+          <button type="button" class="btn btn-secondary" id="class-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Save the plan to a file, or bring one in from another device -->
+    <section class="card" id="backup" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Back up my plan</h2>
+      <p>Your plan is saved only in this browser. Save it to a file to keep a copy, or to move it to another phone or computer.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="backup-save">Save my plan to a file</button>
+        <button type="button" class="btn btn-secondary" id="backup-open">Restore from a file</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" aria-label="Saved plan file" hidden>
+      <p class="backup-status" id="backup-status" role="status"></p>
+      <p class="hint">Keep the file private. It includes your grades, your résumé and your friends' shared plans.</p>
+    </section>
+
+    <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+      <p>Not affiliated with BYU or BYU–Hawaii.</p>
+    </div>
+  </footer>
+
+  <script src="js/shared/nav.js"></script>
+  <script src="js/shared/motion.js"></script>
+  <script src="js/shared/profile-store.js"></script>
+  <script src="js/shared/data-paths.js"></script>
+  <script src="js/shared/testing.js"></script>
+  <script src="js/shared/next-step.js"></script>
+  <script src="js/engines/backup-engine.js"></script>
+  <script src="js/pages/app.js"></script>
+</body>
+</html>
