@@ -40,10 +40,9 @@ function renderMarriott(items) {
   box.append(el('h3', 'sub-heading', 'Required'));
   box.append(list(required));
 
-  const choice = program.chooseCredits ? transfer.chooseStatus(program.chooseCredits, items) : null;
-  if (choice) {
-    box.append(el('h3', 'sub-heading', `Plus ${choice.credits} credits you choose`));
-    box.append(choiceList(choice));
+  if (program.chooseCredits) {
+    box.append(el('h3', 'sub-heading', `Plus ${program.chooseCredits.credits} credits you choose`));
+    box.append(choiceList(program.chooseCredits.from.map(status)));
   }
 
   // The rules are long, so they start folded
@@ -53,31 +52,30 @@ function renderMarriott(items) {
   marriott.rules.forEach((r) => rules.append(el('li', '', r)));
   fold.append(rules);
   box.append(fold);
-  return { required, choice };
+  return required;
 }
 
-// The choices: what the student's classes cover, then the rest as plain names.
-// They only need some of them, so the rest never get a warning label.
-function choiceList({ credits, have, short, covered, others }) {
+// The choices: the ones BYU's records match to the student's classes, then the rest as plain names.
+// Students only need some of them, so the rest never get a warning label. BYU Marriott's credits for
+// each course aren't in the data, so this never says the credits are met.
+function choiceList(choices) {
   const wrap = el('div');
-  wrap.append(el('p', 'hint', !have ? `Choose ${credits} credits from this list.`
-    : short ? `Your classes cover ${have} of the ${credits} credits. Choose ${short} more.`
-    : `Your classes cover this. You don't need the other choices.`));
+  const covered = choices.filter((r) => r.status === 'counts');
+  const others = choices.filter((r) => r.status !== 'counts');
   if (covered.length) wrap.append(rowList(covered));
+  if (!others.length) return wrap;
   const names = el('ul', 'choice-names');
   others.forEach((r) => names.append(el('li', '', r.label + (r.badge === 'Take at BYU' ? ' (only at BYU)' : ''))));
-  if (short) wrap.append(names);
-  else if (others.length) {
-    const fold = el('details', 'counts-fold');
-    fold.append(el('summary', 'details-summary', `See the other ${others.length} choices`), names);
-    wrap.append(fold);
-  }
+  const fold = el('details', 'counts-fold');
+  fold.append(el('summary', 'details-summary', covered.length
+    ? `See ${others.length} other ${others.length === 1 ? 'choice' : 'choices'}` : `See all ${others.length} choices`), names);
+  wrap.append(fold);
   return wrap;
 }
 
 // "Your next steps": the few things to do, gathered from the rows below,
 // so the same advice isn't repeated on every class.
-function renderNextSteps(taken, planned, { required, choice }) {
+function renderNextSteps(taken, planned, required) {
   const box = $('next-steps');
   box.innerHTML = '';
   const all = [...taken, ...planned];
@@ -125,10 +123,6 @@ function renderNextSteps(taken, planned, { required, choice }) {
   if (notCovered.length) {
     step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}.`,
       'No class you\'ve taken or planned counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
-  }
-  if (choice && choice.short) {
-    step(`Choose ${choice.short}${choice.have ? ' more' : ''} credits for BYU Marriott.`,
-      'Pick from the list under BYU Marriott admission prerequisites below. Take them at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
   }
   const electives = all.filter((i) => i.result.headline.startsWith('Elective credit only'));
   if (electives.length) {
@@ -197,7 +191,7 @@ function rowList(rows) {
     // so each row keeps only its short answer instead of the same paragraph and link.
     const toEvaluate = r.link && r.link.href === EVALUATION_URL;
     const text = toEvaluate && !r.byu && /^Not evaluated/.test(r.headline)
-      ? 'Listed in your next steps above.'
+      ? 'See your next steps.'
       : (r.detail || '');
     detail.append(el('strong', '', r.headline + '. '), document.createTextNode(text));
     if (r.link && !toEvaluate) {
@@ -254,7 +248,7 @@ function render() {
 function fillProgramChoice() {
   const select = $('byuProgram');
   Object.keys(marriott.programs).forEach((name) => {
-    const suffix = name === defaultProgram() ? ' · your major' : '';
+    const suffix = profile.major && name === defaultProgram() ? ' · your major' : '';
     select.add(new Option(name + suffix, name));
   });
   select.value = profile.transferSettings.byuProgram || defaultProgram();

@@ -116,8 +116,7 @@ function createAskText(profile, { requirements, equivalencies, marriott, career,
       const row = (p) => { const s = transfer.prereqStatus(p, all); return `${s.label}: ${s.badge}. ${s.headline}. ${s.detail}`; };
       const lines = program.required.map(row);
       if (program.chooseCredits) {
-        const choice = transfer.chooseStatus(program.chooseCredits, all);
-        lines.push(`Plus ${choice.credits} credits from this list (my classes cover ${choice.have}${choice.short ? '' : ', so I don\'t need the rest'}):`);
+        lines.push(`Plus ${program.chooseCredits.credits} credits chosen from this list (not all of them):`);
         program.chooseCredits.from.forEach((p) => lines.push('  ' + row(p)));
       }
       parts.push(section(`BYU Marriott ${name} admission prerequisites (retrieved ${marriott._about.retrieved})`, lines));
