@@ -533,7 +533,7 @@ async function main() {
   const OWN_LISTS = ['job-skills.json'];
   const listed = new Set();
   for (const [key, rel] of Object.entries(DataFiles)) {
-    if (key === 'year' || key === 'schools') continue;   // not files
+    if (['year', 'schools', 'advising'].includes(key)) continue;   // not files
     listed.add(path.normalize(rel));
     await test(`data · ${rel}`, () => {
       const full = path.join(ROOT, rel);
@@ -1025,6 +1025,7 @@ async function main() {
           const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId });
           await page.clock.setFixedTime(new Date(now + offset));
           await checkPage(page, base + 'advisor.html');
+          await page.click('#time-fold summary');
           expect((await page.locator('.pt-days button').allTextContents()).join() === days, `${timezoneId} ${now}: offered ${await page.locator('.pt-days button').allTextContents()}`);
           // By keyboard only
           await page.locator('.pt-days button').last().focus();
@@ -1048,6 +1049,7 @@ async function main() {
       const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId: 'Pacific/Honolulu' });
       await page.clock.setFixedTime(new Date('2026-12-15T13:05:00-10:00'));
       await checkPage(page, base + 'advisor.html');
+      await page.click('#time-fold summary');
       const said = () => page.locator('.pt-said').textContent();
       const off = async () => (await page.locator('.pt-hours button:disabled').allTextContents()).join();
       await page.click('.pt-go');
@@ -1055,7 +1057,7 @@ async function main() {
       await page.locator('.pt-days button').first().click();
       await page.getByRole('button', { name: '9 AM', exact: true }).click();
       await page.getByRole('button', { name: 'Another day' }).click();
-      const other = page.locator('.pt-other input');
+      const other = page.locator('.pt-other input[type="date"]');
       expect(await other.getAttribute('min') === '2026-12-15', 'the earliest day should be today');
       await other.fill('2026-12-15');
       expect(await off() === '9 AM,11 AM,1 PM', `turned off today at 1:05 PM: ${await off()}`);
@@ -1072,8 +1074,80 @@ async function main() {
       await page.getByRole('button', { name: '3 PM', exact: true }).click();
       await page.clock.setFixedTime(new Date('2026-12-15T15:30:00-10:00'));
       await page.click('.pt-go');
-      expect(/Today's times have passed/.test(await said()), `too late: ${await said()}`);
+      expect(/These times have passed today/.test(await said()), `too late: ${await said()}`);
       await page.context().close();
+    });
+    await test('Pick a time: "Another time" takes any minute, in Hawaii and Pacific time', async () => {
+      for (const [timezoneId, offset] of [['Pacific/Honolulu', '-10:00'], ['America/Los_Angeles', '-08:00']]) {
+        const page = await newPage(browser, base, 'phone', ALEX_STAYS, { timezoneId });
+        await page.clock.setFixedTime(new Date('2026-12-15T13:05:00' + offset));
+        await checkPage(page, base + 'advisor.html');
+        await page.click('#time-fold summary');
+        const said = () => page.locator('.pt-said').textContent();
+        const pressed = async () => (await page.locator('.pt-hours [aria-pressed="true"]').allTextContents()).join();
+        const save = async () => { const [file] = await Promise.all([page.waitForEvent('download'), page.click('.pt-go')]); return fs.readFileSync(await file.path(), 'utf8').split('\r\n'); };
+        const exact = page.getByLabel('Another time');
+        await page.locator('.pt-days button').first().click();
+        await page.getByRole('button', { name: '9 AM', exact: true }).click();
+        await page.getByRole('button', { name: 'Another time' }).click();
+        await exact.fill('10:20');
+        expect(await pressed() === '', `still pressed: ${await pressed()}`);
+        const file = await save();
+        for (const line of ['DTSTART:20261216T102000', 'DTEND:20261216T105000', 'TRIGGER:-PT30M']) expect(file.includes(line), `${timezoneId}: no "${line}" in\n${file.join('\n')}`);
+        expect(/^Wednesday, December 16 at 10:20 AM\. Open the file/.test(await said()), `it said: ${await said()}`);
+        // Back to a button: the exact time is cleared, and the other way around
+        await page.getByRole('button', { name: '1 PM', exact: true }).click();
+        expect(await page.locator('input[type="time"]').inputValue() === '' && await pressed() === '1 PM', 'the exact time should be cleared');
+        expect((await save()).includes('DTSTART:20261216T130000'), 'the button\'s time should be used');
+        await exact.fill('00:05');
+        await save();
+        expect(/at 12:05 AM\./.test(await said()), `it said: ${await said()}`);
+        // Today at 1:05 PM: earlier is refused, later is fine, until it passes too
+        let saved = 0;
+        page.on('download', () => { saved++; });
+        await page.getByRole('button', { name: 'Another day' }).click();
+        await page.locator('input[type="date"]').fill('2026-12-15');
+        expect(/That time has passed/.test(await said()), `12:05 AM today: ${await said()}`);
+        await exact.fill('13:05');
+        await page.click('.pt-go');
+        expect(/That time has passed/.test(await said()) && !saved, `right now: ${await said()}`);
+        await exact.fill('13:06');
+        expect((await save()).includes('DTSTART:20261215T130600'), 'a later time today should work');
+        await page.clock.setFixedTime(new Date('2026-12-15T13:30:00' + offset));
+        await page.click('.pt-go');
+        expect(/That time has passed/.test(await said()) && saved === 1, `left open too long: ${await said()}`);
+        await exact.fill('');
+        await page.click('.pt-go');
+        expect(await said() === 'Choose a time first.' && saved === 1, `no time: ${await said()}`);
+        await page.context().close();
+      }
+    });
+    await test('Ready for my advisor: after copying, the booking button shows above the menu, and nothing moves without a reason', async () => {
+      const small = { width: 390, height: 660 };
+      const there = { ...ALEX_MOVES, transferTerm: 'W-2027' };
+      for (const [size, motion, who] of [[small, false, ALEX_MOVES], [small, true, ALEX_MOVES], [small, false, ALEX_STAYS], [small, false, { ...ALEX, path: 'unsure' }], [small, false, there], [{ width: 1280, height: 860 }, false, ALEX_MOVES]]) {
+        const page = await newPage(browser, base, size, who, { motion });
+        await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+        await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+        await checkPage(page, base + 'advisor.html');
+        await page.locator('#copy').scrollIntoViewIfNeeded();
+        const before = await page.evaluate(() => scrollY);
+        await page.click('#copy');
+        await page.waitForFunction(() => /^Copied/.test(document.getElementById('copy-status').textContent));
+        await page.waitForTimeout(motion ? 900 : 100);
+        const at = await page.evaluate(() => { const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+          return { moved: scrollY, said: box('#copy-status').top, book: box('#book-link').bottom, menu: box('.dock').top, focus: document.activeElement.id }; });
+        expect(at.focus === 'copy', `focus moved to ${at.focus}`);
+        if (who === there || size !== small) expect(at.moved === before, `the page moved by ${at.moved - before}`);
+        else expect(at.said >= 0 && at.book <= at.menu, `"Copied" is at ${at.said}, the booking button ends at ${at.book}, the menu starts at ${at.menu}`);
+        // The reminder: the time zone note is only for students who use that booking page
+        await page.click('#time-fold summary');
+        expect(await page.isVisible('#zone-note') === (who !== there), 'the time zone note is wrong for this student');
+        await page.waitForTimeout(motion ? 900 : 100);
+        const go = await page.locator('.pt-go').boundingBox();
+        expect(go.y > 0 && go.y + go.height <= (size === small ? at.menu : size.height), `"Get the calendar file" ends at ${go.y + go.height}`);
+        await page.context().close();
+      }
     });
     await test('advisor questions: the right ones for each student, with no name or grades', async () => {
       const copied = async (who, own = '') => {
@@ -1146,6 +1220,38 @@ async function main() {
       await checkPage(page, base + 'advisor.html');
       expect(await page.isVisible('#setup-needed') && !await page.isVisible('#advisor'), 'without a major it should send them to choose one');
       await page.context().close();
+    });
+    await test('Book with my advisor: opens the official page with nothing about the student, and not for students already at BYU', async () => {
+      const BOOKING = 'https://app.acuityscheduling.com/schedule.php?owner=21315874';
+      for (const who of [ALEX_MOVES, ALEX_STAYS, { ...ALEX, path: 'unsure' }]) {
+        const page = await newPage(browser, base, 'phone', who);
+        await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+        // Never opens the real booking page: a blank one stands in for it.
+        const asked = [];
+        await page.context().route(/acuityscheduling\.com|advising\.byuh\.edu/, (route) => {
+          asked.push({ url: route.request().url(), from: route.request().headers().referer || '' });
+          route.fulfill({ contentType: 'text/html', body: 'stand-in' });
+        });
+        await checkPage(page, base + 'advisor.html');
+        expect(!asked.length, 'the booking page was contacted before the student asked');
+        const order = await page.evaluate(() => [...document.querySelectorAll('#advisor .btn-primary')].filter((b) => b.offsetParent).map((b) => b.id).join());
+        expect(order === 'copy,book-link', `main buttons in order: ${order}`);
+        for (const [id, url] of [['book-link', BOOKING], ['advisors-link', 'https://advising.byuh.edu/academic-advisors']]) {
+          const [opened] = await Promise.all([page.waitForEvent('popup'), page.click(`#${id}`)]);
+          await opened.waitForLoadState();
+          const last = asked[asked.length - 1];
+          expect(last.url === url && !last.from, `opened ${JSON.stringify(last)}`);
+          await opened.close();
+        }
+        expect(!/booked|appointment is|confirmed/i.test(await page.textContent('main')), 'the page must not say anything is booked');
+        expect(!await page.isVisible('.pt'), '"Pick a time" should start folded');
+        await page.context().close();
+      }
+      const there = await newPage(browser, base, 'phone', { ...ALEX_MOVES, transferTerm: 'W-2027' });
+      await there.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+      await checkPage(there, base + 'advisor.html');
+      expect(await there.isVisible('#advisor') && !await there.isVisible('#book') && !await there.isVisible('#advisors-link'), 'a student at BYU was sent to BYU–Hawaii\'s advisors');
+      await there.context().close();
     });
     await test('the Recruiting Radar\'s calendar file keeps whole days and a week\'s notice', async () => {
       const page = await newPage(browser, base, 'phone', ALEX_MOVES);

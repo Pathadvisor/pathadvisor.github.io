@@ -49,12 +49,22 @@ function start(requirements, equivalencies, marriott) {
   if ($('own').value) showOwn();
   $('add-own').addEventListener('click', () => { showOwn(); $('own').focus(); });
   $('copy').addEventListener('click', async () => {
-    $('copy-status').textContent = await copyForAI(advisor.text($('own').value), $('copy-text')) ? 'Copied. Paste it into an email or your notes.'
+    const copied = await copyForAI(advisor.text($('own').value), $('copy-text'));
+    $('copy-status').textContent = copied ? 'Copied. Paste it into an email or your notes.'
       : 'Couldn\'t copy automatically. The text below is selected: copy it with your keyboard or long-press.';
+    if (copied && !advisor.atByu) showNext($('copy'), $('copy-status'), $('book-link'));
   });
+
+  // Booking happens on BYU–Hawaii's own page. This is only a link: nothing about the student goes with it.
+  $('book').hidden = $('zone-note').hidden = advisor.atByu;
+  $('book-link').href = DataFiles.advising.booking;
+  $('advisors-link').href = DataFiles.advising.advisors;
 
   $('time').append(planTime({ key: 'advisor', title: 'Meet with my advisor', office: true,
     text: `Bring your questions: ${new URL('advisor.html', location.href).href}` }));
+  $('time-fold').addEventListener('toggle', () => {
+    if ($('time-fold').open) document.querySelector('.pt-go').scrollIntoView({ block: 'nearest' });   // clear of the menu
+  });
   $('advisor').hidden = false;
 }
 

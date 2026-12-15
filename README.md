@@ -20,7 +20,7 @@ BYU Provo.
 | Résumé | Asks each semester what you did and keeps a résumé in the BYU Marriott format. |
 | Job Gap Finder | Compares a pasted job posting with your skills, classes and résumé. |
 | Recruiting Radar | Internship and recruiting reminders for your field, with a calendar file. |
-| Ready for My Advisor | Questions to bring to your advisor, worked out from your own plan, and a calendar reminder for the visit. |
+| Ready for My Advisor | Questions to bring to your advisor, worked out from your own plan, a link to BYU–Hawaii's official booking page, and a calendar reminder. |
 | Plan with Friends | Share your plan with a link and see which classes you could take together. |
 | Ask the Advisor | Copies your plan into a free AI chat to ask questions about it. |
 

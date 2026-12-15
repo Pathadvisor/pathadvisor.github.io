@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=f7956723">
+  <link rel="stylesheet" href="css/styles.css?v=7c4e1e75">
 </head>
 <body class="plan">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -57,9 +57,20 @@
         </section>
       </div>
       <div class="col">
-        <section class="card" aria-labelledby="time-heading">
-          <h2 id="time-heading">Pick a time</h2>
-          <div id="time"></div>
+        <!-- Opens the school's own booking page (links in data-paths.js). Hidden once the student is at BYU. -->
+        <section class="card" id="book" aria-labelledby="book-heading">
+          <h2 id="book-heading">Ready to meet?</h2>
+          <a class="btn btn-primary btn-link" id="book-link" target="_blank" rel="noopener noreferrer" aria-describedby="book-hint">Book with my advisor</a>
+          <p class="hint" id="book-hint">Opens BYU–Hawaii's official booking page. Choose the advisor for your major. Times show in Hawaii time unless you change it.</p>
+          <a class="advisors-link" id="advisors-link" target="_blank" rel="noopener noreferrer">Not sure who your advisor is?</a>
+        </section>
+
+        <section class="card">
+          <details id="time-fold">
+            <summary class="details-summary"><h2>Already have a time? Add a reminder</h2></summary>
+            <p id="zone-note">Use your local time. The booking page starts in Hawaii time.</p>
+            <div id="time"></div>
+          </details>
         </section>
 
         <section class="quiet card" aria-labelledby="about-heading">
@@ -124,18 +135,18 @@
     </div>
   </dialog>
 
-  <script src="js/shared/motion.js?v=f7956723"></script>
-  <script src="js/shared/profile-store.js?v=f7956723"></script>
-  <script src="js/shared/nav.js?v=f7956723"></script>
-  <script src="js/shared/data-paths.js?v=f7956723"></script>
-  <script src="js/shared/testing.js?v=f7956723"></script>
-  <script src="js/shared/next-step.js?v=f7956723"></script>
-  <script src="js/engines/planner-engine.js?v=f7956723"></script>
-  <script src="js/engines/transfer-engine.js?v=f7956723"></script>
-  <script src="js/engines/ask-engine.js?v=f7956723"></script>
-  <script src="js/engines/advisor-engine.js?v=f7956723"></script>
-  <script src="js/shared/calendar.js?v=f7956723"></script>
-  <script src="js/shared/plan-time.js?v=f7956723"></script>
-  <script src="js/pages/advisor.js?v=f7956723"></script>
+  <script src="js/shared/motion.js?v=7c4e1e75"></script>
+  <script src="js/shared/profile-store.js?v=7c4e1e75"></script>
+  <script src="js/shared/nav.js?v=7c4e1e75"></script>
+  <script src="js/shared/data-paths.js?v=7c4e1e75"></script>
+  <script src="js/shared/testing.js?v=7c4e1e75"></script>
+  <script src="js/shared/next-step.js?v=7c4e1e75"></script>
+  <script src="js/engines/planner-engine.js?v=7c4e1e75"></script>
+  <script src="js/engines/transfer-engine.js?v=7c4e1e75"></script>
+  <script src="js/engines/ask-engine.js?v=7c4e1e75"></script>
+  <script src="js/engines/advisor-engine.js?v=7c4e1e75"></script>
+  <script src="js/shared/calendar.js?v=7c4e1e75"></script>
+  <script src="js/shared/plan-time.js?v=7c4e1e75"></script>
+  <script src="js/pages/advisor.js?v=7c4e1e75"></script>
 </body>
 </html>
