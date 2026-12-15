@@ -110,6 +110,8 @@ async function newPage(browser, base, size, profile) {
     if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`missing file (${r.status()}): ${r.url().slice(base.length)}`);
   });
   page.on('requestfailed', (r) => {
+    // The browser cancels downloads when a page reloads; that isn't a broken file.
+    if (r.failure() && r.failure().errorText === 'net::ERR_ABORTED') return;
     if (r.url().startsWith(base)) errors.push(`file failed to load: ${r.url().slice(base.length)}`);
   });
   page.on('dialog', (d) => d.accept());
