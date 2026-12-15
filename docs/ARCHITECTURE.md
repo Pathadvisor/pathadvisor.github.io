@@ -43,6 +43,7 @@ The scripts:
 | `js/engines/radar-engine.js` | Dated recruiting and application reminders, shared by the Recruiting Radar and My Path. |
 | `js/engines/path-engine.js` | My Path: where the student is, and a short list for this week. No page uses it yet; the My Path home will. |
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
+| `js/engines/backup-engine.js` | Turns the saved profile into a file and back, for "Back up my plan" on the Goals Profile. |
 | `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
 | `js/shared/nav.js` | Opens and closes the More menu on phones. |
 | `js/shared/motion.js` | Number count-ups, entrances and confetti (skipped when the student prefers less motion). |
@@ -83,12 +84,16 @@ date it was retrieved. See `data/README.md`.
   Check-offs are saved with their date in `profile.radarDone`, so checking a reminder off on either
   page counts on both. After changing it, run `node tests/check-path.js --show` to see sample weeks.
 
+- **Back up my plan** (Goals Profile) saves the profile to a .json file and restores it on another device.
+  Nothing is uploaded. Restoring keeps only the parts listed in `blank()` in `js/shared/profile-store.js`.
+  **If you add a new list to the profile, add it to `SPECIAL` in `js/engines/backup-engine.js` too,** or it
+  won't be restored. It's hidden while the sample student is loaded.
 - **Phone app:** students can add the site to their home screen, where it opens full screen.
   `manifest.webmanifest` holds its name and icons, and every page links to it. The icons are
   `assets/app-icon-*.png`, made from `assets/logo-mark.svg`; remake them if the logo changes.
   It still needs the internet: there is no offline copy, so students always get the newest version.
-  On iPhones, the home-screen app may keep its own saved data, separate from Safari. Don't invite
-  students to install it until they can move their plan with "Back up my plan".
+  On iPhones, the home-screen app may keep its own saved data, separate from Safari, so students
+  who already have a plan may need to move it over with "Back up my plan".
 
 - **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
   each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.

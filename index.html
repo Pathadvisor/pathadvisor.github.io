@@ -91,6 +91,7 @@
         <li><strong>Check what transfers</strong>, if you're going to <span data-school="to">BYU Provo</span>.</li>
       </ol>
       <p class="next-step-action"><a class="btn btn-primary" href="#goals-heading">Fill in my goals</a></p>
+      <p class="hint">Already made a plan on another device? <a href="#backup">Bring it here</a>.</p>
     </section>
 
     <!-- Friend testing: load a made-up student to look around (testing.js) -->
@@ -243,6 +244,19 @@
       </form>
     </section>
 
+    <!-- Save the plan to a file, or bring one in from another device -->
+    <section class="card" id="backup" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Back up my plan</h2>
+      <p>Your plan is saved only in this browser. Save it to a file to keep a copy, or to move it to another phone or computer.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="backup-save">Save my plan to a file</button>
+        <button type="button" class="btn btn-secondary" id="backup-open">Restore from a file</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" aria-label="Saved plan file" hidden>
+      <p class="backup-status" id="backup-status" role="status"></p>
+      <p class="hint">Keep the file private. It includes your grades, your résumé and your friends' shared plans.</p>
+    </section>
+
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
   </main>
 
@@ -259,6 +273,7 @@
   <script src="js/shared/data-paths.js"></script>
   <script src="js/shared/testing.js"></script>
   <script src="js/shared/next-step.js"></script>
+  <script src="js/engines/backup-engine.js"></script>
   <script src="js/pages/app.js"></script>
 </body>
 </html>

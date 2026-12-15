@@ -110,6 +110,9 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     tryBox.hidden = sampleActive();
     document.getElementById('sample-load').addEventListener('click', loadSample);
   }
+  // Save and restore are for the student's own plan, so they wait until the sample is cleared.
+  const backupCard = document.getElementById('backup');
+  if (backupCard) backupCard.hidden = sampleActive();
 
   // The banner on every page while the sample is loaded
   const main = document.querySelector('main');

@@ -140,7 +140,7 @@ const AdvisorProfile = (() => {
     return options;
   }
 
-  return { STORAGE_KEY, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted, dayKey, setDone, currentSemester };
+  return { STORAGE_KEY, blank, upgrade, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isStarted, dayKey, setDone, currentSemester };
 })();
 
 window.AdvisorProfile = AdvisorProfile;

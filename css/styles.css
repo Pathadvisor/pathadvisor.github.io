@@ -995,8 +995,12 @@ input[type="month"].is-empty:not(:focus)::-webkit-datetime-edit { color: transpa
 .source-choice .hint { display: block; margin: 2px 0 0; }
 /* Goals Profile: shown once, when the goals are first saved */
 .goals-saved { margin: 4px 0 0; padding: 12px 14px; background: var(--accent-soft); border: var(--line-thin); border-radius: var(--radius-sm); }
+/* Goals Profile: what happened after saving or restoring a plan */
+.backup-status { margin: 14px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.backup-status:empty { display: none; }
 /* Goals Profile: first-visit welcome card */
 .welcome .next-step-action { margin: 18px 0 4px; }
+.welcome .hint, #backup .hint { margin-top: 14px; }
 /* Goals Profile: transfer or stay, side by side when there's room */
 #profile-form .source-choice input { min-height: 0; padding: 0; }
 @media (min-width: 768px) {

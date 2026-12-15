@@ -9,6 +9,7 @@
      console errors, no missing files (scripts, styles, pictures, data)
      and no sideways scrolling, with and without a profile
    - an older saved profile (version 1) still loads
+   - a plan can be saved to a file and restored on another device
    - adding, editing and removing a class works on the Goals Profile
    - the class import reads every sample in tests/import-samples
    - the app can be installed on a phone (manifest.webmanifest and icons)
@@ -315,6 +316,65 @@ async function main() {
         expect(await page.getAttribute('#next-page', 'href') === 'planner.html', 'the next page should be the planner');
         await page.reload();
         expect(!(await page.isVisible('#goals-saved')), 'the saved message came back after reloading');
+      } finally { await page.context().close(); }
+    });
+
+    console.log('\nBack up my plan');
+    await test('a full plan moves to another device unchanged', async () => {
+      const full = { ...sample, name: 'Backup Student', transferSchool: '', transferTerm: '', jobPosting: 'Excel and SQL',
+        plannerSettings: { creditsPerSemester: 12, terms: { F: true, W: true, S: false }, mathPlacement: true, choices: { 'Pick one': 'ACCT 200' } },
+        costSettings: { tuitionRate: 'nonMember', living: 'family', salary: 61000 }, transferSettings: { byuProgram: 'Finance' },
+        resume: { phone: '1', email: 'a@example.com', linkedin: 'in/a', gpa: '3.5', checkIns: { 'F-2026': 'none' },
+          entries: [{ id: 'e1', section: 'experience', org: 'Org', location: 'Laie', title: 'Tutor', start: '2026-01', end: '', bullets: ['Helped 5 <b>students</b>'] }] },
+        radarDone: { old: true, new: '2026-12-14' }, shareName: 'B',
+        friends: [{ id: 'f1', name: 'Friend', major: 'Accounting', concentration: '', sharedOn: '2026-12-01', semesters: [{ term: 'W-2027', courses: ['ACCT 210'] }] }] };
+      const from = await newPage(browser, base, 'laptop', full);
+      const to = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(from, base + 'index.html');
+        const [download] = await Promise.all([from.waitForEvent('download'), from.click('#backup-save')]);
+        const file = { name: 'plan.json', mimeType: 'application/json', buffer: fs.readFileSync(await download.path()) };
+        await checkPage(to, base + 'index.html');
+        await Promise.all([to.waitForEvent('load'), to.setInputFiles('#backup-file', file)]);
+        expect((await to.textContent('#backup-status')).includes('restored'), 'it did not say the plan was restored');
+        expect(await to.inputValue('#name') === 'Backup Student', 'the name is not on the page');
+        const read = (p) => p.evaluate(() => {
+          const { updatedAt, ...rest } = AdvisorProfile.load();
+          const sort = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort(v[k])])) : Array.isArray(v) ? v.map(sort) : v);
+          return JSON.stringify(sort(rest));
+        });
+        const [a, b] = [await read(from), await read(to)];
+        expect(a === b, `the plan changed on the way:\n${a}\n${b}`);
+        for (const p of PAGES) await checkPage(to, base + p);
+      } finally { await from.context().close(); await to.context().close(); }
+    });
+    await test('wrong or damaged files never harm the plan that is there', async () => {
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        await checkPage(page, base + 'index.html');
+        const saved = () => page.evaluate(() => localStorage.getItem('advisorProfile'));
+        const before = await saved();
+        const give = (text) => page.setInputFiles('#backup-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+        for (const bad of ['not json', '[]', '{"kind":"something else","profile":{}}', '{"kind":"ai-advisor-plan","profile":[]}']) {
+          await page.evaluate(() => { document.getElementById('backup-status').textContent = ''; });
+          await give(bad);
+          await page.waitForFunction(() => document.getElementById('backup-status').textContent.includes('isn\'t a saved plan'));
+          expect(await saved() === before, `"${bad}" changed the saved plan`);
+        }
+        // Saying Cancel keeps the current plan.
+        const other = (profile) => JSON.stringify({ kind: 'ai-advisor-plan', profile });
+        page.removeAllListeners('dialog');
+        const asked = new Promise((resolve) => page.once('dialog', (d) => { d.dismiss(); resolve(d.message()); }));
+        await give(other({ name: 'Someone Else' }));
+        expect((await asked).includes('Someone Else'), 'it did not say whose plan is in the file');
+        expect(await saved() === before, 'Cancel still replaced the plan');
+        // Parts of the wrong kind are dropped, and every page still opens.
+        page.on('dialog', (d) => d.accept());
+        await Promise.all([page.waitForEvent('load'), give(other({ name: 'Odd', major: 'Accounting', classesTaken: 'x', resume: [], friends: [null, 3], radarDone: 5,
+          graduation: null, plannerSettings: { terms: 'x', creditsPerSemester: 'y' }, surprise: 1 }))]);
+        const now = JSON.parse(await saved());
+        expect(now.name === 'Odd' && Array.isArray(now.classesTaken) && !('surprise' in now) && now.plannerSettings.creditsPerSemester === 15, 'the odd parts were not cleaned up');
+        for (const p of PAGES) await checkPage(page, base + p);
       } finally { await page.context().close(); }
     });
 
