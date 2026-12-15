@@ -76,9 +76,7 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     const raw = store.get(AdvisorProfile.STORAGE_KEY);
     if (!raw || sampleActive()) return false;
     try {
-      const p = JSON.parse(raw);
-      return Boolean(p.name || p.major || p.careerGoal || (p.classesTaken && p.classesTaken.length)
-        || (p.resume && p.resume.entries && p.resume.entries.length) || (p.friends && p.friends.length));
+      return AdvisorProfile.isStarted(JSON.parse(raw));
     } catch { return false; }
   }
 

@@ -7,8 +7,8 @@ Thanks for trying this! It takes about 10 minutes.
 ## What it is
 
 A free planner for BYU–Hawaii business students (Accounting or Business
-Management) who plan to transfer to BYU Provo. You fill in your goals and the
-classes you've taken. It then:
+Management), whether you're transferring to BYU Provo or staying to graduate.
+You fill in your goals and the classes you've taken. It then:
 
 - plans your remaining semesters,
 - checks which classes count at BYU, using BYU's own transfer records,

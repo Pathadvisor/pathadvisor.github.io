@@ -29,6 +29,13 @@ for (let y = thisYear - 1; y <= thisYear + 8; y++) {
 AdvisorProfile.byuTermOptions(profile.transferTerm)
   .forEach((o) => $('transferTerm').add(new Option(o.label, o.value)));
 
+// School names come from data-paths.js, so another school can be added there.
+document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = DataFiles.schools[e.dataset.school]; });
+
+// First visit: say who the app is for instead of showing two zeros.
+const firstVisit = !AdvisorProfile.isStarted(profile);
+$('welcome').hidden = !firstVisit;
+
 // Put saved answers back into the form.
 function fillProfileForm() {
   $('name').value = profile.name;
@@ -36,7 +43,8 @@ function fillProfileForm() {
   $('major').value = profile.major;
   $('concentration').value = profile.concentration;
   showConcentration();
-  $('transferSchool').value = profile.transferSchool;
+  $(AdvisorProfile.isStaying(profile) ? 'path-stay' : 'path-transfer').checked = true;
+  showTransferTerm();
   $('transferTerm').value = profile.transferTerm;
   $('careerGoal').value = profile.careerGoal;
   $('gradMonth').value = profile.graduation.month;
@@ -72,7 +80,6 @@ profileForm.addEventListener('input', () => {
   showConcentration();
   // Only Business Management has concentrations.
   profile.concentration = profile.major === 'Business Management' ? $('concentration').value : '';
-  profile.transferSchool = $('transferSchool').value.trim();
   profile.transferTerm = $('transferTerm').value;
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
@@ -82,6 +89,25 @@ profileForm.addEventListener('input', () => {
 // The Concentration dropdown only appears for Business Management.
 function showConcentration() {
   $('concentration-field').hidden = $('major').value !== 'Business Management';
+}
+
+// Transfer or stay. Staying clears the first semester at BYU too, because the
+// planner stops the BYU–Hawaii plan at that semester. It comes back if the
+// student switches back before leaving the page.
+let lastTransferTerm = '';
+document.querySelectorAll('input[name="path"]').forEach((radio) => radio.addEventListener('change', () => {
+  const staying = $('path-stay').checked;
+  if (staying) lastTransferTerm = $('transferTerm').value;
+  $('transferTerm').value = staying ? '' : lastTransferTerm;
+  profile.transferSchool = staying ? '' : DataFiles.schools.to;
+  profile.transferTerm = $('transferTerm').value;
+  showTransferTerm();
+  persist();
+}));
+
+// "First semester at BYU" only matters to students who transfer.
+function showTransferTerm() {
+  $('transferTerm-field').hidden = $('path-stay').checked;
 }
 
 // Pressing Enter in a text box shouldn't reload the page.
@@ -99,6 +125,7 @@ function formatCredits(n) {
 function renderSummary() {
   $('summary-credits').textContent = formatCredits(AdvisorProfile.creditsCompleted(profile));
   $('summary-classes').textContent = String(profile.classesTaken.length);
+  $('summary').hidden = firstVisit && !profile.classesTaken.length;
 }
 
 function renderClasses() {

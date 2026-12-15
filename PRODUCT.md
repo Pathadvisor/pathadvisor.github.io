@@ -8,9 +8,12 @@ web
 
 ## Users
 - **Now:** BYU–Hawaii business students (Accounting; Business Management with a Finance, Marketing or Supply Chain Management concentration) planning their path from freshman year to a first job, most of them transferring to BYU Provo. They use it on their phones between classes and on laptops when planning a semester.
-- **Direction (confirmed by Preston):** grow beyond transfer students into everything an academic advisor does, available anywhere, anytime: course selection, choosing professors, and more than an advisor can offer.
+- **Both paths count:** students who transfer to BYU Provo and students who stay at BYU–Hawaii to graduate.
+- **Direction (confirmed by Preston):** students at any US school, starting with BYU–Hawaii and adding schools once this one works well.
 
 ## Product Purpose
+**PathAdvisor is an academic advisor at every student's fingertips, any time, any place.** It aims to do everything a good advisor does, and more, from freshman year (or wherever a student is now) to their first job and beyond.
+
 Help a student plan every semester, know which classes count, and hit career milestones so they graduate on time and land an internship or job. Success means:
 - Students graduate on time, with no wasted semesters or classes that don't transfer.
 - Students hit internship and recruiting deadlines with a résumé ready.
@@ -19,6 +22,18 @@ Help a student plan every semester, know which classes count, and hit career mil
 ## Positioning
 A free advisor that is always available and built on fixed rules: official catalogs and transfer guides decide what counts, and the app explains the plan around them. It never guesses whether a class transfers.
 
+## What students can do
+| A student wants to… | PathAdvisor | Status |
+| --- | --- | --- |
+| Know what to take, and when | Semester plan with prerequisites in order | built |
+| Know what counts and transfers | Answers from official catalogs and transfer records, with the source | built for BYU–Hawaii → BYU Provo |
+| Graduate on time, for less | Cost of each semester; What If comparisons | built |
+| Land an internship or job | Career steps, recruiting deadlines, résumé, job gap check | built; to be made more personal |
+| Know what to do this week | A personal checklist with progress | planned |
+| Just ask | A chat advisor that knows their plan | planned (today: Copy for AI) |
+| Plan grad school and early career | Tests, deadlines, certifications | later |
+| Learn from people ahead of them | Alumni mentors | later |
+
 ## Operating Context
 Students fill in a Goals Profile once (or import classes from a degree audit, transcript or Canvas list), then return to the planner, transfer check, career timeline and recruiting radar each semester. They copy their plan into a free AI chat to ask questions, and share plans with friends by link.
 
@@ -26,8 +41,11 @@ Students fill in a Goals Profile once (or import classes from a degree audit, tr
 - Pages: Goals Profile, Import my classes, Semester Planner (with costs), Transfer Check, Career Timeline, Ask the Advisor (Copy for AI), What If mode, Résumé, Job Gap Finder, Recruiting Radar, Plan with Friends.
 - Plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages. Data is saved only in the student's browser (localStorage key `advisorProfile`); no accounts, no server, no API keys in the browser.
 - Official data lives in `data/` with sources and retrieval dates, updated yearly.
+- **Decided (December 2026):**
+  - With no official source, the app never guesses. It says so and points to the office or form that can confirm.
+  - Students will land on a "My Path" home (planned): where they are, this week's action items, their next semester, and a way to ask the advisor.
+  - New features read school names and rules from data (`data/<school>/<year>/`, `js/shared/data-paths.js`), not from words written into pages.
 - **Open decisions:**
-  - How the "replace an advisor" direction fits the current rule that, when a source is missing, the app tells the student to confirm with their advisor. The rule stays until decided.
   - Choosing professors: there is no professor data in the app yet; any ratings would need a real, allowed source.
   - Majors beyond business and schools beyond BYU–Hawaii → BYU Provo.
 

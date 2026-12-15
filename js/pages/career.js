@@ -51,20 +51,21 @@ function render() {
   const steps = timeline.buildSteps(dates);
   const showTips = $('showTips').checked;
   const programName = AdvisorProfile.byuProgram(profile);
+  const staying = AdvisorProfile.isStaying(profile);
 
   // --- Summary ---
   $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : 'Not set yet';
-  $('summary-deadline').textContent = dates.deadlineText || 'Not set yet';
+  $('summary-deadline').textContent = dates.deadlineText || (staying ? 'Not needed' : 'Not set yet');
   $('goal').textContent = profile.careerGoal || 'Not set yet';
-  $('program').textContent = programName;
+  $('program').textContent = staying ? 'Not transferring' : programName;
 
   // --- Alerts ---
   const alerts = $('alerts');
   alerts.innerHTML = '';
-  if (!dates.transfer) {
+  if (!dates.transfer && !staying) {
     alerts.append(notice('warning', 'Choose your first semester at BYU on your Goals Profile to see your BYU Marriott application dates.',
       { text: 'Go to Goals Profile', href: 'index.html' }));
-  } else if (timeline.sortKey(dates.transfer) <= timeline.sortKey(dates.now)) {
+  } else if (dates.transfer && timeline.sortKey(dates.transfer) <= timeline.sortKey(dates.now)) {
     alerts.append(notice('warning', `Your first semester at BYU (${dates.transfer.label}) is in the past. Update it on your Goals Profile if your plans changed.`,
       { text: 'Go to Goals Profile', href: 'index.html' }));
   }

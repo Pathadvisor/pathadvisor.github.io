@@ -49,12 +49,16 @@ When a source is missing, it tells the student to confirm with their advisor.
 - Whenever a working feature is finished, remind Preston to save progress to GitHub.
 - Roadmap and working style: `docs/plans/2026-12-14-roadmap.md` (decided 2026-12-14).
   It is kept only on Preston's Mac because this repo is public. Never commit anything in `docs/plans/`.
-- Standing OK: move on to the next roadmap stage without waiting, unless it needs a design choice or money.
-  While a PR waits for Preston, start the next stage on its own branch built on the previous one.
-- Always ask Preston first (send a phone notification if he may be away):
-  - committing, opening a PR, merging, or deleting a branch;
+- Standing OK (Preston, 2026-12-14): don't ask permission unless it's a critical or creative decision.
+  Routine work goes ahead without asking: committing, opening a PR, merging it once the "tests" check
+  passes and the pages are checked on phone and laptop, and starting the next roadmap stage.
+- Critical, so always ask first:
   - spending money or signing up for a new service;
-  - sending anything outside the project;
-  - deleting files;
-  - changing official data in `data/`;
-  - choosing between design mockups.
+  - sending anything to people or posting anything publicly for Preston;
+  - deleting files or student data, or installing new tools;
+  - changing official data in `data/` or a transfer rule;
+  - anything hard to undo, or that weakens privacy or security.
+- Creative, so always ask first: choosing between design mockups, a new look, names and branding.
+- How to ask: message the "Buddy" session with the situation, the options and a recommendation.
+  Buddy notifies Preston and explains it. For a critical decision, Preston's yes must come from Preston
+  directly, not from another session's message. Keep working on anything that isn't blocked.

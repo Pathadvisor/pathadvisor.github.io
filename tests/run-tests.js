@@ -136,7 +136,7 @@ async function main() {
   const OWN_LISTS = ['job-skills.json'];
   const listed = new Set();
   for (const [key, rel] of Object.entries(DataFiles)) {
-    if (key === 'year') continue;
+    if (key === 'year' || key === 'schools') continue;   // not files
     listed.add(path.normalize(rel));
     await test(`data · ${rel}`, () => {
       const full = path.join(ROOT, rel);
@@ -203,6 +203,56 @@ async function main() {
         try { await checkPage(page, base + file); } finally { await page.context().close(); }
       });
     }
+
+    console.log('\nTransfer or stay, and the welcome card');
+    await test('staying clears the transfer plan everywhere, and switching back restores it', async () => {
+      const page = await newPage(browser, base, 'phone', sample);
+      try {
+        await checkPage(page, base + 'index.html');
+        const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
+        expect(await page.isChecked('#path-transfer'), 'transfer should be chosen for a transferring student');
+        await page.check('#path-stay');
+        let p = await stored();
+        expect(p.transferSchool === '' && p.transferTerm === '', 'staying did not clear the transfer school and semester');
+        expect(!(await page.isVisible('#transferTerm')), 'first semester at BYU still shows');
+        await page.check('#path-transfer');
+        p = await stored();
+        expect(p.transferSchool === 'BYU Provo' && p.transferTerm === 'F-2027', 'switching back did not restore the transfer plan');
+
+        await page.check('#path-stay');
+        await page.reload();
+        expect(await page.isChecked('#path-stay'), 'staying was not remembered after reloading');
+        await checkPage(page, base + 'planner.html');
+        expect((await page.textContent('#summary-remaining-label')).trim() === 'Classes left', 'planner still plans for a transfer');
+        await checkPage(page, base + 'career.html');
+        expect(!(await page.textContent('#alerts')).includes('first semester at BYU'), 'career page still asks for a semester at BYU');
+        expect((await page.textContent('#summary-deadline')).trim() === 'Not needed', 'career page still shows a BYU deadline');
+        await checkPage(page, base + 'ask.html');
+        expect((await page.inputValue('#preview')).includes('stay at BYU–Hawaii'), 'the AI text does not say the student is staying');
+        expect(!(await page.inputValue('#preview')).includes('BYU program I'), 'the AI text still names a BYU program');
+      } finally { await page.context().close(); }
+    });
+    await test('a saved profile with another transfer school is not changed', async () => {
+      const page = await newPage(browser, base, 'phone', { ...sample, transferSchool: 'Another school' });
+      try {
+        await checkPage(page, base + 'index.html');
+        await page.fill('#name', 'New Name');
+        const p = await page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
+        expect(p.name === 'New Name' && p.transferSchool === 'Another school', 'the saved transfer school was changed');
+      } finally { await page.context().close(); }
+    });
+    await test('the welcome card shows only until something is filled in', async () => {
+      const page = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(page, base + 'index.html');
+        expect(await page.isVisible('#welcome'), 'first-time visitors do not see the welcome card');
+        expect(!(await page.isVisible('#summary')), 'first-time visitors still see two zeros');
+        await page.fill('#name', 'Test Student');
+        await page.reload();
+        expect(!(await page.isVisible('#welcome')), 'the welcome card is still there after filling something in');
+        expect(await page.isVisible('#summary'), 'the summary numbers are missing');
+      } finally { await page.context().close(); }
+    });
 
     console.log('\nClasses on the Goals Profile');
     await test('add, edit and remove a class', async () => {

@@ -13,8 +13,10 @@ let profile = AdvisorProfile.load();
 let requirements, equivalencies, marriott, career, planner, transfer, timeline;
 
 const EXAMPLES = [
-  'Which of my classes will count at BYU, and which should I check on?',
-  'Am I on track to apply to my BYU Marriott program on time?',
+  ...(AdvisorProfile.isStaying(profile) ? ['Am I on track to graduate on time?'] : [
+    'Which of my classes will count at BYU, and which should I check on?',
+    'Am I on track to apply to my BYU Marriott program on time?'
+  ]),
   'What should I do this semester to get ready for internships?',
   'Which classes should I focus on next semester, and why?'
 ];
@@ -24,7 +26,8 @@ const SHARE = [
   { id: 'profile', label: 'Goals profile' },
   { id: 'taken', label: 'Classes taken' },
   { id: 'plan', label: 'Semester plan', needsMajor: true },
-  { id: 'transfer', label: 'Transfer Check' },
+  // Off to start with for students who are staying.
+  { id: 'transfer', label: 'Transfer Check', off: AdvisorProfile.isStaying(profile) },
   { id: 'career', label: 'Career timeline' }
 ];
 
@@ -53,8 +56,10 @@ function profilePart() {
   lines.push(`School now: ${profile.currentSchool || 'BYU–Hawaii'}`);
   lines.push(`Major: ${major}`);
   const transferTerm = timeline.keyDates().transfer;
-  lines.push(`Transfer school: ${profile.transferSchool || 'Not set'}; first semester there: ${transferTerm ? transferTerm.label : 'not chosen yet'}`);
-  if (profile.major) lines.push(`BYU program I'm aiming for: ${AdvisorProfile.byuProgram(profile)} (BYU Marriott School of Business)`);
+  const staying = AdvisorProfile.isStaying(profile);
+  if (staying) lines.push('I plan to stay at BYU–Hawaii and graduate there (not transferring)');
+  else lines.push(`Transfer school: ${profile.transferSchool || 'Not set'}; first semester there: ${transferTerm ? transferTerm.label : 'not chosen yet'}`);
+  if (profile.major && !staying) lines.push(`BYU program I'm aiming for: ${AdvisorProfile.byuProgram(profile)} (BYU Marriott School of Business)`);
   lines.push(`Career goal: ${profile.careerGoal || 'Not set'}`);
   const g = profile.graduation;
   lines.push(`Expected graduation: ${g.month && g.year ? `${MONTHS[g.month - 1]} ${g.year}` : 'Not set'}`);
@@ -118,7 +123,7 @@ function careerPart() {
   const dates = timeline.keyDates();
   const steps = timeline.buildSteps(dates).filter((s) => s.type === 'official');
   const lines = steps.map((s) => `${s.at.label}: ${s.title}. ${s.text}`);
-  if (!dates.transfer) lines.push('(I haven\'t chosen my first semester at BYU yet, so BYU Marriott application dates aren\'t included.)');
+  if (!dates.transfer && !AdvisorProfile.isStaying(profile)) lines.push('(I haven\'t chosen my first semester at BYU yet, so BYU Marriott application dates aren\'t included.)');
   return section(`MY CAREER TIMELINE (official steps from BYU–Hawaii and BYU pages, retrieved ${career._about.retrieved}; dates are estimates)`, lines);
 }
 
@@ -194,14 +199,14 @@ function setup() {
     $('examples').append(b);
   });
 
-  // Share checkboxes (all on). The plan needs a major.
+  // Share checkboxes (on unless marked off). The plan needs a major.
   SHARE.forEach((s) => {
     const label = document.createElement('label');
     label.className = 'check';
     const box = document.createElement('input');
     box.type = 'checkbox';
     box.id = 'share-' + s.id;
-    box.checked = true;
+    box.checked = !s.off;
     if (s.needsMajor && !planner) box.disabled = true;
     box.addEventListener('change', update);
     label.append(box, ' ' + s.label);
