@@ -103,7 +103,7 @@ function build() {
   const radar = planner && createRadar(profile, { radarData, planner, timeline });
   path = createMyPath(profile, {
     radarData, planner, timeline, radar, transfer,
-    costs: createCostEstimator(profile, costData),
+    costs: createCostEstimator(profile, costData, planner),
     // BYU's total is only used when the data has it, with its source.
     totals: { byuh: requirements.university.totalCredits, byu: data.marriott.graduation },
     plannerFor: (n) => plannerOf({ ...profile, plannerSettings: { ...profile.plannerSettings, creditsPerSemester: n } })
@@ -596,6 +596,7 @@ function drawEstimate(e) {
   const source = e.transferring ? (data.marriott.graduation || {}).source : data.requirements.university.source;
   $('grad-fine').replaceChildren(...['An estimate from ', source ? link(`${e.total} total credits`, source, 'src') : `${e.total} total credits`,
     ` and ${DataFiles.year.replace('-', '–')} costs (${costs.tuitionRate === 'nonMember' ? 'non-member' : 'member'} tuition, ${LIVING[costs.living] || 'on-campus'}). `,
+    ...(e.limited ? [`Spring counts ${data.requirements.creditLimits.perTerm.S} credits at most, `, link('BYU–Hawaii\'s limit', data.requirements.creditLimits.source, 'src'), ' without your program dean\'s approval. '] : []),
     e.heldByPlan ? 'Your class order sets this date, so more credits may not move it. ' : 'Your major\'s class order can change it. ',
     'Moving this doesn\'t change your plan.']);
 

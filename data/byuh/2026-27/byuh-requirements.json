@@ -8,6 +8,7 @@
       "businessManagement": "https://catalog.byuh.edu/business-management-bs",
       "university": "https://catalog.byuh.edu/curriculum-requirements",
       "religion": "https://catalog.byuh.edu/religious-education",
+      "creditLimits": "https://policies.byuh.edu/enrollment-policy",
       "coursePages": "https://catalog.byuh.edu/<course-code>, e.g. https://catalog.byuh.edu/math-107 and https://catalog.byuh.edu/course/engl-315"
     },
     "howToRead": {
@@ -15,7 +16,8 @@
       "prereqs": "A list of requirements that must ALL be met. Each requirement is a list of options; ANY one option meets it. An option is a course (with an optional minimum grade) or a placement test.",
       "minGrade": "Lowest grade that counts. Missing = any passing grade.",
       "minCredits": "Credits the student must already have (class standing).",
-      "schedulable": "false = listed only as an alternative prerequisite; the planner never adds it to a plan."
+      "schedulable": "false = listed only as an alternative prerequisite; the planner never adds it to a plan.",
+      "creditLimits": "Most credits a student in good academic standing can take each semester without approval (Enrollment Policy, section 1.2.9). More needs the major program dean's permission and signature."
     },
     "catalogNotes": [
       "The University Requirements page lists the first-semester course as 'STDEV 101 Holokai Foundations (2)', but the same page also mentions 'STDEV 100R class – Holokai Foundations'. Confirm the course number with an advisor.",
@@ -26,6 +28,14 @@
 
   "terms": ["F", "W", "S"],
   "termNames": { "F": "Fall", "W": "Winter", "S": "Spring" },
+
+  "creditLimits": {
+    "perTerm": { "F": 18, "W": 18, "S": 12 },
+    "source": "https://policies.byuh.edu/enrollment-policy",
+    "requestPage": "https://registrar.byuh.edu/credit-overload",
+    "sourceLastModified": "2026-09-26",
+    "retrieved": "2026-12-15"
+  },
 
   "placementTests": {
     "math": "Score 24 on the Math section of the ACT or 590 on the Math section of the SAT"

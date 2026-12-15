@@ -103,6 +103,10 @@ date it was retrieved. See `data/README.md`.
   On iPhones, the home-screen app may keep its own saved data, separate from Safari, so students
   who already have a plan may need to move it over with "Back up my plan".
 
+- **Credit limits** (`planner.loadFor(term)` in `js/engines/planner-engine.js`): the student's
+  credits per semester, kept within BYU–Hawaii's official limit (`creditLimits` in
+  `byuh-requirements.json`). Plans, costs, career dates and the graduation estimate all use it.
+  BYU semesters use the student's own choice, because that limit isn't BYU's.
 - **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
   each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.
   Students who are staying at BYU–Hawaii skip the Transfer Check. Students who opened My Path in

@@ -135,7 +135,8 @@ function renderCosts(semesters, transfer) {
   box.innerHTML = '';
   const fw = costs.byuhSemester('F');
   const sp = costs.byuhSemester('S');
-  const credits = profile.plannerSettings.creditsPerSemester;
+  const credits = planner.loadFor('F');
+  const spring = planner.loadFor('S');
 
   const table = el('table', 'compare cost-table');
   const head = el('thead');
@@ -149,7 +150,7 @@ function renderCosts(semesters, transfer) {
     if (strong) tr.className = 'is-total';
     body.append(tr);
   };
-  row(`Tuition (${credits} credits)`, fw.tuition, sp.tuition);
+  row(`Tuition (${credits} credits${spring < credits ? `, ${spring} in Spring` : ''})`, fw.tuition, sp.tuition);
   row('Food, housing, books and other costs', fw.living, sp.living);
   row('One BYU–Hawaii semester', fw.total, sp.total, true);
   table.append(head, body);
@@ -209,7 +210,8 @@ function notice(kind, text, items, noun) {
 
 function fillSettings() {
   const s = profile.plannerSettings;
-  $('creditsPerSemester').value = s.creditsPerSemester;
+  $('creditsPerSemester').value = planner.loadFor('F');
+  $('credits-limit').innerHTML = creditLimitText(data.creditLimits);
   ['F', 'W', 'S'].forEach((t) => { $('term-' + t).checked = Boolean(s.terms[t]); });
   $('mathPlacement').checked = s.mathPlacement;
 
@@ -240,8 +242,10 @@ function fillSettings() {
 // What the folded settings say while closed, e.g. "15 credits · Fall, Winter, Spring"
 function describeSettings() {
   const s = profile.plannerSettings;
+  const credits = planner.loadFor('F');
+  const spring = planner.loadFor('S');
   const terms = [['F', 'Fall'], ['W', 'Winter'], ['S', 'Spring']].filter(([t]) => s.terms[t]).map(([, n]) => n);
-  $('settings-summary').textContent = `Change: ${s.creditsPerSemester} credits · ${terms.join(', ') || 'no semesters chosen'}`;
+  $('settings-summary').textContent = `Change: ${credits} credits${s.terms.S && spring < credits ? ` (${spring} in Spring)` : ''} · ${terms.join(', ') || 'no semesters chosen'}`;
   const rate = $('tuitionRate').selectedOptions[0];
   const living = $('living').selectedOptions[0];
   $('cost-summary').textContent = `Change: ${rate ? rate.text : ''} · ${living ? living.text : ''}`;
@@ -264,8 +268,8 @@ $('settings-form').addEventListener('submit', (e) => e.preventDefault());
 
 $('creditsPerSemester').addEventListener('change', () => {
   const n = Math.round(Number($('creditsPerSemester').value));
-  // Keep it between 3 and 24 so every class can fit.
-  profile.plannerSettings.creditsPerSemester = Math.min(24, Math.max(3, n || 15));
+  // At least 3 so every class can fit, and no more than the school's limit.
+  profile.plannerSettings.creditsPerSemester = Math.min(data.creditLimits.perTerm.F, Math.max(3, n || 15));
   $('creditsPerSemester').value = profile.plannerSettings.creditsPerSemester;
   saveAndRender();
 });
@@ -320,8 +324,8 @@ Promise.all([
   .then(([json, equivalencies, marriott, costJson]) => {
     data = json;
     costData = costJson;
-    costs = createCostEstimator(profile, costData);
     planner = createPlanner(profile, data, { transferValue: transferValue(profile, { equivalencies, marriott }) });
+    costs = createCostEstimator(profile, costData, planner);
     if (!data.majors[profile.major]) {
       showSetup('Pick your major on the Goals Profile, then come back here to see your plan. Add the classes you\'ve already taken there too, so they\'re left out of the plan.');
       return;

@@ -590,6 +590,26 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
+    await test('plans stay within BYU–Hawaii\'s credit limits, and the pages say why', async () => {
+      // A plan saved before the limits were added.
+      const page = await newPage(browser, base, 'phone', { ...sample, path: 'stay', transferSchool: '', transferTerm: '',
+        plannerSettings: { creditsPerSemester: 24, terms: { F: true, W: true, S: true } } });
+      try {
+        for (const [file, box, hint] of [['planner.html', '#creditsPerSemester', '#credits-limit'], ['whatif.html', '#wi-credits', '#wi-credits-limit']]) {
+          await checkPage(page, base + file);
+          expect(await page.inputValue(box) === '18', `${file} shows ${await page.inputValue(box)} credits`);
+          expect(/18 credits in Fall or Winter and 12 in Spring.*dean/.test(await page.textContent(hint)), `${file} does not explain the limit`);
+          expect(await page.locator(`${hint} a[href*="byuh.edu"]`).count() === 2, `${file} is missing the official links`);
+        }
+        await checkPage(page, base + 'planner.html');
+        expect((await page.textContent('#settings-summary')).includes('18 credits (12 in Spring)'), `the settings say: ${await page.textContent('#settings-summary')}`);
+        await page.evaluate(() => { document.querySelector('#settings-fold').open = true; });
+        await page.fill('#creditsPerSemester', '21');
+        await page.press('#creditsPerSemester', 'Tab');
+        expect(await page.inputValue('#creditsPerSemester') === '18', 'more than 18 credits was accepted');
+      } finally { await page.context().close(); }
+    });
+
     console.log('\nMy Path, the one-screen home (my-path.html)');
     await testMyPath(browser, base);
 

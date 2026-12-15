@@ -22,7 +22,7 @@
 
    Use: const path = createMyPath(profile, { radarData, planner, timeline, radar, transfer, costs, totals, plannerFor });
         (planner, timeline, radar and transfer may be null when no major is picked.)
-        costs       createCostEstimator(profile, costData)
+        costs       createCostEstimator(profile, costData, planner)
         totals      credits a degree takes, from data/: { byuh: 120, byu: { totalCredits, residencyCredits } }
                     Leave byu out when there's no official source for it.
         plannerFor  (credits) => a planner for that many credits each semester
@@ -363,7 +363,8 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
      6. When the student would graduate (an estimate)
      Counts credits only: finished, in progress, then the next
      planned semester, then `credits` in each one after that, up to
-     the official total. It never finishes before the planner does.
+     the official total. BYU–Hawaii semesters stay within its credit
+     limit. It never finishes before the planner does.
      --------------------------------------------------------- */
 
   const END = { W: ['April', 4], S: ['June', 6], F: ['December', 12] };
@@ -404,7 +405,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       // BYU–Hawaii semesters follow the student's plan. At BYU, count Fall and Winter.
       if (here ? !profile.plannerSettings.terms[t.term] : t.term === 'S') continue;
       const first = here && !semesters.length;
-      const load = first ? planned(t) || BYUH_LOAD() : here && transferring ? BYUH_LOAD() : credits;
+      const load = !here ? credits : (first && planned(t)) || planner.loadFor(t.term, transferring ? BYUH_LOAD() : credits);
       const n = Math.min(load, Math.max(left, here ? 0 : residency - atByuCredits));
       if (n <= 0) continue;
       left = Math.max(0, left - n);
@@ -435,6 +436,8 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
 
     return {
       missing, total, done, waiting, current, credits, segments, semesters, heldByPlan, transferring,
+      // Semesters where the school's limit is lower than `credits`.
+      limited: !transferring && semesters.slice(1).some((s) => planner.loadFor(s.term, credits) < credits),
       // Attending now, but no classes added for it, so its credits aren't counted.
       notAdded: !there && !current && profile.plannerSettings.terms[now.key[0]] ? now.label : null,
       next: segments.find((x) => x.kind === 'next') || null,

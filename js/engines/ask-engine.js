@@ -82,7 +82,9 @@ function createAskText(profile, { requirements, equivalencies, marriott, career,
     const lines = semesters.map((s) =>
       `${planner.termName(s.term)} ${s.year} (${s.credits} credits): ` +
       s.courses.map((c) => `${c.code} ${c.title}${c.retake ? ' (retake)' : ''}`).join('; '));
-    if (!lines.length) lines.push(leftAtTransfer.length ? 'No BYU–Hawaii semesters left before I transfer.' : 'No classes left to plan.');
+    const most = requirements.creditLimits.perTerm;
+    lines.push(`BYU–Hawaii's limit without my major program dean's approval: ${most.F} credits in Fall or Winter, ${most.S} in Spring.`);
+    if (!semesters.length) lines.push(leftAtTransfer.length ? 'No BYU–Hawaii semesters left before I transfer.' : 'No classes left to plan.');
     const transferTerm = planner.transferTerm();
     if (transferTerm) lines.push(`The plan stops before ${transferTerm.label}, when I start at BYU, and puts classes that count at BYU first (based on BYU's transfer records).`);
     const flags = [...notes, ...unplaced.map((n) => `${n.code} couldn't be placed in the plan.`)];

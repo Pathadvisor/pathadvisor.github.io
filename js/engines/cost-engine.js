@@ -8,10 +8,11 @@
    Costs are estimates. Amounts are [low, high] ranges because the
    official food-and-housing figures are ranges.
 
-   Use: const costs = createCostEstimator(profile, costData);
+   Use: const costs = createCostEstimator(profile, costData, planner);
+   (planner keeps BYU–Hawaii semesters within the school's credit limit)
    ========================================================= */
 
-function createCostEstimator(profile, data) {
+function createCostEstimator(profile, data, planner = null) {
   const settings = () => ({ tuitionRate: 'member', living: 'onCampus', salary: null, ...(profile.costSettings || {}) });
   const rate = () => (settings().tuitionRate === 'nonMember' ? 'nonMember' : 'member');
 
@@ -34,7 +35,8 @@ function createCostEstimator(profile, data) {
   }
 
   // One BYU–Hawaii semester. term: 'F' | 'W' | 'S'.
-  function byuhSemester(term, credits = load()) {
+  function byuhSemester(term, wanted = load()) {
+    const credits = planner ? planner.loadFor(term, wanted) : wanted;
     const tuition = tuitionFrom(data.byuh.tuition[term === 'S' ? 'S' : 'FW'], credits);
     const living = livingFrom(data.byuh);
     return { tuition, living, total: [tuition + living[0], tuition + living[1]] };

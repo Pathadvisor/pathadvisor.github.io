@@ -46,7 +46,6 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
     const today = new Date();
     const now = { year: today.getFullYear(), month: today.getMonth() + 1, label: 'Now' };
     const settings = profile.plannerSettings;
-    const limit = settings.creditsPerSemester;
     const creditsNow = profile.classesTaken
       .filter((c) => c.grade !== 'E')
       .reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
@@ -62,7 +61,7 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
       if (!planner.beforeTransfer(t)) break;   // same rule as the semester planner
       if (settings.terms[t.term]) {
         semesters.push({ ...point, creditsAtStart: credits });
-        credits += limit;
+        credits += planner.loadFor(t.term);
       }
       t = planner.nextTerm(t);
     }
@@ -86,7 +85,7 @@ function createCareerTimeline(profile, { career, marriott, planner }) {
     // each BYU Fall/Winter semester before June (Winter start: just that Winter;
     // Spring, Summer or Fall start: that Fall and the next Winter).
     const byuSemesters = transfer.code === 'W' ? 1 : 2;
-    const creditsAtApplication = creditsAtTransfer + byuSemesters * limit;
+    const creditsAtApplication = creditsAtTransfer + byuSemesters * settings.creditsPerSemester;
 
     return {
       ...dates,
