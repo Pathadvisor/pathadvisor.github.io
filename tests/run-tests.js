@@ -169,13 +169,18 @@ async function testMyPath(browser, base) {
       for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 } });
     }
   });
-  await test('on a phone, a normal week stays close to one screen', async () => {
+  await test('on a phone, a normal week fits above the menu', async () => {
     for (const [day, who] of [['2027-04-06', ALEX_MOVES], ['2027-04-06', ALEX_STAYS], ['2027-05-04', ALEX_STAYS]]) {
       await on(day, who, async (page) => {
+        // Tests run without the real font (see newPage), and each computer's stand-in has its own
+        // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
+        await page.addStyleTag({ content: `
+          @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
+          @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
+        const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
+        expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
         const gap = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top - document.querySelector('.tiles').getBoundingClientRect().bottom);
-        // These tests run without the real font (see newPage), and the stand-in is wider, so a
-        // few lines wrap. With Nunito it ends about 50px above the menu. This catches big changes.
-        expect(gap > -80, `the two boxes end ${Math.round(-gap)}px under the menu`);
+        expect(gap >= 0, `the two boxes end ${Math.round(-gap)}px under the menu`);
       });
     }
   });
