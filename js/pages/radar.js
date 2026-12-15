@@ -89,10 +89,6 @@ function render() {
   renderGroups($('later'), later);
   $('later-section').hidden = !later.length;
 
-  const next = soon.find((r) => !profile.radarDone[r.key]);
-  $('summary-next').textContent = next ? monthKey(next.date) : '–';
-  $('summary-next-label').textContent = next ? `Next: ${next.title}` : 'Next reminder';
-  $('summary-count').textContent = String(soon.length);
   $('download-ics').disabled = !reminders.some((r) => !profile.radarDone[r.key]);
 }
 

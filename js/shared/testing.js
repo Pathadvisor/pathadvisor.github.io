@@ -133,8 +133,6 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     button.textContent = 'Clear sample';
     button.addEventListener('click', clearSample);
     banner.append(text, button);
-    // After the summary numbers, so they still sit on the header's edge
-    const summary = main.querySelector(':scope > .summary');
-    if (summary) summary.after(banner); else main.prepend(banner);
+    main.prepend(banner);
   }
 })();

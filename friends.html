@@ -2,65 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Plan with Friends · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#24111C">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="together">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="profile.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more is-current" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="profile.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html" aria-current="page"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Plan with Friends</h1>
       <p class="intro">Send a friend a link to your semester plan, add theirs, and see which classes you could take together. No accounts needed.</p>
     </div>
@@ -74,64 +32,66 @@
       <a class="btn btn-primary btn-link" href="profile.html">Go to Goals Profile</a>
     </section>
 
-    <div id="friends" hidden>
-      <section class="card" id="incoming" aria-labelledby="incoming-heading" hidden>
-        <h2 id="incoming-heading">A friend shared a plan</h2>
-        <p id="incoming-text"></p>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="incoming-add">Add to my friends</button>
-          <button type="button" class="btn btn-secondary" id="incoming-skip">Don't add</button>
-        </div>
-      </section>
+    <div id="friends" class="cols" hidden>
+      <div class="col">
+        <section class="card" id="incoming" aria-labelledby="incoming-heading" hidden>
+          <h2 id="incoming-heading">A friend shared a plan</h2>
+          <p id="incoming-text"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="incoming-add">Add to my friends</button>
+            <button type="button" class="btn btn-secondary" id="incoming-skip">Don't add</button>
+          </div>
+        </section>
 
-      <section class="card" aria-labelledby="share-heading">
-        <h2 id="share-heading">1. Share your plan</h2>
-        <div class="field">
-          <label for="share-name">Name your friends will see</label>
-          <input type="text" id="share-name" maxlength="40" autocomplete="given-name" aria-describedby="share-name-hint">
-          <p class="hint" id="share-name-hint">A first name is enough.</p>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="copy-link">Copy my share link</button>
-        </div>
-        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <div class="field" id="link-box" hidden>
-          <label for="share-link">Your share link</label>
-          <input type="text" id="share-link" readonly>
-        </div>
-        <p class="hint">The link holds your name, major and the BYU–Hawaii classes in your <a href="planner.html">Semester Planner</a> (<span id="share-count">0</span> classes). Nothing else. Send it only to friends. If your plan changes, send a new link.</p>
-      </section>
+        <section class="card lead" aria-labelledby="share-heading">
+          <h2 id="share-heading">1. Share your plan</h2>
+          <div class="field">
+            <label for="share-name">Name your friends will see</label>
+            <input type="text" id="share-name" maxlength="40" autocomplete="given-name" aria-describedby="share-name-hint">
+            <p class="hint" id="share-name-hint">A first name is enough.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy-link">Copy my share link</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="field" id="link-box" hidden>
+            <label for="share-link">Your share link</label>
+            <input type="text" id="share-link" readonly>
+          </div>
+          <p class="hint">The link holds your name, major and the BYU–Hawaii classes in your <a href="planner.html">Semester Planner</a> (<span id="share-count">0</span> classes). Nothing else. Send it only to friends. If your plan changes, send a new link.</p>
+        </section>
 
-      <section class="card" aria-labelledby="add-heading">
-        <h2 id="add-heading">2. Add a friend's plan</h2>
-        <div class="field">
-          <label for="friend-link">Paste the link a friend sent you</label>
-          <input type="text" id="friend-link" autocomplete="off">
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="add-friend">Add friend</button>
-        </div>
-        <p class="copy-status" id="add-status" role="status" aria-live="polite"></p>
-      </section>
+        <section class="card" aria-labelledby="add-heading">
+          <h2 id="add-heading">2. Add a friend's plan</h2>
+          <div class="field">
+            <label for="friend-link">Paste the link a friend sent you</label>
+            <input type="text" id="friend-link" autocomplete="off">
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="add-friend">Add friend</button>
+          </div>
+          <p class="copy-status" id="add-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <div class="col">
+        <section class="card" aria-labelledby="compare-heading">
+          <h2 id="compare-heading">3. Classes with friends</h2>
+          <div id="friend-list"></div>
+        </section>
 
-      <section class="card" aria-labelledby="compare-heading">
-        <h2 id="compare-heading">3. Classes with friends</h2>
-        <div id="friend-list"></div>
-      </section>
-
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">About planning with friends</h2>
-        <ul>
-          <li>Plans are compared using each student's Semester Planner. Only BYU–Hawaii catalog classes are shared.</li>
-          <li>The same class in the same semester doesn't mean the same section. Check the class schedule when you register.</li>
-          <li>Before moving a class to match a friend, check its prerequisites and when it's offered, and ask your advisor.</li>
-        </ul>
-      </section>
+        <section class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">About planning with friends</h2>
+          <ul>
+            <li>Plans are compared using each student's Semester Planner. Only BYU–Hawaii catalog classes are shared.</li>
+            <li>The same class in the same semester doesn't mean the same section. Check the class schedule when you register.</li>
+            <li>Before moving a class to match a friend, check its prerequisites and when it's offered, and ask your advisor.</li>
+          </ul>
+        </section>
+      </div>
     </div>
 
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
   </main>
-
 
   <footer class="site-footer">
     <div class="container">
@@ -140,9 +100,49 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more" aria-current="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html" aria-current="page">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
   <script src="js/shared/motion.js"></script>
   <script src="js/shared/profile-store.js"></script>
+  <script src="js/shared/nav.js"></script>
   <script src="js/shared/data-paths.js"></script>
   <script src="js/shared/testing.js"></script>
   <script src="js/shared/next-step.js"></script>

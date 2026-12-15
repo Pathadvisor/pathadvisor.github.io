@@ -13,8 +13,7 @@ const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
 let career, marriott, requirements, planner, timeline;
 
-// Phones show "Now" and fold later dates; wider screens open everything.
-const WIDE = window.matchMedia('(min-width: 960px)');
+// Only the first date starts open; the rest name what's due while closed.
 const foldState = new Map();   // folds the student opened or closed, kept across redraws
 function remember(details, key, openByDefault) {
   details.open = foldState.has(key) ? foldState.get(key) : openByDefault;
@@ -99,7 +98,8 @@ function render() {
   groups.forEach((grp, i) => {
     // Each date is a fold. While closed it still names what's due:
     // "June 30, 2028 · BYU Marriott application deadline".
-    const section = remember(el('details', 'card timeline-group'), 'when-' + grp.label, WIDE.matches || i === 0);
+    const section = remember(el('details', 'card timeline-group'), 'when-' + grp.label, i === 0);
+    section.style.zIndex = groups.length - i;   // each one tucks under the one before
     const summary = el('summary', 'details-summary timeline-summary');
     const head = el('div', 'timeline-head');
     const more = grp.steps.length - 1;
@@ -115,7 +115,7 @@ function render() {
     section.append(stepList(foldTips ? official : grp.steps));
     if (foldTips) {
       const label = (open) => `${open ? 'Hide' : 'Show'} ${tips.length} general tips`;
-      const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, WIDE.matches);
+      const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, false);
       const sum = el('summary', 'details-summary', label(fold.open));
       fold.addEventListener('toggle', () => { sum.textContent = label(fold.open); });
       fold.append(sum, stepList(tips));

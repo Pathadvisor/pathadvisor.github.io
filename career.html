@@ -2,120 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Career Timeline · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#24111C">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="career">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="profile.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="profile.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html" aria-current="page">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Career Timeline</h1>
       <p class="intro">When to build your résumé, join clubs, network, do internships and apply to your BYU program.</p>
-      <p class="ask-nudge">Questions about your plan? <a href="ask.html">Ask the Advisor</a></p>
     </div>
   </header>
 
   <main id="main" class="container">
-
-    <!-- Summary: updated by career.js -->
-    <section class="summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading" class="visually-hidden">Key dates</h2>
-      <div class="stat">
-        <span class="stat-number stat-small" id="summary-internship">–</span>
-        <span class="stat-label">BYU–Hawaii internship eligible</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number stat-small" id="summary-deadline">–</span>
-        <span class="stat-label">BYU Marriott application due</span>
-      </div>
-    </section>
-
     <section class="card" id="load-error" hidden>
       <h2>Couldn't load the timeline data</h2>
       <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
     </section>
 
-    <div id="career" hidden>
-      <section class="card" aria-labelledby="about-you-heading">
-        <h2 id="about-you-heading">Your timeline</h2>
-        <p>Career goal: <strong id="goal"></strong><br>
-           BYU program: <strong id="program"></strong></p>
-        <p class="hint">Change these on your <a href="profile.html">Goals Profile</a> and <a href="transfer.html">Transfer Check</a>.</p>
-        <label class="check"><input type="checkbox" id="showTips" checked> Show general tips</label>
-      </section>
+    <div id="career" class="cols" hidden>
+      <div class="col">
+        <section aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="visually-hidden">Timeline</h2>
+          <div class="stack" id="timeline"></div>
+        </section>
+      </div>
+      <div class="col">
+        <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
+          <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
+          <div id="alerts"></div>
+        </section>
 
-      <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
-        <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
-        <div id="alerts"></div>
-      </section>
+        <!-- Summary: updated by career.js -->
+        <section class="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="visually-hidden">Key dates</h2>
+          <div class="stat">
+            <span class="stat-number stat-small" id="summary-internship">–</span>
+            <span class="stat-label">BYU–Hawaii internship eligible</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number stat-small" id="summary-deadline">–</span>
+            <span class="stat-label">BYU Marriott application due</span>
+          </div>
+        </section>
 
-      <section aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading" class="visually-hidden">Timeline</h2>
-        <div id="timeline"></div>
-      </section>
+        <section class="card" aria-labelledby="about-you-heading">
+          <h2 id="about-you-heading">Your timeline</h2>
+          <p>Career goal: <strong id="goal"></strong><br>
+             BYU program: <strong id="program"></strong></p>
+          <p class="hint">Change these on your <a href="profile.html">Goals Profile</a> and <a href="transfer.html">Transfer Check</a>.</p>
+          <label class="check"><input type="checkbox" id="showTips" checked> Show general tips</label>
+        </section>
 
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">About this timeline</h2>
-        <ul>
-          <li>Steps marked with a source come from official BYU–Hawaii or BYU pages. Steps marked <strong>General tip</strong> are common advice, not requirements.</li>
-          <li>Dates are estimates from your Goals Profile and planner settings (credits per semester, semesters attended). Your real credits may differ.</li>
-          <li>Employer recruiting dates aren't included because they differ by firm and field. Ask BYU–Hawaii Career Services or BYU Marriott advisement.</li>
-          <li>Deadlines and programs change. Always confirm with BYU Marriott advisement and BYU–Hawaii Career Services.</li>
-        </ul>
-        <p class="sources">Official facts retrieved <span id="retrieved"></span>.</p>
-      </section>
+        <section class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">About this timeline</h2>
+          <ul>
+            <li>Steps marked with a source come from official BYU–Hawaii or BYU pages. Steps marked <strong>General tip</strong> are common advice, not requirements.</li>
+            <li>Dates are estimates from your Goals Profile and planner settings (credits per semester, semesters attended). Your real credits may differ.</li>
+            <li>Employer recruiting dates aren't included because they differ by firm and field. Ask BYU–Hawaii Career Services or BYU Marriott advisement.</li>
+            <li>Deadlines and programs change. Always confirm with BYU Marriott advisement and BYU–Hawaii Career Services.</li>
+          </ul>
+          <p class="sources">Official facts retrieved <span id="retrieved"></span>.</p>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -126,9 +85,49 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html" aria-current="page">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
   <script src="js/shared/motion.js"></script>
   <script src="js/shared/profile-store.js"></script>
+  <script src="js/shared/nav.js"></script>
   <script src="js/shared/data-paths.js"></script>
   <script src="js/shared/testing.js"></script>
   <script src="js/shared/next-step.js"></script>

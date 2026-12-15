@@ -15,8 +15,7 @@ let planner = null;   // created once the data has loaded
 let costData = null;
 let costs = null;     // cost estimator (cost-engine.js)
 
-// Phones show one semester and fold the rest; wider screens open everything.
-const WIDE = window.matchMedia('(min-width: 960px)');
+// Only the first semester starts open; the rest name their classes and credits while closed.
 const foldState = new Map();   // folds the student opened or closed, kept across redraws
 
 // A fold that remembers the student's choice when the plan is redrawn.
@@ -78,8 +77,8 @@ function render() {
   }
   semesters.forEach((s, i) => {
     // Each semester is a fold: "Fall 2027 · 5 classes · 15 credits".
-    // Phones open only the first one; wider screens open them all.
-    const card = remember(el('details', 'card semester'), `semester-${s.term}-${s.year}`, WIDE.matches || i === 0);
+    const card = remember(el('details', 'card semester'), `semester-${s.term}-${s.year}`, i === 0);
+    card.style.zIndex = semesters.length - i;   // each one tucks under the one before
     const late = grad && planner.termIndex(s) > planner.termIndex(grad);
     if (late) card.classList.add('is-late');
     const summary = el('summary', 'details-summary semester-summary');
@@ -350,9 +349,6 @@ Promise.all([
       costLinks.append(a);
     });
     $('planner').hidden = false;
-    // Settings start open on wider screens, folded on phones
-    $('settings-fold').open = WIDE.matches;
-    $('cost-fold').open = WIDE.matches;
     fillSettings();
     fillCostSettings();
     render();

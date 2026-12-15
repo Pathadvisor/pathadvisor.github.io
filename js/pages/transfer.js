@@ -12,8 +12,6 @@
 
 const $ = (id) => document.getElementById(id);
 
-// The labels list is open on laptops and one tap away on phones
-$('key-fold').open = window.matchMedia('(min-width: 960px)').matches;
 let profile = AdvisorProfile.load();
 let requirements, equivalencies, marriott, planner, transfer;
 const defaultProgram = () => AdvisorProfile.defaultProgram(profile);
@@ -275,7 +273,6 @@ function fillProgramChoice() {
 // Students who are staying don't need this page: a short card says so.
 const staying = AdvisorProfile.isStaying(profile);
 $('staying').hidden = !staying;
-$('summary').hidden = staying;
 
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 

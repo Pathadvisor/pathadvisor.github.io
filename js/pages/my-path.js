@@ -694,8 +694,7 @@ function draw() {
   const name = (profile.name || '').trim().split(/\s+/)[0];
   const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   $('hello').textContent = `${name ? `Hi, ${name}.` : 'Hi.'} It's ${date}.`;
-  $('nav-transfer').hidden = !AdvisorProfile.isTransferring(profile);
-  $('nav-whatif').hidden = !$('nav-transfer').hidden;
+  drawMenu(profile);
   drawDeck();
   drawWarning();
   drawDates();
@@ -739,11 +738,7 @@ function start() {
   }
 }
 
-document.querySelectorAll('[data-dialog]').forEach((b) => b.addEventListener('click', () => (b.dataset.dialog === 'ask' ? openAsk() : $(b.dataset.dialog).showModal())));
-document.querySelectorAll('dialog').forEach((d) => {
-  d.querySelector('.x').addEventListener('click', () => d.close());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });      // a tap outside
-});
+$('ask-open').addEventListener('click', openAsk);   // nav.js opens and closes the other pop-ups
 $('sheet').addEventListener('close', putBack);
 $('ask-form').addEventListener('submit', copyQuestion);
 document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = DataFiles.schools[e.dataset.school]; });

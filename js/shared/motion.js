@@ -77,7 +77,7 @@
   });
 
   // ---- 3. Small celebrations ----
-  const COLORS = ['#FF8F57', '#BEE6DC', '#F8E09A', '#F5AFA6', '#FFFFFF'];
+  const COLORS = ['#A6D3FF', '#FF8A69', '#FFB0D0', '#FFD56B', '#A9E5C0'];
   function burst(anchor) {
     if (calm.matches || !anchor) return;
     const r = anchor.getBoundingClientRect();
