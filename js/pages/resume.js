@@ -49,13 +49,7 @@ function save(message = 'Saved') {
    In July and August the check-in is for the Spring just finished.
    --------------------------------------------------------- */
 
-function currentSemester(today = new Date()) {
-  const m = today.getMonth() + 1;
-  const y = today.getFullYear();
-  if (m <= 4) return { key: `W-${y}`, label: `Winter ${y}`, next: `Spring ${y}` };
-  if (m <= 8) return { key: `S-${y}`, label: `Spring ${y}`, next: `Fall ${y}` };
-  return { key: `F-${y}`, label: `Fall ${y}`, next: `Winter ${y + 1}` };
-}
+const { currentSemester } = AdvisorProfile;
 
 function renderCheckIn() {
   const sem = currentSemester();
