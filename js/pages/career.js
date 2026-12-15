@@ -50,9 +50,10 @@ function render() {
   const steps = timeline.buildSteps(dates);
   const moving = AdvisorProfile.isTransferring(profile);
 
-  // --- Alerts ---
+  // --- Alerts: anything that changes a decision goes above the timeline ---
   const alerts = $('alerts');
   alerts.innerHTML = '';
+  $('notes').innerHTML = '';   // a plain note goes underneath
   if (!dates.transfer && moving) {
     alerts.append(notice('warning', 'Choose your first semester at BYU on your Goals Profile to see your BYU Marriott application dates.',
       { text: 'Go to Goals Profile', href: 'profile.html' }));
@@ -71,7 +72,7 @@ function render() {
     alerts.append(notice('warning', `Your expected graduation (${timeline.MONTHS[g.month - 1]} ${g.year}) is before the end of your BYU program's junior year. Update it on your Goals Profile, or ask BYU Marriott advisement about your timeline.`));
   }
   if (!dates.internshipEligible && dates.transfer) {
-    alerts.append(notice('', 'At your planned pace you won\'t reach 60 credits before transferring, so a BYU–Hawaii internship isn\'t on this timeline.'));
+    $('notes').append(notice('', 'At your planned pace you won\'t reach 60 credits before transferring, so a BYU–Hawaii internship isn\'t on this timeline.'));
   }
   $('alerts-section').hidden = !alerts.children.length;
 

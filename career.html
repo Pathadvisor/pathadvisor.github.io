@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=9b37303d">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
 <body class="career">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,16 +32,19 @@
 
     <div id="career" class="cols one" hidden>
       <div class="col">
+        <!-- Above the timeline, because they change a decision -->
+        <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
+          <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
+          <div id="alerts"></div>
+        </section>
+
         <section aria-labelledby="timeline-heading">
           <h2 id="timeline-heading" class="visually-hidden">Timeline</h2>
           <div class="stack" id="timeline"></div>
         </section>
       </div>
       <div class="col">
-        <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
-          <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
-          <div id="alerts"></div>
-        </section>
+        <div id="notes"></div>
 
         <section class="quiet card" aria-labelledby="about-heading">
           <details>
@@ -106,14 +109,14 @@
     </div>
   </dialog>
 
-  <script src="js/shared/motion.js?v=9b37303d"></script>
-  <script src="js/shared/profile-store.js?v=9b37303d"></script>
-  <script src="js/shared/nav.js?v=9b37303d"></script>
-  <script src="js/shared/data-paths.js?v=9b37303d"></script>
-  <script src="js/shared/testing.js?v=9b37303d"></script>
-  <script src="js/shared/next-step.js?v=9b37303d"></script>
-  <script src="js/engines/planner-engine.js?v=9b37303d"></script>
-  <script src="js/engines/career-engine.js?v=9b37303d"></script>
-  <script src="js/pages/career.js?v=9b37303d"></script>
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/engines/planner-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/career-engine.js?v=97a3cda0"></script>
+  <script src="js/pages/career.js?v=97a3cda0"></script>
 </body>
 </html>

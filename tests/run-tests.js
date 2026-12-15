@@ -622,6 +622,25 @@ async function main() {
         expect((await page.textContent('.key')).includes('BYU Marriott only accepts this prerequisite from BYU itself'), 'the label meanings are gone');
       } finally { await page.context().close(); }
     });
+    await test('career: warnings come before the timeline, and the plain note after it', async () => {
+      const done = Array.from({ length: 25 }, (_, i) => ({ id: `c${i}`, code: `TEST ${100 + i}`, name: 'Test class', credits: 3, grade: 'A', semester: 'Fall 2026' }));
+      const cases = [
+        [{ ...ALEX_MOVES, classesTaken: done }, 'before reaching 90 credit hours', true],
+        [{ ...ALEX_MOVES, transferTerm: 'W-2028' }, 'finishing the BYU-only prerequisites that same semester', true],
+        [{ ...ALEX_MOVES, transferTerm: '' }, 'Choose your first semester at BYU', true],
+        [ALEX_MOVES, 'won\'t reach 60 credits', false]
+      ];
+      for (const size of ['phone', 'laptop']) for (const [student, text, above] of cases) {
+        const page = await newPage(browser, base, size, student);
+        try {
+          await page.clock.setFixedTime(new Date('2027-04-06T10:00:00'));
+          await checkPage(page, base + 'career.html');
+          const note = page.locator('#career .notice', { hasText: text });
+          expect(await note.isVisible(), `"${text}" is missing`);
+          expect((await note.boundingBox()).y < (await page.locator('#timeline').boundingBox()).y === above, `"${text}" should be ${above ? 'above' : 'under'} the timeline (${size})`);
+        } finally { await page.context().close(); }
+      }
+    });
     await test('What If shows only what a change affects', async () => {
       const page = await newPage(browser, base, 'phone', sample);
       try {
