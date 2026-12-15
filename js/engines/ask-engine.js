@@ -27,10 +27,10 @@ function createAskText(profile, { requirements, equivalencies, marriott, career,
   // What the student can choose to share. needsMajor: needs a semester plan.
   const parts = [
     { id: 'profile', label: 'Goals profile' },
-    { id: 'taken', label: 'Classes taken' },
+    { id: 'taken', label: 'Classes taken, with grades' },
     { id: 'plan', label: 'Semester plan', needsMajor: true },
     // Off to start with for students who are staying.
-    { id: 'transfer', label: 'Transfer Check', off: AdvisorProfile.isStaying(profile) },
+    { id: 'transfer', label: 'Transfer Check, with your classes and grades', off: AdvisorProfile.isStaying(profile) },
     { id: 'career', label: 'Career timeline' }
   ];
 
@@ -179,7 +179,16 @@ function createAskText(profile, { requirements, equivalencies, marriott, career,
     return text.join('\n\n');
   }
 
-  return { examples, parts, build };
+  // What the copied text really says about the student's classes. Grades can also be in
+  // the Transfer Check and the planner's notes, so this reads the text itself.
+  function shares(chosen = usual()) {
+    const grades = /\bgrade (is )?[A-EP][+-]?[,)]/.test(build('', chosen));
+    const classes = grades || ((chosen.taken || chosen.transfer) && profile.classesTaken.length > 0)
+      || ((chosen.plan || chosen.transfer) && transfer.plannedItems().length > 0);
+    return { classes, grades };
+  }
+
+  return { examples, parts, build, shares };
 }
 
 // Copy the text. If the browser blocks that, select it in the given box so the
@@ -188,6 +197,7 @@ async function copyForAI(text, box) {
   box.value = text;
   try { await navigator.clipboard.writeText(text); return true; } catch { /* try the older way */ }
   box.hidden = false;
+  if (box.closest('details')) box.closest('details').open = true;
   box.focus();
   box.select();
   try { return document.execCommand('copy'); } catch { return false; }

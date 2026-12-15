@@ -454,9 +454,13 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .examples { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
 .examples .btn { font-weight: 700; text-align: left; justify-content: flex-start; }
 #preview { font: 500 .8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.ai-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; padding: 0; list-style: none; }
-.ai-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 800; }
-.preview-field { margin-top: 20px; }
+.ask-page h2 label { margin: 0; font: inherit; letter-spacing: inherit; }
+.includes { margin: 10px 0 8px; font-weight: 700; line-height: 1.35; }
+.text-button { position: relative; padding: 11px 0; font: inherit; font-weight: 800; color: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+.ask-page .lead #copy { width: 100%; }
+.ask-page .lead .then { margin: 16px 0 8px; font-weight: 800; }
+.ai-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ai-links a { width: 100%; padding-inline: 4px; }
 
 /* What If and semester costs: tables */
 .table-wrap { overflow-x: auto; }

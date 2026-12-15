@@ -396,6 +396,72 @@ async function testMyPath(browser, base) {
       expect(said === '|This is a reminder for you. It doesn\'t book anything.', `a Saturday with a person: ${said}`);
     });
   });
+  await test('Ask: the sentence about grades is always true, whatever is included', async () => {
+    const graded = { ...ALEX_MOVES, classesTaken: ALEX.classesTaken.map((c) => (c.code === 'ACCT 200' ? { ...c, grade: 'C' } : c)) };   // its retake note names the grade
+    const waiting = { ...ALEX_STAYS, classesTaken: ALEX.classesTaken.filter((c) => c.grade === 'In progress') };
+    for (const who of [ALEX_MOVES, ALEX_STAYS, { ...ALEX, path: 'unsure' }, graded, waiting, null]) {
+      await on('2027-04-06', who, async (page) => {
+        await checkPage(page, base + 'ask.html');
+        const wrong = await page.evaluate(() => {
+          const boxes = [...document.querySelectorAll('#share input:not(:disabled)')];
+          const bad = [];
+          for (let n = 0; n < 2 ** boxes.length; n++) {
+            boxes.forEach((b, i) => { b.checked = Boolean(n & (1 << i)); });
+            boxes[0].dispatchEvent(new Event('change'));
+            const said = document.getElementById('includes').textContent;
+            const text = document.getElementById('preview').value;
+            const grades = /grade [A-EP][+-]?, |, grade [A-EP][+-]?\)|your grade is /.test(text);
+            const classes = /\n- (?:[A-Z]{2,} \d{3}[A-Z]? |(?:Fall|Winter|Spring) \d{4} \(\d+ credits\))/.test(text);
+            const right = grades ? 'Includes your classes and grades.' : classes ? 'Includes your classes, but no grades.' : 'Doesn\'t include any classes or grades.';
+            if (said !== right) bad.push(`${boxes.filter((b) => b.checked).map((b) => b.id)}: said "${said}", should be "${right}"`);
+          }
+          return bad;
+        });
+        expect(!wrong.length, wrong.slice(0, 4).join('\n'));
+      });
+    }
+  });
+  await test('Ask: question, copy, done. Nothing is copied without a question, and it still works when copying is blocked', async () => {
+    for (const who of [ALEX_MOVES, ALEX_STAYS, null]) {
+      await on('2027-04-06', who, async (page) => {
+        await checkPage(page, base + 'ask.html');
+        await useStandInFont(page);
+        const menu = await page.evaluate(() => document.querySelector('.dock nav').getBoundingClientRect().top);
+        const button = await page.locator('#copy').boundingBox();
+        expect(button.y + button.height < menu, `"Copy for AI" ends at ${button.y + button.height}, the menu starts at ${menu}`);
+      }, { size: { width: 390, height: 660 } });
+    }
+    await on('2027-04-06', ALEX_MOVES, async (page) => {
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await checkPage(page, base + 'ask.html');
+      const read = () => page.evaluate(() => navigator.clipboard.readText());
+      await page.evaluate(() => navigator.clipboard.writeText('before'));
+      await page.click('#copy');
+      expect(await page.textContent('#copy-status') === 'Type a question or tap an example first.', await page.textContent('#copy-status'));
+      expect(await read() === 'before', 'it copied without a question');
+      await page.locator('#examples button').first().click();
+      await page.click('#copy');
+      await page.waitForFunction(() => /^Copied/.test(document.getElementById('copy-status').textContent));
+      const text = await read();
+      for (const part of ['RULES FOR YOUR ANSWER', 'Never guess whether a class transfers', 'MY QUESTION\nWhich of my classes will count', 'ABOUT ME', 'CLASSES I\'VE TAKEN', 'SEMESTER PLAN', 'TRANSFER CHECK', 'CAREER TIMELINE', 'OFFICIAL SOURCES']) {
+        expect(text.includes(part), `the copied text has no "${part}"`);
+      }
+      expect(text === await page.inputValue('#preview'), 'the preview is not what was copied');
+      expect(!/Alex|Kahananui/.test(text), 'the name was copied');
+      // The choices are one tap away, by keyboard too
+      await page.focus('#change-share');
+      await page.keyboard.press('Enter');
+      expect(await page.evaluate(() => document.getElementById('share-fold').open && document.activeElement.id === 'share-profile'), 'the choices did not open');
+      // All three warnings stay on the page without a tap
+      for (const words of ['AI chats can be wrong', 'Confirm anything important', 'run by another company']) expect(await page.getByText(words).isVisible(), `"${words}" is hidden`);
+      // Copying blocked: the text opens, selected, so it can be copied by hand
+      await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('blocked')); document.execCommand = () => false; });
+      await page.click('#copy');
+      await page.waitForFunction(() => /^Couldn't copy/.test(document.getElementById('copy-status').textContent));
+      expect(await page.isVisible('#preview'), 'the text to copy by hand is hidden');
+      expect(await page.evaluate(() => { const t = document.getElementById('preview'); return document.activeElement === t && t.selectionStart === 0 && t.selectionEnd === t.value.length; }), 'the text is not selected');
+    });
+  });
   await test('Ask copies the question with the plan, without the student\'s name', () =>
     on('2027-04-06', ALEX_STAYS, async (page) => {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
