@@ -96,6 +96,7 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     // Open the sample at the top of My Path, not where the button was (my-path.js does the rest).
     history.scrollRestoration = 'manual';
     try { sessionStorage.setItem('openAtTop', '1'); } catch { /* storage blocked */ }
+    scrollTo(0, 0);
     location.reload();
   }
 

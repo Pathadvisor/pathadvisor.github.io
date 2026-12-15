@@ -546,9 +546,14 @@ async function main() {
       const page = await newPage(browser, base, { width: 390, height: 660 }, null);
       try {
         await checkPage(page, base + MY_PATH);
-        await page.click('#sample-load');
+        const gap = await page.evaluate(() => document.querySelector('.dock .ask').getBoundingClientRect().top - document.querySelector('#sample-load').getBoundingClientRect().bottom);
+        expect(gap >= 4, `the sample link is ${gap}px above the menu`);
+        // Start partway down, which is where the browser would like to go back to.
+        await page.evaluate(() => scrollTo(0, 200));
+        await page.waitForTimeout(300);
+        await page.evaluate(() => document.querySelector('#sample-load').click());
         await page.locator('#deck .step').first().waitFor();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(900);
         const at = await page.evaluate(() => [scrollY, document.activeElement.id, document.querySelector('#headline').getBoundingClientRect().top]);
         expect(at[0] === 0 && at[1] === 'headline' && at[2] >= 0, `scrolled to ${at[0]}, focus on ${at[1]}`);
       } finally { await page.context().close(); }

@@ -718,7 +718,9 @@ function openAtTop() {
   } catch { return; }
   scrollTo(0, 0);
   $('headline').focus({ preventScroll: true });
-  history.scrollRestoration = 'auto';
+  // The browser can still jump back to the old spot until the page has fully loaded.
+  const done = () => setTimeout(() => { history.scrollRestoration = 'auto'; }, 500);
+  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
 }
 
 function start() {
