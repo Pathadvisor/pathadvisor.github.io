@@ -77,8 +77,11 @@ date it was retrieved. See `data/README.md`.
 
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
   every footer and the "Try with a sample student" button. **The feedback link
-  is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** While it
-  says `PASTE-FEEDBACK-LINK-HERE`, the footer shows a plain line with no link.
+  is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** It points to the
+  "Path Advisor feedback" Google Form in Preston's Drive (7 optional
+  questions, no sign-in, no emails collected); answers are on the form's
+  Responses tab. If it isn't an https: or mailto: link, the footer shows a
+  plain line with no link.
   The sample student is stored in `advisorProfile` like any profile; the
   student's own profile is kept under `advisorProfileBackup` until they choose
   "Clear sample", and `advisorSampleActive` marks that the sample is loaded.
