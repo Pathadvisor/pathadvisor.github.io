@@ -195,6 +195,7 @@ dialog::backdrop { background: rgb(20 6 14 / .7); }
 .stack > .card > summary { min-height: 58px; padding: 15px 20px; }
 .stack > .card + .card > summary { padding-top: 42px; }
 .stack > .card[open] { padding-bottom: 14px; background: linear-gradient(rgb(255 255 255 / .3), transparent 120px) var(--sec); box-shadow: var(--bright); }
+.stack > details > summary:focus-visible { outline-offset: -6px; border-radius: 26px; }   /* drawn inside, so the card doesn't cut it off */
 .stack > [open]:has(+ .card) { padding-bottom: 40px; }
 .stack > [open] > summary { padding-bottom: 4px; }
 .stack > [open] > :not(summary) { margin-inline: 20px; }
