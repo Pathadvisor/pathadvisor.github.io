@@ -35,7 +35,7 @@ BYU Provo.
 
 | Where | What's there |
 | --- | --- |
-| main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), `my-path.html` (the new home, not linked yet), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
 | `js/pages/` | One script per page, same name as the page (`index.html` uses `app.js`) |
 | `js/engines/` | The rule logic: planner, transfer, career, radar, path, cost, import, backup |
 | `js/shared/` | Shared by the pages: profile storage, menu, motion, next-page link, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |

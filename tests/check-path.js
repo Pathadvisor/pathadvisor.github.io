@@ -174,7 +174,7 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
     check(april[0].classes.some((c) => c.byu) === (who === ALEX_MOVES), 'only transferring students should see what BYU says about a class');
     const may = open('2027-05-04', who).path.thisWeek().items;
     check(keys(may) === 'grades-W-2027, todo-peer-counselor, todo-handshake', `May: wrong order: ${keys(may)}`);
-    check(may[0].classes.length === 5 && may[0].title === 'Add your Winter 2027 grades', 'May: the five classes are not ready for grades');
+    check(may[0].classes.length === 5 && may[0].title === 'Add Winter grades', 'May: the five classes are not ready for grades');
   }
 }
 
@@ -260,6 +260,8 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
     const last = day.planner.buildPlan().semesters.pop();
     check(day.planner.termIndex(day.path.graduationEstimate(n).finish) >= day.planner.termIndex(last), `${n} credits: the estimate is before the planner's last semester`);
   }
+  // Once Spring starts, its classes only count after the student adds them, and the page says so.
+  check(est(ALEX_STAYS, 14).notAdded === null && est(ALEX_STAYS, 14, '2027-05-04').notAdded === 'Spring 2027', 'a semester with no classes added should be pointed out');
   // Anything missing is asked for, not guessed.
   check(est({ ...ALEX_STAYS, graduation: {}, classesTaken: [] }, 14).missing.join() === 'classes,graduation', 'missing answers should be asked for');
   check(est({ version: 2 }, 14).missing.includes('major'), 'a missing major should be asked for');

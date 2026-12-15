@@ -136,12 +136,15 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
 
     const waiting = waitingForGrades(today);
     // A key for each semester, so finished grades count toward the week they're added in.
-    const last = waiting.length ? waiting.map((c) => termKey(c.semester)).sort((a, b) => termIndexOf(b) - termIndexOf(a))[0] : previousTerm(now.key);
-    const gradesKey = `grades-${last}`;
-    if (waiting.length || profile.radarDone[gradesKey]) {
-      const names = [...new Set(waiting.map((c) => c.semester.trim()))];
+    const newest = (a, b) => termIndexOf(b) - termIndexOf(a);
+    const lastDone = Object.keys(profile.radarDone).filter((k) => /^grades-[WSF]-\d{4}$/.test(k))
+      .sort((a, b) => String(profile.radarDone[b]).localeCompare(String(profile.radarDone[a])))[0];
+    const gradesKey = waiting.length ? `grades-${waiting.map((c) => termKey(c.semester)).sort(newest)[0]}` : lastDone;
+    if (gradesKey) {
+      const several = new Set(waiting.map((c) => termKey(c.semester))).size > 1;
+      const term = gradesKey.split('-')[1];
       list.push({ key: gradesKey, type: 'app', checkable: false, href: 'index.html', action: 'grades',
-        title: names.length === 1 ? `Add your ${names[0]} grades` : 'Add your final grades',
+        title: several || !planner ? 'Add your final grades' : `Add ${planner.termName(term)} grades`,
         text: waiting.length ? `Still marked "In progress": ${waiting.map((c) => c.code).join(', ')}.` : '',
         classes: waiting.map((c) => ({ id: c.id, code: c.code, title: c.name, credits: Number(c.credits) || 0 })) });
     }
@@ -150,8 +153,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const ending = [4, 6, 7, 8, 11, 12].includes(month);
     const next = !atByu(today) && planner && planner.buildPlan().semesters[0];
     if (ending && next && next.courses.length) {
-      const label = `${planner.termName(next.term)} ${next.year}`;
-      list.push({ key: `plan-${next.term}-${next.year}`, type: 'app', title: `Check your ${label} classes`, checkable: true, href: 'planner.html',
+      list.push({ key: `plan-${next.term}-${next.year}`, type: 'app', title: `Check ${planner.termName(next.term)} classes`, checkable: true, href: 'planner.html',
         text: 'Check them against the class schedule and with your advisor before you register.', action: 'classes', credits: next.credits,
         classes: next.courses.map((c) => ({ code: c.code, title: c.title, credits: c.credits,
           // What BYU's records say, for students who transfer.
@@ -159,14 +161,10 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     }
     const checkin = `checkin-${now.key}`;
     if (ending && (!profile.resume.checkIns[now.key] || profile.radarDone[checkin])) {
-      list.push({ key: checkin, type: 'app', title: `Add ${now.label} to your résumé`, checkable: false, href: 'resume.html',
+      list.push({ key: checkin, type: 'app', title: `Add ${[7, 8].includes(month) ? 'last' : 'this'} semester to your résumé`, checkable: false, href: 'resume.html',
         text: 'Add what you did this semester while you remember it.', action: 'resume', semester: now.key });
     }
     return list;
-  }
-  function previousTerm(key) {
-    const [term, year] = key.split('-');
-    return { W: `F-${year - 1}`, S: `W-${year}`, F: `S-${year}` }[term];
   }
 
   // Dates and facts are news ("Applications open"), so each step says what to do.
@@ -194,7 +192,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       .filter((r) => r.date - day <= SOON_DAYS * DAY)
       // Reminders stay up all month, but a deadline that has passed is over.
       .filter((r) => r.id !== 'application-deadline' || r.date >= day)
-      .map((r) => ({ key: r.key, type: r.type, title: stepTitle(r.id, r.title), action: 'link', canSkip: !/^application-/.test(r.id), text: r.text, url: r.url, dateLabel: r.dateLabel, checkable: true,
+      .map((r) => ({ key: r.key, id: r.id, type: r.type, title: stepTitle(r.id, r.title), action: 'link', canSkip: !/^application-/.test(r.id), text: r.text, url: r.url, dateLabel: r.dateLabel, checkable: true,
         urgent: r.date >= day && r.date - day <= URGENT_DAYS * DAY }));
   }
 
@@ -204,13 +202,14 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const steps = timeline.buildSteps(timeline.keyDates())
       .filter((s) => s.when === 'now' && !(atByu(today) && /^byuh/.test(s.source || '')));
     return [...steps.filter((s) => s.type === 'official'), ...steps.filter((s) => s.type !== 'official')]
-      .map((s) => ({ key: `todo-${s.id}`, type: s.type, title: stepTitle(s.id, s.title), action: 'link', canSkip: true, text: s.text, url: s.url, checkable: true }));
+      .map((s) => ({ key: `todo-${s.id}`, id: s.id, type: s.type, title: stepTitle(s.id, s.title), action: 'link', canSkip: true, text: s.text, url: s.url, checkable: true }));
   }
 
   // Small habits that come back every week.
   function weeklyItems(today) {
     const week = AdvisorProfile.dayKey(startOfWeek(today));
     return radarData.weekly.map((w, i) => ({ key: `weekly-${i}-${week}`, type: w.type, checkable: true, action: 'link', canSkip: true, text: w.text,
+      href: /Résumé/.test(w.text) ? 'resume.html' : undefined,
       title: /Handshake/.test(w.text) ? 'Check Handshake for new postings' : /Résumé/.test(w.text) ? 'Keep your résumé up to date' : w.text }));
   }
 
@@ -281,6 +280,10 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       return { kind: 'byu-check', codes: toAsk.map((i) => i.code), url: toAsk[0].result.link.href };
     }
 
+    // Asked in the last week: still waiting for BYU's answer.
+    const recent = AdvisorProfile.dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7));
+    const waiting = unchecked.filter((i) => askedOn(i) === true || askedOn(i) >= recent).map((i) => i.code);
+
     // Everyone: a class this semester whose grade decides if a planned class can be taken.
     const now = termIndexOf(AdvisorProfile.currentSemester(today).key);
     const current = profile.classesTaken.filter((c) => {
@@ -292,15 +295,13 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       const found = semester.courses.map((course) => ({ course, needs: gradeNeeds(course, current) })).filter((x) => x.needs.length)
         .sort((a, b) => b.needs.length - a.needs.length)[0];
       if (found) {
-        return { kind: 'min-grade', course: found.course.code, title: found.course.title, needs: found.needs,
+        return { kind: 'min-grade', course: found.course.code, title: found.course.title, needs: found.needs, waiting,
           semester: `${planner.termName(semester.term)} ${semester.year}` };
       }
     }
 
-    // Nothing to do, but still waiting for BYU's answer (for a week after asking).
-    const recent = AdvisorProfile.dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7));
-    const waiting = unchecked.filter((i) => askedOn(i) === true || askedOn(i) >= recent);
-    return waiting.length ? { kind: 'byu-waiting', codes: waiting.map((i) => i.code) } : null;
+    // Nothing to do but wait for BYU's answer.
+    return waiting.length ? { kind: 'byu-waiting', codes: waiting } : null;
   }
 
   // Classes in progress that a planned class needs a minimum grade in, when
@@ -434,6 +435,8 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
 
     return {
       missing, total, done, waiting, current, credits, segments, semesters, heldByPlan, transferring,
+      // Attending now, but no classes added for it, so its credits aren't counted.
+      notAdded: !there && !current && profile.plannerSettings.terms[now.key[0]] ? now.label : null,
       next: segments.find((x) => x.kind === 'next') || null,
       toGo: segments.filter((x) => x.kind === 'later').reduce((n, x) => n + x.credits, 0),
       finish: { ...finish, label: `${END[finish.term][0]} ${finish.year}` },
