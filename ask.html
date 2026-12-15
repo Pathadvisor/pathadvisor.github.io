@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=2f2a1697">
+  <link rel="stylesheet" href="css/styles.css?v=f7956723">
 </head>
 <body class="ask-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -20,7 +20,7 @@
   <header class="site-header">
     <div class="container">
       <h1>Ask the Advisor</h1>
-      <p class="intro">Ask a question, copy it with your plan, and paste it into a free AI chat.</p>
+      <p class="intro">Ask a free AI chat about your own plan.</p>
     </div>
   </header>
 
@@ -33,51 +33,56 @@
 
     <div id="ask" class="cols" hidden>
       <div class="col">
+        <!-- Ask, copy, paste: everything the student needs -->
         <section class="card lead" aria-labelledby="question-heading">
-          <h2 id="question-heading">1. Your question</h2>
-          <div class="field">
-            <label for="question">What do you want to know?</label>
-            <textarea id="question" rows="3" aria-describedby="question-hint"></textarea>
-            <p class="hint" id="question-hint">Or tap an example:</p>
-            <div class="examples" id="examples"></div>
-          </div>
+          <h2 id="question-heading"><label for="question">What do you want to know?</label></h2>
+          <textarea id="question" rows="2"></textarea>
+          <p class="hint" id="examples-label">Or tap an example:</p>
+          <div class="examples" id="examples" role="group" aria-labelledby="examples-label"></div>
+          <details id="more-examples" hidden>
+            <summary class="details-summary">More examples</summary>
+            <div class="examples" id="examples-more"></div>
+          </details>
+          <p class="includes"><span id="includes" role="status"></span> <button type="button" class="text-button" id="change-share">Change what's included.</button></p>
+          <button type="button" class="btn btn-primary" id="copy">Copy for AI</button>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <p class="hint">Your name is never included. Nothing is sent until you paste it.</p>
+          <p class="then" id="chats-label">Then paste it into a free AI chat:</p>
+          <ul class="ai-links" aria-labelledby="chats-label">
+            <li><a class="btn btn-secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
+            <li><a class="btn btn-secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
+            <li><a class="btn btn-secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
+          </ul>
         </section>
 
-        <section class="card" aria-labelledby="share-heading">
-          <h2 id="share-heading">2. What to share</h2>
-          <fieldset class="field">
-            <legend class="visually-hidden">Information to include</legend>
-            <div class="checks" id="share"></div>
-          </fieldset>
-          <p class="hint">Your name is never included. Nothing is sent anywhere until you paste it yourself.</p>
-          <div id="setup-note"></div>
+        <section class="card" id="setup-note" hidden>
+          <p>Choose your major on your <a href="profile.html">Goals Profile</a> to include a semester plan. The answers will fit you better.</p>
         </section>
       </div>
       <div class="col">
-        <section class="card" aria-labelledby="copy-heading">
-          <h2 id="copy-heading">3. Copy and paste into an AI chat</h2>
-          <div class="actions">
-            <button type="button" class="btn btn-primary" id="copy">Copy for AI</button>
-          </div>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-          <p>Then open a free AI chat, paste, and send:</p>
-          <ul class="ai-links">
-            <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
-            <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
-            <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
-          </ul>
-          <div class="field preview-field">
-            <label for="preview">What will be copied</label>
-            <textarea id="preview" rows="14" readonly aria-describedby="preview-hint"></textarea>
-            <p class="hint" id="preview-hint">Read it before you paste. It includes rules that tell the AI not to guess.</p>
-          </div>
+        <section class="card">
+          <details id="share-fold">
+            <summary class="details-summary"><h2>Choose what to include</h2></summary>
+            <fieldset class="field">
+              <legend class="visually-hidden">Information to include</legend>
+              <div class="checks" id="share"></div>
+            </fieldset>
+          </details>
+        </section>
+
+        <section class="card">
+          <details id="preview-fold">
+            <summary class="details-summary"><h2>See exactly what gets copied</h2></summary>
+            <textarea id="preview" rows="14" readonly aria-label="What will be copied" aria-describedby="preview-hint"></textarea>
+            <p class="hint" id="preview-hint">It includes rules that tell the AI not to guess.</p>
+          </details>
         </section>
 
         <section class="card quiet" aria-labelledby="about-heading">
           <h2 id="about-heading">Before you trust an answer</h2>
           <ul>
             <li>AI chats can be wrong, even with these rules. Official catalogs and BYU's transfer records decide what counts.</li>
-            <li>Confirm anything important with your BYU–Hawaii academic advisor or BYU Marriott advisement before you act on it.</li>
+            <li>Confirm anything important with your BYU–Hawaii academic advisor or BYU Marriott advisement before you act on it. <a href="advisor.html">Get questions ready for your advisor</a>.</li>
             <li>The AI chat is run by another company under its own privacy terms. Don't add private details like your student ID.</li>
           </ul>
         </section>
@@ -133,16 +138,16 @@
     </div>
   </dialog>
 
-  <script src="js/shared/motion.js?v=2f2a1697"></script>
-  <script src="js/shared/profile-store.js?v=2f2a1697"></script>
-  <script src="js/shared/nav.js?v=2f2a1697"></script>
-  <script src="js/shared/data-paths.js?v=2f2a1697"></script>
-  <script src="js/shared/testing.js?v=2f2a1697"></script>
-  <script src="js/shared/next-step.js?v=2f2a1697"></script>
-  <script src="js/engines/planner-engine.js?v=2f2a1697"></script>
-  <script src="js/engines/transfer-engine.js?v=2f2a1697"></script>
-  <script src="js/engines/career-engine.js?v=2f2a1697"></script>
-  <script src="js/engines/ask-engine.js?v=2f2a1697"></script>
-  <script src="js/pages/ask.js?v=2f2a1697"></script>
+  <script src="js/shared/motion.js?v=f7956723"></script>
+  <script src="js/shared/profile-store.js?v=f7956723"></script>
+  <script src="js/shared/nav.js?v=f7956723"></script>
+  <script src="js/shared/data-paths.js?v=f7956723"></script>
+  <script src="js/shared/testing.js?v=f7956723"></script>
+  <script src="js/shared/next-step.js?v=f7956723"></script>
+  <script src="js/engines/planner-engine.js?v=f7956723"></script>
+  <script src="js/engines/transfer-engine.js?v=f7956723"></script>
+  <script src="js/engines/career-engine.js?v=f7956723"></script>
+  <script src="js/engines/ask-engine.js?v=f7956723"></script>
+  <script src="js/pages/ask.js?v=f7956723"></script>
 </body>
 </html>

@@ -15,15 +15,19 @@ let ask;   // from ask-engine.js
    1. The text to copy
    --------------------------------------------------------- */
 
-function buildText() {
-  const chosen = {};
-  ask.parts.forEach((s) => { const box = $('share-' + s.id); chosen[s.id] = box.checked && !box.disabled; });
-  return ask.build($('question').value, chosen);
+function chosen() {
+  return Object.fromEntries(ask.parts.map((s) => { const box = $('share-' + s.id); return [s.id, box.checked && !box.disabled]; }));
 }
+const buildText = () => ask.build($('question').value, chosen());
 
 function update() {
   $('preview').value = buildText();
   $('copy-status').textContent = '';
+}
+function updateShares() {
+  const { classes, grades } = ask.shares(chosen());
+  $('includes').textContent = grades ? 'Includes your classes and grades.' : classes ? 'Includes your classes, but no grades.' : 'Doesn\'t include any classes or grades.';
+  update();
 }
 
 
@@ -32,15 +36,16 @@ function update() {
    --------------------------------------------------------- */
 
 function setup() {
-  // Example questions fill the question box.
-  ask.examples.forEach((q) => {
+  // Example questions fill the question box. Two show; the rest are one tap away.
+  ask.examples.forEach((q, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn btn-secondary btn-small';
     b.textContent = q;
     b.addEventListener('click', () => { $('question').value = q; update(); $('question').focus(); });
-    $('examples').append(b);
+    $(i < 2 ? 'examples' : 'examples-more').append(b);
   });
+  $('more-examples').hidden = ask.examples.length <= 2;
 
   // Share checkboxes (on unless marked off). The plan needs a major.
   ask.parts.forEach((s) => {
@@ -51,34 +56,42 @@ function setup() {
     box.id = 'share-' + s.id;
     box.checked = !s.off;
     if (s.needsMajor && !planner) box.disabled = true;
-    box.addEventListener('change', update);
+    box.addEventListener('change', updateShares);
     label.append(box, ' ' + s.label);
     $('share').append(label);
   });
-  if (!planner) {
-    const p = document.createElement('p');
-    p.className = 'hint';
-    p.append('Pick your major on your ');
-    const a = document.createElement('a');
-    a.href = 'profile.html';
-    a.textContent = 'Goals Profile';
-    p.append(a, ' to include a semester plan.');
-    $('setup-note').append(p);
-  }
+  $('setup-note').hidden = Boolean(planner);
 
   $('question').addEventListener('input', update);
   $('copy').addEventListener('click', copy);
-  update();
+  $('change-share').addEventListener('click', () => {
+    $('share-fold').open = true;
+    $('share-fold').scrollIntoView({ block: 'center' });
+    $('share').querySelector('input').focus({ preventScroll: true });
+  });
+  updateShares();
 }
 
 async function copy() {
   if (!$('question').value.trim()) {
-    $('copy-status').textContent = 'Type a question first.';
+    $('copy-status').textContent = 'Type a question or tap an example first.';
     $('question').focus();
     return;
   }
-  $('copy-status').textContent = await copyForAI(buildText(), $('preview')) ? 'Copied. Now open an AI chat below and paste.'
-    : 'Couldn\'t copy automatically. The text below is selected: copy it with your keyboard or long-press.';
+  const copied = await copyForAI(buildText(), $('preview'));
+  $('copy-status').textContent = copied ? 'Copied. Now paste it into an AI chat.'
+    : 'Couldn\'t copy automatically. The text to copy is selected: copy it with your keyboard or long-press.';
+  if (copied) showChats();
+}
+
+// The next step is the AI chats: scroll just enough to show them above the menu.
+function showChats() {
+  $('copy').focus({ preventScroll: true });
+  const menu = document.querySelector('.dock').getBoundingClientRect();
+  const bottom = menu.top > innerHeight / 2 ? menu.top : innerHeight;   // on laptops the menu is on the side
+  const hidden = document.querySelector('.ai-links').getBoundingClientRect().bottom + 12 - bottom;
+  const room = $('copy-status').getBoundingClientRect().top - 12;       // "Copied" stays on screen too
+  if (hidden > 0) scrollBy({ top: Math.min(hidden, room), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 
