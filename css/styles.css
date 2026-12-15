@@ -550,7 +550,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: .8125rem; font-weight: 800; ba
 .pt.pt button:disabled { opacity: .5; border-style: dashed; cursor: not-allowed; }
 .pt.pt .pt-link { padding: 0; text-decoration: underline; text-underline-offset: 4px; border: 0; }
 .pt-other { display: flex; align-items: center; gap: 12px; }
-.pt-other input { flex: 1; min-width: 0; }
+.pt-other input { flex: 1; min-width: 0; margin: 8px 0; }
 .pt.pt .pt-go { width: 100%; margin-top: 12px; color: var(--btn-text); background: var(--btn); border-color: var(--btn); border-radius: 16px; }
 .pt .pt-said { margin: 10px 0 0; font-weight: 800; }
 .pt .pt-said:empty { display: none; }
@@ -561,6 +561,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: .8125rem; font-weight: 800; ba
 .advisor-q li::marker { font-weight: 900; }
 .advisor-q strong { display: block; font-size: 1.0625rem; font-weight: 900; line-height: 1.25; text-wrap: balance; }
 .advisor-q p { margin: 3px 0 0; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+#advisor .actions .btn { padding-inline: 13px; }   /* both buttons fit on one line on a phone */
 .from-link { position: relative; padding: 11px 0; font-size: .9375rem; font-weight: 800; white-space: nowrap; }   /* tall enough to tap, without moving the lines */
 
 /* ---- 13. Motion (with motion.js) ----

@@ -17,7 +17,7 @@ The pages stay in the main folder, so their web addresses never change
 
 | Folder | What's in it |
 | --- | --- |
-| main folder | The 12 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| main folder | The 13 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
 | `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). My Path is `index.html` + `js/pages/my-path.js`, and the Goals Profile is `profile.html` + `js/pages/app.js`. |
 | `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
 | `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
@@ -42,6 +42,9 @@ The scripts:
 | `js/engines/career-engine.js` | Career timeline dates and steps. |
 | `js/engines/radar-engine.js` | Dated recruiting and application reminders, shared by the Recruiting Radar and My Path. |
 | `js/engines/ask-engine.js` | The "Copy for AI" text, shared by Ask the Advisor and My Path. |
+| `js/engines/advisor-engine.js` | The questions on Ready for My Advisor, by fixed rules. Staying students never get a transfer question; the copied text has no name or grades. |
+| `js/shared/calendar.js` | Makes calendar files (.ics), for the Recruiting Radar and "Pick a time". |
+| `js/shared/plan-time.js` | "Pick a time", on My Path and Ready for My Advisor. Which My Path steps offer it is the `MEET` list in `path-engine.js`. |
 | `js/engines/path-engine.js` | My Path: this week's short list, the one warning that matters, the next dates and a graduation estimate. |
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `js/engines/backup-engine.js` | Turns the saved profile into a file and back, for "Back up my plan" on the Goals Profile. |

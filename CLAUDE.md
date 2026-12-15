@@ -20,13 +20,15 @@ Added after the first version (all built and live):
 4. Dream-job gap finder: compares a pasted job posting to the student's skills and experience.
 5. Recruiting radar: reminders for internship and recruiting deadlines in the student's field.
 6. Plan with friends: shared plans to take classes together (built with share links, so no accounts are needed).
+7. Ready for my advisor: questions to bring, worked out from the student's plan by fixed rules (no AI, nothing sent).
+8. Pick a time: a calendar file for steps that happen with people. It never books anything.
 
 ## Folder map
 | Where | What's there |
 | --- | --- |
-| main folder | The 12 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| main folder | The 13 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
 | `js/pages/` | One script per page, same name as the page (`index.html` uses `my-path.js`, `profile.html` uses `app.js`) |
-| `js/engines/` | The rule logic: planner, transfer, career, radar, path, cost, import, backup |
+| `js/engines/` | The rule logic: planner, transfer, career, radar, path, advisor, cost, import, backup |
 | `js/shared/` | Shared by the pages: profile storage, menu, motion, the link back to My Path, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
 | `css/` | `styles.css`, one stylesheet for every page |
 | `assets/` | Icons and pictures |
