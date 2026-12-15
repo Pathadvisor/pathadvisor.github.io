@@ -5,12 +5,22 @@
     "appliesTo": "Prerequisites in effect for the Fall 2026 application (as stated on the source page). Check the source each year: they can change.",
     "sources": {
       "prerequisites": "https://marriott.byu.edu/advisement/applying/prerequisites/",
-      "applicationInformation": "https://marriott.byu.edu/advisement/applying/application-information/"
+      "applicationInformation": "https://marriott.byu.edu/advisement/applying/application-information/",
+      "graduationPolicy": "https://policy.byu.edu/view/undergraduate-education-and-graduation-policy"
     },
     "howToRead": {
       "required": "Every course in this list is required.",
-      "chooseCredits": "Complete this many credits from the list. Pairs joined with ' and ' count together."
+      "chooseCredits": "Complete this many credits from the list. Pairs joined with ' and ' count together.",
+      "graduation": "BYU's minimums for any undergraduate degree. residencyCredits must be earned at BYU in Provo (BYU Online counts for BYU students; Study Abroad, the Jerusalem Center, Independent Study and exams don't)."
     }
+  },
+
+  "graduation": {
+    "totalCredits": 120,
+    "residencyCredits": 30,
+    "source": "https://policy.byu.edu/view/undergraduate-education-and-graduation-policy",
+    "approved": "2025-11-17",
+    "retrieved": "2026-12-14"
   },
 
   "nonTransferable": ["IS 201", "IS 303", "FIN 201", "M COM 320", "ACC 310"],

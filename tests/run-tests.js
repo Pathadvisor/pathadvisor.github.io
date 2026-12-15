@@ -21,11 +21,14 @@ const { execSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const DataFiles = require('../js/shared/data-paths.js');
 
 const ROOT = path.join(__dirname, '..');
 const SAMPLES = path.join(__dirname, 'import-samples');
 const PAGES = ['index.html', 'import.html', 'planner.html', 'transfer.html', 'career.html', 'ask.html',
   'whatif.html', 'resume.html', 'gap.html', 'radar.html', 'friends.html'];
+// My Path isn't linked from the other pages yet, so it's checked on its own.
+const MY_PATH = 'my-path.html';
 const SIZES = { phone: { width: 375, height: 812 }, laptop: { width: 1280, height: 800 } };
 
 // A version 1 profile, as the first version of the app saved it.
@@ -87,9 +90,9 @@ async function test(name, fn) {
 function expect(ok, message) { if (!ok) throw new Error(message); }
 
 /* ---------- helpers ---------- */
-async function newPage(browser, base, size, profile) {
+async function newPage(browser, base, size, profile, { motion = false } = {}) {
   // Reduced motion, so summary numbers show their final value at once.
-  const context = await browser.newContext({ viewport: SIZES[size], reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport: typeof size === 'string' ? SIZES[size] : size, reducedMotion: motion ? 'no-preference' : 'reduce' });
   // Fonts come from Google; answer with empty files so the tests work offline.
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
     route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
@@ -128,6 +131,221 @@ async function checkPage(page, url) {
   expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
 }
 
+/* ---------- My Path ---------- */
+const ALEX = {
+  version: 2, name: 'Alex Kahananui', major: 'Business Management', concentration: 'Finance', careerGoal: 'Financial analyst',
+  graduation: { month: '4', year: '2030' }, plannerSettings: { creditsPerSemester: 14, terms: { F: true, W: true, S: true } },
+  classesTaken: [['STDEV 101', 2, 'A'], ['ACCT 200', 3, 'A-'], ['MATH 110', 3, 'B+'], ['REL 200', 2, 'A'], ['ENGL 101', 3, 'B']]
+    .map(([code, credits, grade], i) => ({ id: `f${i}`, code, name: code, credits, grade, semester: 'Fall 2026' }))
+    .concat([['BUSM 186', 3], ['ACCT 210', 3], ['ECON 200', 3], ['MATH 121', 3], ['REL 225', 2]]
+      .map(([code, credits], i) => ({ id: `w${i}`, code, name: code, credits, grade: 'In progress', semester: 'Winter 2027' })))
+};
+const ALEX_MOVES = { ...ALEX, path: 'transfer', transferSchool: 'BYU Provo', transferTerm: 'F-2027' };
+const ALEX_STAYS = { ...ALEX, path: 'stay' };
+
+async function testMyPath(browser, base) {
+  // Open My Path on a pretend day, run the test, and make sure nothing went wrong on the way.
+  async function on(day, profile, run, { size = 'phone', motion = false, noByuTotal = false, saved } = {}) {
+    const page = await newPage(browser, base, size, profile, { motion });
+    try {
+      await page.clock.setFixedTime(new Date(`${day}T10:00:00`));
+      if (saved !== undefined) await page.addInitScript((v) => { if (!sessionStorage.seeded) { localStorage.setItem('advisorProfile', v); sessionStorage.seeded = 1; } }, saved);
+      if (noByuTotal) {
+        await page.route('**/byu-marriott-prerequisites.json', (route) => route.fulfill({ json: {
+          ...JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuMarriott), 'utf8')), graduation: undefined } }));
+      }
+      await checkPage(page, base + MY_PATH);
+      await run(page);
+      expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
+    } finally { await page.context().close(); }
+  }
+  const saved = (page) => page.evaluate(() => AdvisorProfile.load());
+  const titles = (page) => page.locator('#deck .step h3').allTextContents();
+  const tap = (page, name) => page.locator('.step.open').getByRole('button', { name, exact: true }).click();
+
+  await test('fits every screen from 320 to 1440 wide, for every kind of student', async () => {
+    const students = [null, { version: 2, name: 'New' }, { ...ALEX, path: 'unsure' }, ALEX_MOVES, ALEX_STAYS];
+    for (const width of [320, 375, 430, 768, 960, 1440]) {
+      for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 } });
+    }
+  });
+  await test('on a phone, a normal week fits above the menu', async () => {
+    for (const [day, who] of [['2027-04-06', ALEX_MOVES], ['2027-04-06', ALEX_STAYS], ['2027-05-04', ALEX_STAYS]]) {
+      await on(day, who, async (page) => {
+        // Tests run without the real font (see newPage), and each computer's stand-in has its own
+        // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
+        await page.addStyleTag({ content: `
+          @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
+          @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
+        const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
+        expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
+        const gap = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top - document.querySelector('.tiles').getBoundingClientRect().bottom);
+        expect(gap >= 0, `the two boxes end ${Math.round(-gap)}px under the menu`);
+      });
+    }
+  });
+  await test('grades: one tap for each class, saved to the Goals Profile, and undo takes them back', () =>
+    on('2027-05-04', ALEX_STAYS, async (page) => {
+      expect((await page.locator('.gs button').allTextContents()).join() === 'A,A-,B+,B,B-,C+,C,C-,D+,D,D-,E,P', 'the grades are not the app\'s grades');
+      for (const g of ['A', 'B', 'E']) await page.locator('.gs').getByText(g, { exact: true }).click();
+      await page.reload();      // half-finished answers stay
+      await page.getByText('4 of 5').waitFor();
+      for (const g of ['P', 'C-']) await page.locator('.gs').getByText(g, { exact: true }).click();
+      expect((await page.textContent('.tally')).trim() === '24 credits finished', `an E should earn nothing: ${await page.textContent('.tally')}`);
+      expect((await saved(page)).classesTaken.filter((c) => c.grade === 'In progress').length === 5, 'grades were saved before the student said so');
+      await tap(page, 'Save my grades');
+      expect((await saved(page)).classesTaken.slice(5).map((c) => c.grade).join() === 'A,B,E,P,C-', 'the grades were not saved');
+      expect((await page.textContent('#headline')) === 'Two things left', `wrong headline: ${await page.textContent('#headline')}`);
+      await page.reload();
+      await page.getByRole('button', { name: 'Undo: Add Winter grades' }).click();
+      expect((await saved(page)).classesTaken.filter((c) => c.grade === 'In progress').length === 5, 'undo did not take the grades back');
+    }));
+  await test('grades show on the Goals Profile, and "I don\'t have them yet" waits a week', () =>
+    on('2027-05-04', ALEX_STAYS, async (page) => {
+      await tap(page, 'I don\'t have them yet');
+      expect(!(await titles(page)).includes('Add Winter grades'), 'grades are still asked for');
+      await page.locator('#away button').click();
+      expect((await titles(page))[0] === 'Add Winter grades', 'undo did not bring the step back');
+      for (let i = 0; i < 5; i++) await page.locator('.gs').getByText('A-', { exact: true }).click();
+      await tap(page, 'Save my grades');
+      await page.goto(base + 'index.html');
+      expect(!(await page.textContent('main')).includes('BUSM 186 · In progress') && (await saved(page)).classesTaken[5].grade === 'A-', 'the grade is not on the Goals Profile');
+    }));
+  await test('résumé: one line is a complete entry, a job needs where, and undo removes it', () =>
+    on('2027-04-06', ALEX_STAYS, async (page) => {
+      await tap(page, 'Looks right');
+      expect((await saved(page)).radarDone['plan-S-2027'] === '2027-04-06', '"Looks right" was not saved');
+      await page.fill('[name=what]', 'Math tutor');
+      await tap(page, 'Add');
+      expect((await page.textContent('.step.open .error')).includes('where'), 'a job without a place was accepted');
+      await page.fill('[name=where]', 'Reading Center <b>');
+      await tap(page, 'Add');
+      await page.locator('.chips').getByText('Skill').click();
+      await page.fill('[name=what]', 'Excel');
+      await tap(page, 'Add');
+      const { entries, checkIns } = (await saved(page)).resume;
+      expect(entries.length === 2 && entries[0].section === 'experience' && entries[0].org === 'Reading Center <b>' && entries[1].section === 'skills', `wrong entries: ${JSON.stringify(entries)}`);
+      expect(checkIns['W-2027'] === 'added', 'the check-in was not recorded');
+      await tap(page, 'Done');
+      await page.goto(base + 'resume.html');
+      await page.getByText('Math tutor').first().waitFor();
+      await page.goto(base + MY_PATH);
+      await page.getByRole('button', { name: /^Undo: Add this semester/ }).click();
+      const after = (await saved(page)).resume;
+      expect(!after.entries.length && !after.checkIns['W-2027'], 'undo left something on the résumé');
+      await tap(page, 'Nothing to add');
+      expect((await saved(page)).resume.checkIns['W-2027'] === 'none', '"Nothing to add" was not saved');
+    }));
+  await test('"Not for me" brings in the next step, can be undone, and is never on grades or classes', () =>
+    on('2027-05-04', ALEX_STAYS, async (page) => {
+      expect(!(await page.locator('.step.open').getByText('Not for me').count()), '"Not for me" is offered on grades');
+      await page.locator('.step .hd').nth(1).click();
+      const before = await titles(page);
+      await tap(page, 'Not for me');
+      const after = await titles(page);
+      expect(after.length === 3 && !after.includes(before[1]) && after[2] !== before[2], `the next step did not take its place: ${after}`);
+      await page.locator('#away button').click();
+      expect((await titles(page)).join() === before.join(), 'undo did not bring the step back');
+    }));
+  await test('quick repeated taps never skip or lose a step', async () => {
+    await on('2027-05-04', ALEX_STAYS, async (page) => {
+      await page.locator('.step .hd').nth(1).click();
+      await page.evaluate(async () => {
+        for (let i = 0; i < 40; i++) {
+          const b = [...document.querySelectorAll('.step.open .acts button')].pop();
+          if (b && i < 12) b.click();
+          const hd = document.querySelectorAll('.step .hd')[i % 3];
+          if (hd && hd.tagName === 'BUTTON' && i >= 12) hd.click();
+          await new Promise((r) => setTimeout(r, 15));
+        }
+      });
+      await page.waitForTimeout(900);
+      const p = await saved(page);
+      expect(Object.keys(p.radarDone).length === 1, `quick taps finished ${Object.keys(p.radarDone)}`);
+      expect((await titles(page)).length === 3, 'a step went missing');
+    }, { motion: true });
+    await on('2027-05-04', ALEX_STAYS, async (page) => {
+      await page.evaluate(async () => {
+        for (let i = 0; i < 60; i++) { const b = document.querySelector('.gs button'); if (b) b.click(); await new Promise((r) => setTimeout(r, 20)); }
+      });
+      await page.waitForTimeout(800);
+      expect((await page.locator('.step.open .codes li').allTextContents()).length === 5, 'a class was skipped');
+      expect((await saved(page)).classesTaken.filter((c) => c.grade === 'In progress').length === 5, 'quick taps saved the grades');
+    }, { motion: true });
+  });
+  await test('the warning: "I\'ve asked" is remembered and can be undone; staying students get their own', async () => {
+    await on('2027-04-06', ALEX_MOVES, async (page) => {
+      expect((await page.textContent('#warn')).includes('BYU hasn\'t checked 4 classes'), 'the warning is missing');
+      await page.click('#warn button');
+      await page.locator('#sheet').getByRole('button', { name: 'I\'ve asked' }).click();
+      expect(Object.keys((await saved(page)).byuAsked).length === 4, '"I\'ve asked" was not saved');
+      expect(!(await page.textContent('#warn')).includes('hasn\'t checked'), 'the warning should go away');
+      await page.click('#warn button');
+      expect((await page.textContent('#sheet')).includes('Waiting to hear from BYU'), 'it should say BYU\'s answer is on the way');
+      await page.locator('#sheet').getByRole('button', { name: 'I haven\'t asked yet' }).click();
+      expect((await page.textContent('#warn')).includes('hasn\'t checked'), 'it could not be undone');
+    });
+    for (const who of [ALEX_STAYS, { ...ALEX, path: 'unsure' }]) {
+      await on('2027-04-06', who, async (page) => {
+        expect((await page.textContent('#warn')).trim() === 'Earn a C- to take BUSM 301', `wrong warning: ${await page.textContent('#warn')}`);
+        const words = await page.evaluate(() => document.querySelector('#app').textContent);
+        expect(!/Provo|Marriott appl|transfers/.test(words), 'a student who isn\'t transferring sees transfer words');
+        expect(!(await page.isVisible('#nav-transfer')) && await page.isVisible('#nav-whatif'), 'the menu should show What If');
+      });
+    }
+  });
+  await test('the graduation estimate moves with the credits, not the plan, and is never made up', async () => {
+    await on('2027-04-06', ALEX_MOVES, async (page) => {
+      expect((await page.textContent('#when')) === 'April 2030', `expected April 2030, got ${await page.textContent('#when')}`);
+      const before = JSON.stringify((await saved(page)).plannerSettings);
+      await page.getByRole('button', { name: 'One credit fewer' }).click();
+      expect((await page.textContent('#when')) === 'December 2030' && (await page.textContent('#sub')).includes('One semester later than your goal, if every credit transfers. Adds about $11,700.'), `13 credits: ${await page.textContent('#when')}, ${await page.textContent('#sub')}`);
+      expect(JSON.stringify((await saved(page)).plannerSettings) === before, 'the slider changed the plan');
+      expect((await page.locator('#rule i').count()) === 120, 'there should be one line for each credit');
+    }, { size: 'laptop' });
+    await on('2027-04-06', ALEX_MOVES, async (page) => {
+      expect(!(await page.locator('#when').count()) && (await page.textContent('#tile-grad')).includes('your goal'), 'without an official total, a date was made up');
+    }, { noByuTotal: true });
+    await on('2027-04-06', { ...ALEX, path: 'stay', classesTaken: [], graduation: {} }, async (page) => {
+      await page.click('#tile-grad');
+      expect((await page.textContent('#sheet')).includes('Add your classes and your graduation date'), 'missing answers should be asked for');
+    });
+  });
+  await test('in-between moments: new visitor, damaged plan, all done, already at BYU', async () => {
+    await on('2027-04-06', null, async (page) => {
+      expect(await page.isVisible('#welcome') && !(await page.isVisible('#app')), 'a new visitor should be welcomed');
+      await page.click('#sample-load');
+      await page.locator('.sample-banner').waitFor();
+      await page.locator('#deck .step').first().waitFor();
+    });
+    await on('2027-04-06', null, async (page) => {
+      expect(await page.isVisible('#problem') && !(await page.isVisible('#app')), 'a damaged plan should be explained');
+      expect(await page.evaluate(() => localStorage.getItem('advisorProfile')) === '{"name":"Al', 'the damaged plan was overwritten');
+    }, { saved: '{"name":"Al' });
+    await on('2027-04-06', ALEX_STAYS, async (page) => {
+      await tap(page, 'Looks right');
+      await tap(page, 'Nothing to add');
+      await tap(page, 'I\'ve met them');
+      expect((await page.textContent('#headline')) === 'You\'re done this week' && (await page.locator('.step.done').count()) === 3, 'three finished steps should finish the week');
+      await page.click('#one-more');
+      expect((await page.textContent('#headline')) === 'One thing left' && (await page.locator('.step.open').count()) === 1, '"Show me one more" did nothing');
+    });
+    await on('2028-10-10', { ...ALEX_MOVES, classesTaken: ALEX.classesTaken.map((c) => ({ ...c, grade: 'A' })) }, async (page) => {
+      expect(!/BYU–Hawaii (class|internship|Career)|Spring classes/.test((await titles(page)).join()), 'a BYU student got a BYU–Hawaii step');
+    });
+  });
+  await test('Ask copies the question with the plan, without the student\'s name', () =>
+    on('2027-04-06', ALEX_STAYS, async (page) => {
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.click('#ask-open');
+      await page.locator('#questions button').first().click();
+      await page.getByRole('button', { name: 'Copy question and plan' }).click();
+      await page.locator('#chats').waitFor();
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      expect(text.includes('BUSM 186') && !text.includes('Alex') && !text.includes('Kahananui'), 'the copied text is wrong');
+    }));
+}
+
 /* ---------- the tests ---------- */
 async function main() {
   console.log('Import reader (tests/check-import.js)');
@@ -159,7 +377,6 @@ async function main() {
     expect(myPath.status === 0, (myPath.stdout + myPath.stderr).trim()));
 
   console.log('\nData files (js/shared/data-paths.js)');
-  const DataFiles = require('../js/shared/data-paths.js');
   // The app's own lists have no official source; they must say so instead.
   const OWN_LISTS = ['job-skills.json'];
   const listed = new Set();
@@ -354,6 +571,9 @@ async function main() {
         expect(!(await page.isVisible('#goals-saved')), 'the saved message came back after reloading');
       } finally { await page.context().close(); }
     });
+
+    console.log('\nMy Path, the one-screen home (my-path.html)');
+    await testMyPath(browser, base);
 
     console.log('\nBack up my plan');
     await test('a full plan moves to another device unchanged', async () => {
