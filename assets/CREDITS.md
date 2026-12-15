@@ -6,8 +6,8 @@ Add a line here whenever something from outside the project is added.
 ## Icons: Lucide 1.91.0
 
 - Source: https://github.com/lucide-icons/lucide (release 1.91.0), https://lucide.dev
-- Used: `user`, `calendar`, `arrow-left-right`, `briefcase`, `menu`, `route`, `users`, `x`
-- Where: copied into `assets/icons.svg` (only these 8 icons, unchanged drawings)
+- Used: `user`, `calendar`, `arrow-left-right`, `briefcase`, `menu`, `route`, `users`, `message-circle`, `arrow-right`, `x`
+- Where: copied into `assets/icons.svg` (only these 10 icons, unchanged drawings)
 - License: ISC. `calendar` and `x` are derived from Feather, MIT license.
 
 ```

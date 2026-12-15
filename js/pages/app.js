@@ -36,6 +36,10 @@ document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = Data
 const firstVisit = !AdvisorProfile.isStarted(profile);
 $('welcome').hidden = !firstVisit;
 
+// Were the goals still missing a major (and concentration) when the page opened?
+const goalsReady = () => Boolean(profile.major && (profile.major !== 'Business Management' || profile.concentration));
+const goalsWereReady = goalsReady();
+
 // Put saved answers back into the form.
 function fillProfileForm() {
   $('name').value = profile.name;
@@ -84,6 +88,7 @@ profileForm.addEventListener('input', () => {
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
   persist();
+  if (!goalsWereReady && goalsReady()) $('goals-saved').hidden = false;
 });
 
 // The Concentration dropdown only appears for Business Management.

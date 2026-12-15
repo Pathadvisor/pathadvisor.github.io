@@ -188,6 +188,8 @@ body:has(.summary:not([hidden])) .site-header { padding-bottom: 56px; }
 }
 .nav-ask .icon { width: 22px; height: 22px; flex: none; }
 .nav-menu .nav-ask[aria-current="page"] { background: var(--accent); }
+/* A few plain words under a menu item whose name isn't clear by itself */
+.nav-note { display: block; font-size: 0.8125rem; font-weight: 400; line-height: 1.3; }
 /* A short pointer to the AI helper under a page's intro */
 .ask-nudge { margin: 6px 0 0; font-size: 0.9375rem; font-weight: 700; }
 .nav-menu a {
@@ -657,6 +659,40 @@ body:has(#setup-needed:not([hidden])) .site-header { padding-bottom: 28px; }   /
 }
 .copy-status { margin: 10px 0 0; min-height: 1.5em; font-weight: 700; color: var(--ink); }
 
+/* ---- Next page link at the end of every page (next-step.js) ---- */
+.next-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--quick), box-shadow var(--quick);
+}
+.next-page strong { display: block; font: 700 1.0625rem/1.25 var(--font-display); }
+.next-page .hint { display: block; }
+.next-page-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px; height: 40px;
+  background: var(--accent);
+  border: var(--line-thin);
+  border-radius: 50%;
+}
+.next-page-arrow .icon { width: 22px; height: 22px; }
+@media (hover: hover) {
+  .next-page:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+}
+.next-page:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+@media print { .next-page { display: none; } }
+
 /* ---- 13. Footer ---- */
 .site-footer {
   padding: 28px 0 44px;
@@ -957,6 +993,8 @@ input[type="month"].is-empty:not(:focus)::-webkit-datetime-edit { color: transpa
 .source-choice input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
 .source-choice strong { display: block; }
 .source-choice .hint { display: block; margin: 2px 0 0; }
+/* Goals Profile: shown once, when the goals are first saved */
+.goals-saved { margin: 4px 0 0; padding: 12px 14px; background: var(--accent-soft); border: var(--line-thin); border-radius: var(--radius-sm); }
 /* Goals Profile: first-visit welcome card */
 .welcome .next-step-action { margin: 18px 0 4px; }
 /* Goals Profile: transfer or stay, side by side when there's room */

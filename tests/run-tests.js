@@ -254,6 +254,45 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
+    console.log('\nThe next step on every page');
+    for (const [label, profile, skipTransfer] of [['transferring', sample, false],
+      ['staying', { ...sample, transferSchool: '', transferTerm: '' }, true]]) {
+      await test(`every page leads to a real next page (${label})`, async () => {
+        const page = await newPage(browser, base, 'phone', profile);
+        try {
+          const next = {};
+          for (const file of PAGES) {
+            await checkPage(page, base + file);
+            expect(await page.isVisible('#next-page'), `${file} has no next step`);
+            next[file] = await page.getAttribute('#next-page', 'href');
+            expect(PAGES.includes(next[file]) && next[file] !== file, `${file} leads to ${next[file]}`);
+          }
+          // Following the links from the Goals Profile visits each page once and comes back.
+          const path = ['index.html'];
+          while (next[path[path.length - 1]] !== 'index.html') {
+            path.push(next[path[path.length - 1]]);
+            expect(path.length <= PAGES.length, `the links go in circles: ${path.join(' > ')}`);
+          }
+          expect(path.includes('transfer.html') !== skipTransfer, `wrong path: ${path.join(' > ')}`);
+          expect(path.length === (skipTransfer ? 7 : 8), `wrong path: ${path.join(' > ')}`);
+        } finally { await page.context().close(); }
+      });
+    }
+    await test('choosing a major for the first time shows what to do next, once', async () => {
+      const page = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(page, base + 'index.html');
+        expect(!(await page.isVisible('#goals-saved')) && !(await page.isVisible('#next-page')), 'next step shows before there is a major');
+        await page.selectOption('#major', 'Business Management');
+        expect(!(await page.isVisible('#goals-saved')), 'message shows before a concentration is chosen');
+        await page.selectOption('#concentration', 'Finance');
+        expect(await page.isVisible('#goals-saved'), 'the saved message did not show');
+        expect(await page.getAttribute('#next-page', 'href') === 'planner.html', 'the next page should be the planner');
+        await page.reload();
+        expect(!(await page.isVisible('#goals-saved')), 'the saved message came back after reloading');
+      } finally { await page.context().close(); }
+    });
+
     console.log('\nClasses on the Goals Profile');
     await test('add, edit and remove a class', async () => {
       const page = await newPage(browser, base, 'phone', null);
