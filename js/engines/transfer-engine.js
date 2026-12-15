@@ -91,7 +91,7 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
     const validity = row.validThrough ? `BYU evaluation valid through ${byuCodeLabel(row.validThrough)}.` : '';
     if (row.byuEquivalent) {
       const fills = [...row.byuGE.map((g) => `GE: ${g}`), ...row.byuReligion.map((r) => `Religion: ${r}`)];
-      return { status: 'counts', headline: `Counts as BYU ${row.byuEquivalent}`, byu: row.byuEquivalent,
+      return { status: 'counts', headline: `Counts as BYU ${row.byuEquivalent}`, byu: row.byuEquivalent, credits: row.credits,
         detail: [fills.length ? 'Fills ' + fills.join('; ') + '.' : '', validity, ...notes].filter(Boolean).join(' ') };
     }
     return { status: 'maybe', headline: 'Elective credit only',
@@ -142,6 +142,17 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
     return items.filter((i) => i.result.status === 'counts' && normCode(i.result.byu) === normCode(byuCourse));
   }
 
+  // "3 credits from this list": the choices the student's classes already cover, how many
+  // credits those are, and the other choices. A BYU course only counts once.
+  function chooseStatus({ credits, from }, items) {
+    const rows = from.map((item) => ({ item, ...prereqStatus(item, items) }));
+    const covered = rows.filter((r) => r.status === 'counts');
+    const counted = new Map();
+    covered.forEach((r) => r.by.forEach((i) => counted.set(normCode(i.result.byu), Number(i.result.credits) || 0)));
+    const have = [...counted.values()].reduce((a, b) => a + b, 0);
+    return { credits, have, short: Math.max(0, credits - have), covered, others: rows.filter((r) => r.status !== 'counts') };
+  }
+
   // One prerequisite line, e.g. "ACC 200", "IS 303 or CS 111", "GSCM 201 and GSCM 211".
   function prereqStatus(item, items) {
     const options = item.split(' or ').map((o) => o.split(' and '));
@@ -158,7 +169,7 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
         const all = found.flat();
         const taken = all.filter((i) => i.source === 'taken');
         const names = all.map((i) => `${i.code}${i.source === 'planned' ? ' (planned ' + termLabel(i.when) + ')' : ''}`).join(', ');
-        return { status: 'counts', badge: 'Covered', label,
+        return { status: 'counts', badge: 'Covered', label, by: all,
           headline: taken.length ? `Covered by your ${names}` : `Covered by ${names} in your plan`,
           detail: 'Transfer prerequisites must be graded and on your BYU transcript before the application deadline, and their grades are discounted one step on the application (for example, A to A-).' };
       }
@@ -167,7 +178,7 @@ function createTransferCheck(profile, { equivalencies, marriott, planner }) {
       detail: 'None of your taken or planned BYU–Hawaii classes is listed by BYU as equal to this course. Plan to take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.' };
   }
 
-  return { check, takenItems, plannedItems, prereqStatus, termLabel };
+  return { check, takenItems, plannedItems, prereqStatus, chooseStatus, termLabel };
 }
 
 

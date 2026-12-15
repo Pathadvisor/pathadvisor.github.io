@@ -40,9 +40,10 @@ function renderMarriott(items) {
   box.append(el('h3', 'sub-heading', 'Required'));
   box.append(list(required));
 
-  if (program.chooseCredits) {
-    box.append(el('h3', 'sub-heading', `Plus ${program.chooseCredits.credits} credits from this list`));
-    box.append(list(program.chooseCredits.from.map(status)));
+  const choice = program.chooseCredits ? transfer.chooseStatus(program.chooseCredits, items) : null;
+  if (choice) {
+    box.append(el('h3', 'sub-heading', `Plus ${choice.credits} credits you choose`));
+    box.append(choiceList(choice));
   }
 
   // The rules are long, so they start folded
@@ -52,12 +53,31 @@ function renderMarriott(items) {
   marriott.rules.forEach((r) => rules.append(el('li', '', r)));
   fold.append(rules);
   box.append(fold);
-  return required;
+  return { required, choice };
+}
+
+// The choices: what the student's classes cover, then the rest as plain names.
+// They only need some of them, so the rest never get a warning label.
+function choiceList({ credits, have, short, covered, others }) {
+  const wrap = el('div');
+  wrap.append(el('p', 'hint', !have ? `Choose ${credits} credits from this list.`
+    : short ? `Your classes cover ${have} of the ${credits} credits. Choose ${short} more.`
+    : `Your classes cover this. You don't need the other choices.`));
+  if (covered.length) wrap.append(rowList(covered));
+  const names = el('ul', 'choice-names');
+  others.forEach((r) => names.append(el('li', '', r.label + (r.badge === 'Take at BYU' ? ' (only at BYU)' : ''))));
+  if (short) wrap.append(names);
+  else if (others.length) {
+    const fold = el('details', 'counts-fold');
+    fold.append(el('summary', 'details-summary', `See the other ${others.length} choices`), names);
+    wrap.append(fold);
+  }
+  return wrap;
 }
 
 // "Your next steps": the few things to do, gathered from the rows below,
 // so the same advice isn't repeated on every class.
-function renderNextSteps(taken, planned, required) {
+function renderNextSteps(taken, planned, { required, choice }) {
   const box = $('next-steps');
   box.innerHTML = '';
   const all = [...taken, ...planned];
@@ -105,6 +125,10 @@ function renderNextSteps(taken, planned, required) {
   if (notCovered.length) {
     step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}.`,
       'No class you\'ve taken or planned counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
+  }
+  if (choice && choice.short) {
+    step(`Choose ${choice.short}${choice.have ? ' more' : ''} credits for BYU Marriott.`,
+      'Pick from the list under BYU Marriott admission prerequisites below. Take them at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
   }
   const electives = all.filter((i) => i.result.headline.startsWith('Elective credit only'));
   if (electives.length) {
@@ -200,8 +224,7 @@ function render() {
   const planned = transfer.plannedItems();
   const all = [...taken, ...planned];
 
-  const required = renderMarriott(all);
-  renderNextSteps(taken, planned, required);
+  renderNextSteps(taken, planned, renderMarriott(all));
 
   const takenBox = $('taken');
   takenBox.innerHTML = '';
@@ -255,9 +278,14 @@ function fillProgramChoice() {
    2. Start: load BYU's records and the BYU–Hawaii requirements
    --------------------------------------------------------- */
 
+// Students who are staying don't need this page: a short card says so.
+const staying = AdvisorProfile.isStaying(profile);
+$('staying').hidden = !staying;
+$('summary').hidden = staying;
+
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
-Promise.all([
+if (!staying) Promise.all([
   getJSON(DataFiles.byuhRequirements),
   getJSON(DataFiles.byuTransfer),
   getJSON(DataFiles.byuMarriott)

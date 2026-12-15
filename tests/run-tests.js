@@ -590,6 +590,34 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
+    await test('Transfer Check: choices a student doesn\'t need carry no warning, and staying students can skip it', async () => {
+      // The example class comes from BYU's real records, so it stays right when they change.
+      const eq = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuTransfer), 'utf8')).classes;
+      const program = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuMarriott), 'utf8')).programs.Finance;
+      const match = eq.find((r) => r.accepted && program.chooseCredits.from.includes(r.byuEquivalent) && r.credits >= 3 && r.validFrom <= '20265' && r.validThrough >= '20265');
+      expect(match, 'no BYU–Hawaii class covers a choice any more, so this test needs a new example');
+      const who = (classesTaken) => ({ ...sample, major: 'Business Management', concentration: 'Finance', path: 'transfer', classesTaken,
+        plannerSettings: { creditsPerSemester: 15, terms: { F: false, W: false, S: false } } });
+      const open = async (profile) => { const page = await newPage(browser, base, 'phone', profile); await checkPage(page, base + 'transfer.html'); return page; };
+      const done = await open(who([{ id: 'x', code: match.code, name: match.title, credits: 3, grade: 'A', semester: 'Fall 2026' }]));
+      try {
+        const box = await done.textContent('#marriott');
+        expect(box.includes('Your classes cover this'), `${match.code} should cover the choice: ${box.slice(0, 400)}`);
+        expect(!(await done.textContent('#next-steps')).includes('for BYU Marriott'), 'a next step asks for choices that are already covered');
+        expect(await done.locator('#marriott .check-item .badge', { hasText: 'Not covered yet' }).count() <= program.required.length, 'choices that are not needed still carry a warning');
+      } finally { await done.context().close(); }
+      const none = await open(who([{ id: 'x', code: 'REL 121', name: 'Religion', credits: 2, grade: 'A', semester: 'Fall 2026' }]));
+      try {
+        expect((await none.textContent('#marriott')).includes(`Choose ${program.chooseCredits.credits} credits from this list.`), 'it does not say how many credits to choose');
+        expect((await none.textContent('#next-steps')).includes(`Choose ${program.chooseCredits.credits} credits for BYU Marriott`), 'choosing is missing from the next steps');
+        expect(await none.isVisible('.choice-names'), 'the choices are hidden');
+      } finally { await none.context().close(); }
+      const stay = await open({ ...sample, path: 'stay', transferSchool: '', transferTerm: '' });
+      try {
+        expect(await stay.isVisible('#staying') && !(await stay.isVisible('#transfer')) && !(await stay.isVisible('#summary')), 'a staying student should see only the short card');
+      } finally { await stay.context().close(); }
+    });
+
     await test('plans stay within BYU–Hawaii\'s credit limits, and the pages say why', async () => {
       // A plan saved before the limits were added.
       const page = await newPage(browser, base, 'phone', { ...sample, path: 'stay', transferSchool: '', transferTerm: '',

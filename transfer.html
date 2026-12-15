@@ -69,8 +69,19 @@
 
   <main id="main" class="container">
 
+    <!-- Shown instead of the check when the student is staying -->
+    <section class="card" id="staying" aria-labelledby="staying-heading" hidden>
+      <h2 id="staying-heading">You're staying, so you can skip this</h2>
+      <p>Your plan is to graduate from <span data-school="from">BYU–Hawaii</span>, so nothing needs to transfer.</p>
+      <p>Curious about transferring? Try it in What If first. Your saved plan won't change.</p>
+      <div class="actions">
+        <a class="btn btn-link btn-primary" href="whatif.html">Try it in What If</a>
+        <a class="btn btn-link btn-secondary" href="index.html#goals-heading">I'm planning to transfer</a>
+      </div>
+    </section>
+
     <!-- Summary: updated by transfer.js -->
-    <section class="summary summary-3" aria-labelledby="summary-heading">
+    <section class="summary summary-3" id="summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading" class="visually-hidden">Summary</h2>
       <div class="stat">
         <span class="stat-number status-counts-text" id="summary-counts">–</span>
