@@ -462,6 +462,24 @@ async function testMyPath(browser, base) {
       expect(await page.evaluate(() => { const t = document.getElementById('preview'); return document.activeElement === t && t.selectionStart === 0 && t.selectionEnd === t.value.length; }), 'the text is not selected');
     });
   });
+  await test('Ask: after copying, the AI chats show above the menu, and a laptop doesn\'t move', async () => {
+    for (const [size, motion, who] of [[{ width: 390, height: 660 }, false, ALEX_MOVES], [{ width: 390, height: 660 }, true, ALEX_MOVES], [{ width: 390, height: 660 }, false, null], [{ width: 1280, height: 860 }, false, ALEX_MOVES]]) {
+      await on('2027-04-06', who, async (page) => {
+        await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+        await checkPage(page, base + 'ask.html');
+        await page.locator('#examples button').first().click();
+        const before = await page.evaluate(() => scrollY);
+        await page.click('#copy');
+        await page.waitForFunction(() => /^Copied/.test(document.getElementById('copy-status').textContent));
+        await page.waitForTimeout(motion ? 900 : 100);
+        const at = await page.evaluate(() => { const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+          return { moved: scrollY, said: box('#copy-status').top, chats: box('.ai-links').bottom, menu: box('.dock').top, focus: document.activeElement.id }; });
+        expect(at.focus === 'copy', `focus moved to ${at.focus}`);
+        if (size.width > 900) expect(at.moved === before, `a laptop scrolled by ${at.moved - before}`);
+        else expect(at.said >= 0 && at.chats <= at.menu, `"Copied" is at ${at.said}, the chats end at ${at.chats}, the menu starts at ${at.menu}`);
+      }, { size, motion });
+    }
+  });
   await test('Ask copies the question with the plan, without the student\'s name', () =>
     on('2027-04-06', ALEX_STAYS, async (page) => {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
