@@ -2,65 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ask the Advisor · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
-<body>
+<body class="ask-page">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more is-current" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="index.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Ask the Advisor</h1>
       <p class="intro">Ask a question, copy it with your plan, and paste it into a free AI chat.</p>
     </div>
@@ -73,54 +31,57 @@
       <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
     </section>
 
-    <div id="ask" hidden>
-      <section class="card" aria-labelledby="question-heading">
-        <h2 id="question-heading">1. Your question</h2>
-        <div class="field">
-          <label for="question">What do you want to know?</label>
-          <textarea id="question" rows="3" aria-describedby="question-hint"></textarea>
-          <p class="hint" id="question-hint">Or tap an example:</p>
-          <div class="examples" id="examples"></div>
-        </div>
-      </section>
+    <div id="ask" class="cols" hidden>
+      <div class="col">
+        <section class="card lead" aria-labelledby="question-heading">
+          <h2 id="question-heading">1. Your question</h2>
+          <div class="field">
+            <label for="question">What do you want to know?</label>
+            <textarea id="question" rows="3" aria-describedby="question-hint"></textarea>
+            <p class="hint" id="question-hint">Or tap an example:</p>
+            <div class="examples" id="examples"></div>
+          </div>
+        </section>
 
-      <section class="card" aria-labelledby="share-heading">
-        <h2 id="share-heading">2. What to share</h2>
-        <fieldset class="field">
-          <legend class="visually-hidden">Information to include</legend>
-          <div class="checks" id="share"></div>
-        </fieldset>
-        <p class="hint">Your name is never included. Nothing is sent anywhere until you paste it yourself.</p>
-        <div id="setup-note"></div>
-      </section>
+        <section class="card" aria-labelledby="share-heading">
+          <h2 id="share-heading">2. What to share</h2>
+          <fieldset class="field">
+            <legend class="visually-hidden">Information to include</legend>
+            <div class="checks" id="share"></div>
+          </fieldset>
+          <p class="hint">Your name is never included. Nothing is sent anywhere until you paste it yourself.</p>
+          <div id="setup-note"></div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="card" aria-labelledby="copy-heading">
+          <h2 id="copy-heading">3. Copy and paste into an AI chat</h2>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy">Copy for AI</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <p>Then open a free AI chat, paste, and send:</p>
+          <ul class="ai-links">
+            <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
+            <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
+            <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
+          </ul>
+          <div class="field preview-field">
+            <label for="preview">What will be copied</label>
+            <textarea id="preview" rows="14" readonly aria-describedby="preview-hint"></textarea>
+            <p class="hint" id="preview-hint">Read it before you paste. It includes rules that tell the AI not to guess.</p>
+          </div>
+        </section>
 
-      <section class="card" aria-labelledby="copy-heading">
-        <h2 id="copy-heading">3. Copy and paste into an AI chat</h2>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="copy">Copy for AI</button>
-        </div>
-        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <p>Then open a free AI chat, paste, and send:</p>
-        <ul class="ai-links">
-          <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></li>
-          <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
-          <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
-        </ul>
-        <div class="field preview-field">
-          <label for="preview">What will be copied</label>
-          <textarea id="preview" rows="14" readonly aria-describedby="preview-hint"></textarea>
-          <p class="hint" id="preview-hint">Read it before you paste. It includes rules that tell the AI not to guess.</p>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">Before you trust an answer</h2>
-        <ul>
-          <li>AI chats can be wrong, even with these rules. Official catalogs and BYU's transfer records decide what counts.</li>
-          <li>Confirm anything important with your BYU–Hawaii academic advisor or BYU Marriott advisement before you act on it.</li>
-          <li>The AI chat is run by another company under its own privacy terms. Don't add private details like your student ID.</li>
-        </ul>
-      </section>
+        <section class="card quiet" aria-labelledby="about-heading">
+          <h2 id="about-heading">Before you trust an answer</h2>
+          <ul>
+            <li>AI chats can be wrong, even with these rules. Official catalogs and BYU's transfer records decide what counts.</li>
+            <li>Confirm anything important with your BYU–Hawaii academic advisor or BYU Marriott advisement before you act on it.</li>
+            <li>The AI chat is run by another company under its own privacy terms. Don't add private details like your student ID.</li>
+          </ul>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -131,16 +92,56 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
-  <script src="js/shared/motion.js"></script>
-  <script src="js/shared/profile-store.js"></script>
-  <script src="js/shared/data-paths.js"></script>
-  <script src="js/shared/testing.js"></script>
-  <script src="js/shared/next-step.js"></script>
-  <script src="js/engines/planner-engine.js"></script>
-  <script src="js/engines/transfer-engine.js"></script>
-  <script src="js/engines/career-engine.js"></script>
-  <script src="js/engines/ask-engine.js"></script>
-  <script src="js/pages/ask.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html" aria-current="page">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/engines/planner-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/transfer-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/career-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/ask-engine.js?v=97a3cda0"></script>
+  <script src="js/pages/ask.js?v=97a3cda0"></script>
 </body>
 </html>

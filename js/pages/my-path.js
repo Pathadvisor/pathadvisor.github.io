@@ -15,16 +15,6 @@ const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 const GRADES = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E', 'P'];
 const COLORS = ['sky', 'coral', 'pink'];
 
-// What one line on the résumé can be. `section` is from data/shared/resume-guide.json.
-const KINDS = [
-  { id: 'Job', section: 'experience', what: 'Job title, like Math tutor', where: 'Where you worked' },
-  { id: 'Club', section: 'education', what: 'Club and your role' },
-  { id: 'Service', section: 'leadership', what: 'Your role', where: 'Group or organization' },
-  { id: 'Skill', section: 'skills', what: 'Skill, language or award' }
-];
-
-try { sessionStorage.setItem('fromMyPath', '1'); } catch { /* storage blocked */ }   // other pages link back (next-step.js)
-
 let data;              // the official data files
 let profile;
 let path;              // from path-engine.js
@@ -230,7 +220,7 @@ function classesBody(item) {
     h('p', {}, `${item.credits} credits. ${said} Check with your advisor first.`),
     h('ul.codes', {}, item.classes.map((c) => h(`li${c.byu === 'maybe' || c.byu === 'no' ? '.not' : ''}`, { title: c.title },
       c.code + ({ maybe: ' might not', no: ' won\'t' }[c.byu] || '')))),
-    h('div.acts', {}, button('Looks right', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
+    h('div.acts.two', {}, button('I\'ve checked these', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
     footLine(item, 'From ', link(atByu ? 'the catalog' : 'the BYU–Hawaii catalog', data.requirements.majors[profile.major].source, 'src'),
       atByu && ' and ', atByu && link('BYU\'s transfer records', data.equivalencies._about.source, 'src'))
   ];
@@ -307,7 +297,7 @@ function saveGrades(item) {
 // --- The résumé: one line is a complete entry
 function resumeBody(item) {
   const line = session.line;
-  const kind = KINDS.find((k) => k.id === line.kind) || KINDS[0];
+  const kind = RESUME_KINDS.find((k) => k.id === line.kind) || RESUME_KINDS[0];
   const added = ((session.undo[item.key] || {}).added || []).map((a) => a.entry);
   const type = (key) => (e) => { line[key] = e.target.value; remember(); };
   const what = h('input', { 'aria-label': kind.what, placeholder: kind.what, autocomplete: 'off', maxlength: 160, oninput: type('what'), name: 'what' });
@@ -328,8 +318,8 @@ function resumeBody(item) {
   };
   return [
     h('p', {}, 'What did you do? One line is enough.'),
-    added.length > 0 && h('ul.lines', {}, added.map((a) => h('li', {}, h('small', {}, KINDS.find((k) => k.section === a.section).id), [a.title, a.org].filter(Boolean).join(', ')))),
-    h('div.chips', { role: 'group', 'aria-label': 'Type' }, KINDS.map((k) => h('button', { type: 'button', 'aria-pressed': String(k === kind),
+    added.length > 0 && h('ul.lines', {}, added.map((a) => h('li', {}, h('small', {}, RESUME_KINDS.find((k) => k.section === a.section).id), [a.title, a.org].filter(Boolean).join(', ')))),
+    h('div.chips', { role: 'group', 'aria-label': 'Type' }, RESUME_KINDS.map((k) => h('button', { type: 'button', 'aria-pressed': String(k === kind),
       onclick: () => { line.kind = k.id; remember(); redrawBody(item); stepEl(item.key).querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } }, k.id))),
     h('form.add', { onsubmit: submit, novalidate: true }, what, where, h(`button.b${added.length ? '' : '.p'}`, { type: 'submit' }, 'Add')),
     error,
@@ -447,7 +437,7 @@ function drawWarning() {
   if (!w) { $('warn').replaceChildren(); return; }
   const n = w.codes && w.codes.length;
   const grade = w.needs && w.needs[0].minGrade;
-  const title = { 'byu-check': `BYU hasn't checked ${n === 1 ? w.codes[0] : `${n} classes`}`,
+  const title = { 'byu-check': `BYU hasn't checked ${n === 1 ? w.codes[0] : `${n} earlier classes`}`,
     'min-grade': w.needs && `Earn a ${grade} to take ${w.course}`, 'byu-waiting': 'Waiting to hear from BYU' }[w.kind];
   $('warn').replaceChildren(h(`button.warn${w.kind === 'byu-waiting' ? '.ok' : ''}`, { type: 'button', onclick: () => openSheet('warn', warningDetails(w, title)) },
     icon('triangle-alert'), h('span', {}, title), icon('chevron-right', 'go')));
@@ -512,8 +502,8 @@ function drawDates() {
    7. The graduation estimate
    --------------------------------------------------------- */
 
-const MISSING = { major: ['your major', 'index.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'index.html'],
-  transfer: ['your first semester at BYU', 'index.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
+const MISSING = { major: ['your major', 'profile.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'profile.html'],
+  transfer: ['your first semester at BYU', 'profile.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
 const LIVING = { onCampus: 'on-campus', offCampus: 'off-campus', family: 'living-with-family' };
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -571,7 +561,7 @@ function drawEstimate(e) {
   $('sub').className = e.difference > 0 ? 'sub late' : 'sub ok';
   $('sub').replaceChildren(h('b', {}, n ? `${many} ${e.difference > 0 ? 'later' : 'sooner'} than your goal` : 'Right on your goal'),
     `${if_}.${n && e.cost ? ` ${e.difference > 0 ? 'Adds' : 'Saves'} about ${cost}.` : ''}`,
-    ...(e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'index.html', 'src')] : []));
+    ...(e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'profile.html', 'src')] : []));
 
   // One line for each credit, grouped by semester
   const groups = e.segments.map((s) => ({ kind: s.kind, n: Math.round(s.credits) })).filter((s) => s.n > 0);
@@ -694,8 +684,7 @@ function draw() {
   const name = (profile.name || '').trim().split(/\s+/)[0];
   const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   $('hello').textContent = `${name ? `Hi, ${name}.` : 'Hi.'} It's ${date}.`;
-  $('nav-transfer').hidden = !AdvisorProfile.isTransferring(profile);
-  $('nav-whatif').hidden = !$('nav-transfer').hidden;
+  drawMenu(profile);
   drawDeck();
   drawWarning();
   drawDates();
@@ -719,7 +708,20 @@ function problem(title, text, label, href) {
   $('ask-open').hidden = true;
   showOnly('problem');
 }
-const cantRead = () => problem('We couldn\'t read your saved plan', 'It\'s still on this device, and nothing here will change it. If you saved a backup file, you can bring your plan back from it.', 'Restore my plan', 'index.html#backup');
+const cantRead = () => problem('We couldn\'t read your saved plan', 'It\'s still on this device, and nothing here will change it. If you saved a backup file, you can bring your plan back from it.', 'Restore my plan', 'profile.html#backup');
+
+// Just loaded the sample student: start at the heading.
+function openAtTop() {
+  try {
+    if (!sessionStorage.getItem('openAtTop')) return;
+    sessionStorage.removeItem('openAtTop');
+  } catch { return; }
+  scrollTo(0, 0);
+  $('headline').focus({ preventScroll: true });
+  // The browser can still jump back to the old spot until the page has fully loaded.
+  const done = () => setTimeout(() => { history.scrollRestoration = 'auto'; }, 500);
+  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+}
 
 function start() {
   if (damaged()) { cantRead(); return; }
@@ -733,17 +735,14 @@ function start() {
     if (!toDo.some((i) => i.key === openKey)) openKey = toDo[0] ? toDo[0].key : null;
     showOnly('app');
     draw();
+    openAtTop();
   } catch (error) {
     console.error(error);
     cantRead();
   }
 }
 
-document.querySelectorAll('[data-dialog]').forEach((b) => b.addEventListener('click', () => (b.dataset.dialog === 'ask' ? openAsk() : $(b.dataset.dialog).showModal())));
-document.querySelectorAll('dialog').forEach((d) => {
-  d.querySelector('.x').addEventListener('click', () => d.close());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });      // a tap outside
-});
+$('ask-open').addEventListener('click', openAsk);   // nav.js opens and closes the other pop-ups
 $('sheet').addEventListener('close', putBack);
 $('ask-form').addEventListener('submit', copyQuestion);
 document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = DataFiles.schools[e.dataset.school]; });
@@ -760,4 +759,4 @@ Promise.all([DataFiles.byuhRequirements, DataFiles.byuTransfer, DataFiles.byuMar
     let timer;
     addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (wide.matches && sheetFrom !== 'warn') closeSheet(); drawRuler(); }, 80); });
   })
-  .catch(() => problem('My Path couldn\'t load', 'Check your connection and try again. Your plan is safe on this device.', 'Try again', 'my-path.html'));
+  .catch(() => problem('My Path couldn\'t load', 'Check your connection and try again. Your plan is safe on this device.', 'Try again', 'index.html'));

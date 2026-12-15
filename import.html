@@ -2,65 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Import my classes · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
-<body>
+<body class="plan">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab is-current" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a class="is-current" href="index.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Import my classes</h1>
       <p class="intro">Copy your classes from your degree audit, transcript or Canvas instead of typing each one.</p>
     </div>
@@ -72,100 +30,105 @@
       once you save. Only the classes you confirm are kept. Double-check grades against your official records.
     </p>
 
-    <!-- 1. Pick a source -->
-    <section class="card" aria-labelledby="source-heading">
-      <h2 id="source-heading">1. Where are your classes?</h2>
-      <fieldset class="field source-choices">
-        <legend class="visually-hidden">Choose where you're copying from</legend>
-        <label class="source-choice">
-          <input type="radio" name="source" value="audit" checked>
-          <span><strong>My degree audit</strong><span class="hint">Best: has credits and grades</span></span>
-        </label>
-        <label class="source-choice">
-          <input type="radio" name="source" value="transcript">
-          <span><strong>My unofficial transcript</strong><span class="hint">Has credits and grades</span></span>
-        </label>
-        <label class="source-choice">
-          <input type="radio" name="source" value="canvas">
-          <span><strong>My Canvas course list</strong><span class="hint">The All Courses page. No grades.</span></span>
-        </label>
-      </fieldset>
+    <div class="cols">
+      <div class="col">
+        <!-- 1. Pick a source -->
+        <section class="card lead" aria-labelledby="source-heading">
+          <h2 id="source-heading">1. Where are your classes?</h2>
+          <fieldset class="field source-choices">
+            <legend class="visually-hidden">Choose where you're copying from</legend>
+            <label class="source-choice">
+              <input type="radio" name="source" value="audit" checked>
+              <span><strong>My degree audit</strong><span class="hint">Best: has credits and grades</span></span>
+            </label>
+            <label class="source-choice">
+              <input type="radio" name="source" value="transcript">
+              <span><strong>My unofficial transcript</strong><span class="hint">Has credits and grades</span></span>
+            </label>
+            <label class="source-choice">
+              <input type="radio" name="source" value="canvas">
+              <span><strong>My Canvas course list</strong><span class="hint">The All Courses page. No grades.</span></span>
+            </label>
+          </fieldset>
 
-      <div class="how-to" id="how-audit">
-        <h3>How to copy your degree audit</h3>
-        <ol>
-          <li>Open your degree audit in your BYU–Hawaii student account (your advisor can show you where).</li>
-          <li>Select all the text: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
-          <li>Copy it and paste it in step 2. Or save the audit as a PDF and upload that.</li>
-        </ol>
+          <div class="how-to" id="how-audit">
+            <h3>How to copy your degree audit</h3>
+            <ol>
+              <li>Open your degree audit in your BYU–Hawaii student account (your advisor can show you where).</li>
+              <li>Select all the text: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
+              <li>Copy it and paste it in step 2. Or save the audit as a PDF and upload that.</li>
+            </ol>
+          </div>
+          <div class="how-to" id="how-transcript" hidden>
+            <h3>How to copy your unofficial transcript</h3>
+            <ol>
+              <li>Open your unofficial transcript in your BYU–Hawaii student account.</li>
+              <li>Select all the text: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
+              <li>Copy it and paste it in step 2. Or save the transcript as a PDF and upload that.</li>
+            </ol>
+          </div>
+          <div class="how-to" id="how-canvas" hidden>
+            <h3>How to copy your Canvas course list</h3>
+            <ol>
+              <li>In Canvas, open <strong>Courses</strong>, then <strong>All Courses</strong> at the bottom of the list.</li>
+              <li>Select the whole page: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
+              <li>Copy it and paste it in step 2. Canvas doesn't show grades, so you'll pick those when you check your classes.</li>
+            </ol>
+          </div>
+        </section>
       </div>
-      <div class="how-to" id="how-transcript" hidden>
-        <h3>How to copy your unofficial transcript</h3>
-        <ol>
-          <li>Open your unofficial transcript in your BYU–Hawaii student account.</li>
-          <li>Select all the text: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
-          <li>Copy it and paste it in step 2. Or save the transcript as a PDF and upload that.</li>
-        </ol>
+      <div class="col">
+        <!-- 2. Paste or upload -->
+        <section class="card" aria-labelledby="paste-heading">
+          <h2 id="paste-heading">2. Paste or upload</h2>
+          <form id="paste-form" novalidate>
+            <div class="field">
+              <label for="paste">Paste the text here</label>
+              <textarea id="paste" rows="8" autocomplete="off" spellcheck="false" aria-describedby="paste-hint"></textarea>
+              <p class="hint" id="paste-hint">It's fine if it includes headings, page numbers or other extra text.</p>
+            </div>
+
+            <div class="field">
+              <label for="pdf">Or upload a PDF</label>
+              <input id="pdf" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-hint">
+              <p class="hint" id="pdf-hint">A degree audit or transcript PDF. It's read in this browser and never uploaded.</p>
+            </div>
+            <p class="copy-status" id="pdf-status" role="status" aria-live="polite"></p>
+
+            <p class="error" id="paste-error" role="alert"></p>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Find my classes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Review -->
+        <section class="card" id="review" aria-labelledby="review-heading" hidden>
+          <h2 id="review-heading" tabindex="-1">3. Check your classes</h2>
+          <p id="review-summary"></p>
+          <p class="hint">Uncheck anything you don't want to add. Open <strong>Edit details</strong> to fix a class.</p>
+          <ul class="import-list" id="import-list"></ul>
+          <p class="empty" id="import-empty" hidden>No classes found. Check that you copied the whole page, or add your classes by hand.</p>
+          <button type="button" class="btn btn-secondary" id="add-row">Add a class by hand</button>
+
+          <p class="error" id="review-error" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="save-import">Save checked classes</button>
+            <button type="button" class="btn btn-secondary" id="start-over">Start over</button>
+          </div>
+        </section>
+
+        <!-- 4. Done -->
+        <section class="card" id="done" aria-labelledby="done-heading" hidden>
+          <h2 id="done-heading" tabindex="-1">Classes added</h2>
+          <p id="done-message"></p>
+          <div class="actions">
+            <a class="btn btn-primary btn-link" href="profile.html#classes-heading">See them on my Goals Profile</a>
+            <button type="button" class="btn btn-secondary" id="import-more">Import more</button>
+          </div>
+        </section>
       </div>
-      <div class="how-to" id="how-canvas" hidden>
-        <h3>How to copy your Canvas course list</h3>
-        <ol>
-          <li>In Canvas, open <strong>Courses</strong>, then <strong>All Courses</strong> at the bottom of the list.</li>
-          <li>Select the whole page: <kbd>Ctrl</kbd>+<kbd>A</kbd> on Windows, <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac, or press and hold, then Select All on a phone.</li>
-          <li>Copy it and paste it in step 2. Canvas doesn't show grades, so you'll pick those when you check your classes.</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 2. Paste or upload -->
-    <section class="card" aria-labelledby="paste-heading">
-      <h2 id="paste-heading">2. Paste or upload</h2>
-      <form id="paste-form" novalidate>
-        <div class="field">
-          <label for="paste">Paste the text here</label>
-          <textarea id="paste" rows="8" autocomplete="off" spellcheck="false" aria-describedby="paste-hint"></textarea>
-          <p class="hint" id="paste-hint">It's fine if it includes headings, page numbers or other extra text.</p>
-        </div>
-
-        <div class="field">
-          <label for="pdf">Or upload a PDF</label>
-          <input id="pdf" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-hint">
-          <p class="hint" id="pdf-hint">A degree audit or transcript PDF. It's read in this browser and never uploaded.</p>
-        </div>
-        <p class="copy-status" id="pdf-status" role="status" aria-live="polite"></p>
-
-        <p class="error" id="paste-error" role="alert"></p>
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">Find my classes</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- 3. Review -->
-    <section class="card" id="review" aria-labelledby="review-heading" hidden>
-      <h2 id="review-heading" tabindex="-1">3. Check your classes</h2>
-      <p id="review-summary"></p>
-      <p class="hint">Uncheck anything you don't want to add. Open <strong>Edit details</strong> to fix a class.</p>
-      <ul class="import-list" id="import-list"></ul>
-      <p class="empty" id="import-empty" hidden>No classes found. Check that you copied the whole page, or add your classes by hand.</p>
-      <button type="button" class="btn btn-secondary" id="add-row">Add a class by hand</button>
-
-      <p class="error" id="review-error" role="alert"></p>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="save-import">Save checked classes</button>
-        <button type="button" class="btn btn-secondary" id="start-over">Start over</button>
-      </div>
-    </section>
-
-    <!-- 4. Done -->
-    <section class="card" id="done" aria-labelledby="done-heading" hidden>
-      <h2 id="done-heading" tabindex="-1">Classes added</h2>
-      <p id="done-message"></p>
-      <div class="actions">
-        <a class="btn btn-primary btn-link" href="index.html#classes-heading">See them on my Goals Profile</a>
-        <button type="button" class="btn btn-secondary" id="import-more">Import more</button>
-      </div>
-    </section>
+    </div>
 
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
   </main>
@@ -177,13 +140,53 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
-  <script src="js/shared/motion.js"></script>
-  <script src="js/shared/profile-store.js"></script>
-  <script src="js/shared/data-paths.js"></script>
-  <script src="js/shared/testing.js"></script>
-  <script src="js/shared/next-step.js"></script>
-  <script src="js/engines/import-engine.js"></script>
-  <script src="js/pages/import.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more" aria-current="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/engines/import-engine.js?v=97a3cda0"></script>
+  <script src="js/pages/import.js?v=97a3cda0"></script>
 </body>
 </html>

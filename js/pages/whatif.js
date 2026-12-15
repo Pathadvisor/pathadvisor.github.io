@@ -127,7 +127,8 @@ function render() {
 
   $('changes-summary').textContent = changed.length
     ? 'Trying: ' + changed.join('; ') + '.'
-    : 'No changes yet. Change something above to compare.';
+    : 'Change something, and you\'ll see only what it affects.';
+  $('results').hidden = !changed.length;
   $('use-plan').disabled = !changed.length || !next;
 
   const body = $('compare-rows');
@@ -135,11 +136,20 @@ function render() {
   ROW_LABELS.forEach((label, i) => {
     const a = now ? now.rows[i] : { value: 'Pick a major' };
     const b = next ? next.rows[i] : { value: 'Pick a major' };
+    // Only what this change affects, plus anything that needs attention.
+    if (a.value === b.value && !b.warn) return;
     const tr = el('tr', a.value !== b.value ? 'is-changed' : '');
     tr.append(el('th', '', label));
     [a, b].forEach((r) => tr.append(el('td', r.warn ? 'is-warn' : '', r.value + (r.warn ? ' ⚠' : ''))));
     body.append(tr);
   });
+
+  if (!body.children.length) {
+    const none = el('td', '', 'This change doesn\'t affect your dates, classes or costs.');
+    none.colSpan = 3;
+    body.append(el('tr'));
+    body.firstChild.append(none);
+  }
 
   $('cost-summary').textContent = now && next ? costDifference(now, next) : '';
 

@@ -131,8 +131,10 @@ function compare() {
   if (text.length < 40) {
     $('match-summary').textContent = 'Paste the whole job posting first (at least a few sentences).';
     $('ai-section').hidden = true;
+    $('gap').classList.add('one');
     return;
   }
+  $('gap').classList.remove('one');   // real results: two columns on laptops
 
   const bg = background();
   const found = skills.skills.filter((s) => matches(text, s)).map((s) => ({ skill: s, ...checkSkill(s, bg) }));
@@ -227,6 +229,7 @@ function setup() {
     try { AdvisorProfile.save(profile); } catch { /* nothing to do */ }
     $('results').hidden = true;
     $('ai-section').hidden = true;
+    $('gap').classList.add('one');
     $('posting').focus();
   });
   $('copy-ai').addEventListener('click', async () => {

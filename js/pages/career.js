@@ -13,8 +13,7 @@ const $ = (id) => document.getElementById(id);
 let profile = AdvisorProfile.load();
 let career, marriott, requirements, planner, timeline;
 
-// Phones show "Now" and fold later dates; wider screens open everything.
-const WIDE = window.matchMedia('(min-width: 960px)');
+// Only the first date starts open; the rest name what's due while closed.
 const foldState = new Map();   // folds the student opened or closed, kept across redraws
 function remember(details, key, openByDefault) {
   details.open = foldState.has(key) ? foldState.get(key) : openByDefault;
@@ -49,26 +48,18 @@ function notice(kind, text, link) {
 function render() {
   const dates = timeline.keyDates();
   const steps = timeline.buildSteps(dates);
-  const showTips = $('showTips').checked;
-  const programName = AdvisorProfile.byuProgram(profile);
-  const staying = AdvisorProfile.isStaying(profile);
   const moving = AdvisorProfile.isTransferring(profile);
 
-  // --- Summary ---
-  $('summary-internship').textContent = dates.internshipEligible ? dates.internshipEligible.label : 'Not set yet';
-  $('summary-deadline').textContent = dates.deadlineText || (staying ? 'Not needed' : moving ? 'Not set yet' : 'Only if you transfer');
-  $('goal').textContent = profile.careerGoal || 'Not set yet';
-  $('program').textContent = staying ? 'Not transferring' : moving ? programName : 'Not decided yet';
-
-  // --- Alerts ---
+  // --- Alerts: anything that changes a decision goes above the timeline ---
   const alerts = $('alerts');
   alerts.innerHTML = '';
+  $('notes').innerHTML = '';   // a plain note goes underneath
   if (!dates.transfer && moving) {
     alerts.append(notice('warning', 'Choose your first semester at BYU on your Goals Profile to see your BYU Marriott application dates.',
-      { text: 'Go to Goals Profile', href: 'index.html' }));
+      { text: 'Go to Goals Profile', href: 'profile.html' }));
   } else if (dates.transfer && timeline.sortKey(dates.transfer) <= timeline.sortKey(dates.now)) {
     alerts.append(notice('warning', `Your first semester at BYU (${dates.transfer.label}) is in the past. Update it on your Goals Profile if your plans changed.`,
-      { text: 'Go to Goals Profile', href: 'index.html' }));
+      { text: 'Go to Goals Profile', href: 'profile.html' }));
   }
   if (dates.transfer && dates.creditsAtApplication > career.marriott.maxCreditsToApply) {
     alerts.append(notice('warning', `Rough estimate: you may have about ${Math.round(dates.creditsAtApplication)} credits by the ${dates.appYear} deadline. BYU Marriott asks students to apply before reaching 90 credit hours, or to meet with an advisor first. Consider an earlier transfer and talk to BYU Marriott advisement.`));
@@ -81,7 +72,7 @@ function render() {
     alerts.append(notice('warning', `Your expected graduation (${timeline.MONTHS[g.month - 1]} ${g.year}) is before the end of your BYU program's junior year. Update it on your Goals Profile, or ask BYU Marriott advisement about your timeline.`));
   }
   if (!dates.internshipEligible && dates.transfer) {
-    alerts.append(notice('', 'At your planned pace you won\'t reach 60 credits before transferring, so a BYU–Hawaii internship isn\'t on this timeline.'));
+    $('notes').append(notice('', 'At your planned pace you won\'t reach 60 credits before transferring, so a BYU–Hawaii internship isn\'t on this timeline.'));
   }
   $('alerts-section').hidden = !alerts.children.length;
 
@@ -89,7 +80,7 @@ function render() {
   const box = $('timeline');
   box.innerHTML = '';
   const groups = [];
-  steps.filter((s) => showTips || s.type !== 'tip').forEach((s) => {
+  steps.forEach((s) => {
     const label = s.at.label;
     const last = groups[groups.length - 1];
     if (last && last.label === label) last.steps.push(s);
@@ -99,7 +90,8 @@ function render() {
   groups.forEach((grp, i) => {
     // Each date is a fold. While closed it still names what's due:
     // "June 30, 2028 · BYU Marriott application deadline".
-    const section = remember(el('details', 'card timeline-group'), 'when-' + grp.label, WIDE.matches || i === 0);
+    const section = remember(el('details', 'card timeline-group'), 'when-' + grp.label, i === 0);
+    section.style.zIndex = groups.length - i;   // each one tucks under the one before
     const summary = el('summary', 'details-summary timeline-summary');
     const head = el('div', 'timeline-head');
     const more = grp.steps.length - 1;
@@ -112,39 +104,50 @@ function render() {
     const official = grp.steps.filter((s) => s.type !== 'tip');
     const tips = grp.steps.filter((s) => s.type === 'tip');
     const foldTips = tips.length >= 2 && official.length > 0;
-    section.append(stepList(foldTips ? official : grp.steps));
+    section.append(stepList(foldTips ? official : grp.steps, 'steps-' + grp.label, true));
     if (foldTips) {
       const label = (open) => `${open ? 'Hide' : 'Show'} ${tips.length} general tips`;
-      const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, WIDE.matches);
+      const fold = remember(el('details', 'tips-fold'), 'tips-' + grp.label, false);
       const sum = el('summary', 'details-summary', label(fold.open));
       fold.addEventListener('toggle', () => { sum.textContent = label(fold.open); });
-      fold.append(sum, stepList(tips));
+      fold.append(sum, stepList(tips, 'steps-' + grp.label, false));
       section.append(fold);
     }
     box.append(section);
   });
 }
 
-function stepList(steps) {
-    const ul = el('ul', 'check-list');
-    steps.forEach((s) => {
-      const li = el('li', 'check-item');
-      const top = el('div', 'check-top');
-      top.append(el('strong', '', s.title), el('span', 'tag category', s.category));
-      const text = el('p', 'check-detail', s.text);
-      const foot = el('p', 'step-source');
-      if (s.type === 'tip') {
-        foot.append(el('span', 'badge tip', 'General tip'), document.createTextNode(' Not an official requirement.'));
-      } else if (s.url) {
-        foot.append('Source: ');
-        const a = el('a', '', new URL(s.url).hostname + (s.url.endsWith('.pdf') ? ' (flowchart PDF)' : ''));
-        a.href = s.url;
-        foot.append(a);
-      }
-      li.append(top, text, foot);
-      ul.append(li);
-    });
-    return ul;
+// Steps show their titles; one is open at a time, like My Path. Details that share
+// a name close each other (older browsers just leave more than one open).
+function stepList(steps, name, openFirst) {
+  const ul = el('ul', 'check-list');
+  steps.forEach((s, i) => {
+    const li = el('li', 'check-item step-item');
+    const step = el('details');
+    step.name = name;
+    step.open = openFirst && i === 0;
+    step.append(el('summary', 'details-summary', s.title), el('p', 'check-detail', wording(s)));
+    const foot = el('p', 'step-source');
+    if (s.type === 'tip') {
+      foot.append(el('span', 'badge tip', 'General tip'), document.createTextNode(' Not an official requirement.'));
+    } else if (s.url) {
+      foot.append('Source: ');
+      const a = el('a', '', new URL(s.url).hostname + (s.url.endsWith('.pdf') ? ' (flowchart PDF)' : ''));
+      a.href = s.url;
+      foot.append(a);
+    }
+    step.append(foot);
+    li.append(step);
+    ul.append(li);
+  });
+  return ul;
+}
+
+// General tips are cut to one sentence. Official steps keep every word, because the
+// second sentence is often the one that matters ("apply before reaching 90 credit hours").
+function wording(s) {
+  const first = s.type === 'tip' && !/application/.test(s.text) && /^.+?[.!?](?=\s+[A-Z])/.exec(s.text);
+  return first ? first[0] : s.text;
 }
 
 
@@ -153,8 +156,6 @@ function stepList(steps) {
    --------------------------------------------------------- */
 
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
-
-$('showTips').addEventListener('change', render);
 
 Promise.all([
   getJSON(DataFiles.careerTimeline),

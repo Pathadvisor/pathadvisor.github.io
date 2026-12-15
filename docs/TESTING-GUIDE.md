@@ -19,7 +19,7 @@ It isn't an official BYU or BYU–Hawaii site.
 
 ## 5 things to try
 
-1. **Start with a sample.** On the Goals Profile, tap **Try with a sample
+1. **Start with a sample.** On the home page, tap **Try with a sample
    student** to see every page filled in. (Or enter your own major and classes.
    If you already have a profile, it's kept safe and comes back when you tap
    **Clear sample**.)

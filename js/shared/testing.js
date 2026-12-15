@@ -1,7 +1,7 @@
 /* =========================================================
    Friend testing
    1. The feedback link at the bottom of every page.
-   2. "Try with a sample student" on the Goals Profile, and the
+   2. "Try with a sample student" on the first visit to My Path, and the
       "Sample student" banner (with Clear sample) on every page.
    Load after profile-store.js.
    ========================================================= */
@@ -93,6 +93,10 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     }
     store.set(AdvisorProfile.STORAGE_KEY, JSON.stringify(sampleProfile()));
     store.set(SAMPLE_FLAG, '1');
+    // Open the sample at the top of My Path, not where the button was (my-path.js does the rest).
+    history.scrollRestoration = 'manual';
+    try { sessionStorage.setItem('openAtTop', '1'); } catch { /* storage blocked */ }
+    scrollTo(0, 0);
     location.reload();
   }
 
@@ -105,10 +109,10 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     location.reload();
   }
 
-  // The "Try with a sample student" box (Goals Profile only)
+  // The "Try with a sample student" button (My Path, first visit only)
   const tryBox = document.getElementById('sample-try');
   if (tryBox) {
-    tryBox.hidden = sampleActive();
+    tryBox.hidden = sampleActive() || hasOwnProfile();   // only for new visitors
     document.getElementById('sample-load').addEventListener('click', loadSample);
   }
   // Save and restore are for the student's own plan, so they wait until the sample is cleared.
@@ -133,8 +137,6 @@ const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfA6eG0VNbpnTpwWj
     button.textContent = 'Clear sample';
     button.addEventListener('click', clearSample);
     banner.append(text, button);
-    // After the summary numbers, so they still sit on the header's edge
-    const summary = main.querySelector(':scope > .summary');
-    if (summary) summary.after(banner); else main.prepend(banner);
+    main.prepend(banner);
   }
 })();

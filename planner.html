@@ -2,194 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Semester Planner · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
-<body>
+<body class="plan">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="index.html">Goals Profile</a></li>
-        <li><a href="planner.html" aria-current="page">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Semester Planner</h1>
-      <p class="intro">A semester-by-semester plan for your remaining BYU–Hawaii requirements, with prerequisites in order.</p>
-      <p class="ask-nudge">Questions about your plan? <a href="ask.html">Ask the Advisor</a></p>
+      <p class="intro">Your BYU–Hawaii classes, in the right order.</p>
     </div>
   </header>
 
   <main id="main" class="container">
-
-    <!-- Summary: updated by planner.js -->
-    <section class="summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading" class="visually-hidden">Plan summary</h2>
-      <div class="stat">
-        <span class="stat-number" id="summary-remaining">–</span>
-        <span class="stat-label" id="summary-remaining-label">Classes left</span>
-        <span class="stat-label stat-extra" id="summary-remaining-extra" hidden></span>
-      </div>
-      <div class="stat">
-        <span class="stat-number" id="summary-finish">–</span>
-        <span class="stat-label" id="summary-finish-label">Planned finish</span>
-      </div>
-      <div class="stat stat-wide">
-        <span class="stat-number" id="summary-cost">–</span>
-        <span class="stat-label">Estimated cost at BYU–Hawaii</span>
-      </div>
-    </section>
-
     <!-- Shown when the profile is missing a major, or data can't load -->
     <section class="card" id="setup-needed" hidden>
       <h2>First, finish your Goals Profile</h2>
       <p id="setup-message"></p>
-      <a class="btn btn-primary btn-link" href="index.html">Go to Goals Profile</a>
+      <a class="btn btn-primary btn-link" href="profile.html">Go to Goals Profile</a>
     </section>
 
-    <div id="planner" hidden>
-      <!-- Settings -->
-      <section class="card" aria-labelledby="settings-heading">
-        <h2 id="settings-heading">Plan settings</h2>
-        <p class="hint settings-intro">Planning for <strong id="plan-for"></strong>. Change your major on the Goals Profile.</p>
+    <div id="planner" class="cols" hidden>
+      <div class="col">
+        <!-- The plan -->
+        <section aria-labelledby="plan-heading">
+          <h2 id="plan-heading" class="visually-hidden">Your plan</h2>
+          <div class="stack" id="plan"></div>
+        </section>
+      </div>
+      <div class="col">
+        <!-- Alerts -->
+        <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
+          <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
+          <div id="alerts"></div>
+        </section>
 
-        <!-- Folded on phones; opened on wider screens by planner.js -->
-        <details class="settings-fold" id="settings-fold">
-        <summary class="details-summary" id="settings-summary">Change plan settings</summary>
-        <form id="settings-form" novalidate>
-          <div class="field">
-            <label for="creditsPerSemester">Most credits per semester</label>
-            <input id="creditsPerSemester" type="number" inputmode="numeric" min="3" max="18" step="1"
-                   aria-describedby="credits-hint credits-limit">
-            <p class="hint" id="credits-hint">Your choice. Leave room for minor and elective classes, which this plan doesn't include yet.</p>
-            <p class="hint" id="credits-limit"></p>
+        <!-- Summary: updated by planner.js -->
+        <section class="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="visually-hidden">Plan summary</h2>
+          <div class="stat">
+            <span class="stat-number" id="summary-remaining">–</span>
+            <span class="stat-label" id="summary-remaining-label">Classes left</span>
+            <span class="stat-label stat-extra" id="summary-remaining-extra" hidden></span>
           </div>
+          <div class="stat">
+            <span class="stat-number" id="summary-finish">–</span>
+            <span class="stat-label" id="summary-finish-label">Planned finish</span>
+          </div>
+          <div class="stat stat-wide">
+            <span class="stat-number" id="summary-cost">–</span>
+            <span class="stat-label">Estimated cost at BYU–Hawaii</span>
+          </div>
+        </section>
 
-          <fieldset class="field">
-            <legend>Semesters I plan to attend</legend>
-            <div class="checks">
-              <label class="check"><input type="checkbox" id="term-F"> Fall</label>
-              <label class="check"><input type="checkbox" id="term-W"> Winter</label>
-              <label class="check"><input type="checkbox" id="term-S"> Spring</label>
+        <!-- Settings -->
+        <section class="card" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">Plan settings</h2>
+          <p class="hint settings-intro">Planning for <strong id="plan-for"></strong>. Change your major on the Goals Profile.</p>
+
+          <!-- Folded: the line itself says what is chosen now -->
+          <details class="settings-fold" id="settings-fold">
+          <summary class="details-summary" id="settings-summary">Change plan settings</summary>
+          <form id="settings-form" novalidate>
+            <div class="field">
+              <label for="creditsPerSemester">Most credits per semester</label>
+              <input id="creditsPerSemester" type="number" inputmode="numeric" min="3" max="18" step="1"
+                     aria-describedby="credits-hint credits-limit">
+              <p class="hint" id="credits-hint">Your choice. Leave room for minor and elective classes, which this plan doesn't include yet.</p>
+              <p class="hint" id="credits-limit"></p>
             </div>
-          </fieldset>
 
-          <div class="field">
-            <label class="check"><input type="checkbox" id="mathPlacement">
-              I scored 24+ on ACT Math or 590+ on SAT Math</label>
-            <p class="hint">If not, the plan adds MATH 107 before statistics and economics (unless you've taken MATH 107 or MATH 110).</p>
-          </div>
+            <fieldset class="field">
+              <legend>Semesters I plan to attend</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="term-F"> Fall</label>
+                <label class="check"><input type="checkbox" id="term-W"> Winter</label>
+                <label class="check"><input type="checkbox" id="term-S"> Spring</label>
+              </div>
+            </fieldset>
 
-          <div id="choices"></div>
-        </form>
-        </details>
-      </section>
+            <div class="field">
+              <label class="check"><input type="checkbox" id="mathPlacement">
+                I scored 24+ on ACT Math or 590+ on SAT Math</label>
+              <p class="hint">If not, the plan adds MATH 107 before statistics and economics (unless you've taken MATH 107 or MATH 110).</p>
+            </div>
 
-      <!-- Alerts -->
-      <section aria-labelledby="alerts-heading" id="alerts-section" hidden>
-        <h2 id="alerts-heading" class="visually-hidden">Things to check</h2>
-        <div id="alerts"></div>
-      </section>
+            <div id="choices"></div>
+          </form>
+          </details>
+        </section>
 
-      <!-- The plan -->
-      <section aria-labelledby="plan-heading">
-        <h2 id="plan-heading" class="visually-hidden">Your plan</h2>
-        <div id="plan"></div>
-      </section>
+        <!-- Costs: filled in by planner.js using cost-engine.js -->
+        <section class="card" aria-labelledby="costs-heading">
+          <details>
+          <summary class="details-summary"><h2 id="costs-heading">What a semester costs</h2></summary>
+          <details class="settings-fold" id="cost-fold">
+          <summary class="details-summary" id="cost-summary">Change cost settings</summary>
+          <form id="cost-form" novalidate>
+            <div class="field">
+              <label for="tuitionRate">Tuition rate</label>
+              <select id="tuitionRate" aria-describedby="rate-hint">
+                <option value="member">Church member rate</option>
+                <option value="nonMember">Not a Church member</option>
+              </select>
+              <p class="hint" id="rate-hint">BYU–Hawaii and BYU charge members of The Church of Jesus Christ of Latter-day Saints half the tuition other students pay.</p>
+            </div>
+            <div class="field">
+              <label for="living">Where I live</label>
+              <select id="living">
+                <option value="onCampus">On campus</option>
+                <option value="offCampus">Off campus</option>
+                <option value="family">With family</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="salary">Expected starting salary</label>
+              <input id="salary" type="number" inputmode="numeric" min="0" step="1000" aria-describedby="salary-hint">
+              <p class="hint" id="salary-hint"></p>
+            </div>
+          </form>
+          </details>
+          <div id="cost-details"></div>
+          <p class="hint">Estimates from official 2026–27 figures. Not included: class fees, loan fees, scholarships and grants. Prices usually rise each year.</p>
+          <p class="sources">Sources: <span id="cost-sources"></span></p>
+          </details>
+        </section>
 
-      <!-- Costs: filled in by planner.js using cost-engine.js -->
-      <section class="card" aria-labelledby="costs-heading">
-        <h2 id="costs-heading">Semester costs</h2>
-        <details class="settings-fold" id="cost-fold">
-        <summary class="details-summary" id="cost-summary">Change cost settings</summary>
-        <form id="cost-form" novalidate>
-          <div class="field">
-            <label for="tuitionRate">Tuition rate</label>
-            <select id="tuitionRate" aria-describedby="rate-hint">
-              <option value="member">Church member rate</option>
-              <option value="nonMember">Not a Church member</option>
-            </select>
-            <p class="hint" id="rate-hint">BYU–Hawaii and BYU charge members of The Church of Jesus Christ of Latter-day Saints half the tuition other students pay.</p>
-          </div>
-          <div class="field">
-            <label for="living">Where I live</label>
-            <select id="living">
-              <option value="onCampus">On campus</option>
-              <option value="offCampus">Off campus</option>
-              <option value="family">With family</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="salary">Expected starting salary</label>
-            <input id="salary" type="number" inputmode="numeric" min="0" step="1000" aria-describedby="salary-hint">
-            <p class="hint" id="salary-hint"></p>
-          </div>
-        </form>
-        </details>
-        <div id="cost-details"></div>
-        <p class="hint">Estimates from official 2026–27 figures. Not included: class fees, loan fees, scholarships and grants. Prices usually rise each year.</p>
-        <p class="sources">Sources: <span id="cost-sources"></span></p>
-      </section>
-
-      <!-- What isn't included, and sources -->
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">About this plan</h2>
-        <ul>
-          <li>It includes your major, BYU–Hawaii's core classes (Holokai Foundations, English, math) and religion classes.</li>
-          <li><strong>Not included yet:</strong> your two minors or certificates, and electives to reach 120 credits.</li>
-          <li>It does <strong>not</strong> check what transfers to BYU Provo. See the <a href="transfer.html">Transfer Check</a> for that.</li>
-          <li>Class offerings change. Always confirm your plan with your academic advisor and the class schedule.</li>
-        </ul>
-        <p class="sources">Requirements from the official BYU–Hawaii catalog (retrieved <span id="retrieved"></span>):
-          <span id="source-links"></span></p>
-      </section>
+        <!-- What isn't included, and sources -->
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
+          <ul>
+              <li>It includes your major, BYU–Hawaii's core classes (Holokai Foundations, English, math) and religion classes.</li>
+              <li>It does <strong>not</strong> check what transfers to BYU Provo. See the <a href="transfer.html">Transfer Check</a> for that.</li>
+              <li>Class offerings change. Always confirm your plan with your academic advisor and the class schedule.</li>
+            </ul>
+            <p class="sources">Requirements from the official BYU–Hawaii catalog (retrieved <span id="retrieved"></span>):
+              <span id="source-links"></span></p>
+          </details>
+        </section>
+      </div>
     </div>
 
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
@@ -202,15 +164,55 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
-  <script src="js/shared/motion.js"></script>
-  <script src="js/shared/profile-store.js"></script>
-  <script src="js/shared/data-paths.js"></script>
-  <script src="js/shared/testing.js"></script>
-  <script src="js/shared/next-step.js"></script>
-  <script src="js/engines/planner-engine.js"></script>
-  <script src="js/engines/transfer-engine.js"></script>
-  <script src="js/engines/cost-engine.js"></script>
-  <script src="js/pages/planner.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html" aria-current="page">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/engines/planner-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/transfer-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/cost-engine.js?v=97a3cda0"></script>
+  <script src="js/pages/planner.js?v=97a3cda0"></script>
 </body>
 </html>

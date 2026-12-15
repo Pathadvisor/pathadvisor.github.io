@@ -32,25 +32,16 @@ AdvisorProfile.byuTermOptions(profile.transferTerm)
 // School names come from data-paths.js, so another school can be added there.
 document.querySelectorAll('[data-school]').forEach((e) => { e.textContent = DataFiles.schools[e.dataset.school]; });
 
-// First visit: say who the app is for instead of showing two zeros.
+// First visit: start with the form, and leave out the zero.
 const firstVisit = !AdvisorProfile.isStarted(profile);
-$('welcome').hidden = !firstVisit;
 
 // Were the goals still missing a major (and concentration) when the page opened?
 const goalsReady = () => Boolean(profile.major && (profile.major !== 'Business Management' || profile.concentration));
 const goalsWereReady = goalsReady();
-// Students who came from My Path go back there (next-step.js does the same at the end of the page).
-try {
-  if (sessionStorage.getItem('fromMyPath')) {
-    $('goals-saved-link').href = 'my-path.html';
-    $('goals-saved-link').textContent = 'go back to My Path';
-  }
-} catch { /* storage blocked: the link still leads to the planner */ }
 
 // Put saved answers back into the form.
 function fillProfileForm() {
   $('name').value = profile.name;
-  $('currentSchool').value = profile.currentSchool;
   $('major').value = profile.major;
   $('concentration').value = profile.concentration;
   showConcentration();
@@ -60,6 +51,7 @@ function fillProfileForm() {
   $('careerGoal').value = profile.careerGoal;
   $('gradMonth').value = profile.graduation.month;
   $('gradYear').value = profile.graduation.year;
+  renderGoalIdeas();
 }
 
 
@@ -86,7 +78,6 @@ function persist(message) {
 
 profileForm.addEventListener('input', () => {
   profile.name = $('name').value.trim();
-  profile.currentSchool = $('currentSchool').value.trim();
   profile.major = $('major').value;
   showConcentration();
   // Only Business Management has concentrations.
@@ -94,6 +85,7 @@ profileForm.addEventListener('input', () => {
   profile.transferTerm = $('transferTerm').value;
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
+  renderGoalIdeas();
   persist();
   if (!goalsWereReady && goalsReady()) $('goals-saved').hidden = false;
 });
@@ -121,6 +113,28 @@ function showTransferTerm() {
   $('transferTerm-field').hidden = !$('path-transfer').checked;
 }
 
+// Career goal ideas: one tap, or type your own. They're the app's own ideas, not an official list.
+const GOAL_IDEAS = {
+  Accounting: ['Auditor', 'Tax accountant', 'Corporate accountant'],
+  Finance: ['Financial analyst', 'Banker', 'Financial planner'],
+  Marketing: ['Marketing manager', 'Sales', 'Market research'],
+  'Supply Chain Management': ['Supply chain analyst', 'Buyer', 'Operations manager'],
+  other: ['Manager', 'Start a business', 'Human resources']
+};
+function renderGoalIdeas() {
+  const ideas = GOAL_IDEAS[profile.concentration || profile.major] || GOAL_IDEAS.other;
+  $('goal-picks').replaceChildren(...ideas.map((idea) => {
+    const button = makeButton(idea, idea, 'btn btn-secondary btn-small', () => {
+      $('careerGoal').value = profile.careerGoal === idea ? '' : idea;   // a second tap clears it
+      profile.careerGoal = $('careerGoal').value;
+      persist();
+      $('goal-picks').childNodes.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === profile.careerGoal)));
+    });
+    button.setAttribute('aria-pressed', String(profile.careerGoal === idea));
+    return button;
+  }));
+}
+
 // Pressing Enter in a text box shouldn't reload the page.
 profileForm.addEventListener('submit', (e) => e.preventDefault());
 
@@ -135,7 +149,6 @@ function formatCredits(n) {
 
 function renderSummary() {
   $('summary-credits').textContent = formatCredits(AdvisorProfile.creditsCompleted(profile));
-  $('summary-classes').textContent = String(profile.classesTaken.length);
   $('summary').hidden = firstVisit && !profile.classesTaken.length;
 }
 

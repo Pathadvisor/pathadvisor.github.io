@@ -2,68 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Transfer Check · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
-<body>
+<body class="plan">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="index.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html" aria-current="page">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Transfer Check</h1>
       <p class="intro">How your BYU–Hawaii classes count at BYU Provo, based on BYU's official transfer records.</p>
-      <p class="ask-nudge">Questions about your plan? <a href="ask.html">Ask the Advisor</a></p>
     </div>
   </header>
 
@@ -75,27 +32,9 @@
       <p>This page compares your classes with <span data-school="to">BYU Provo</span>'s records. Thinking about transferring? Try it first. Nothing changes until you say so.</p>
       <div class="actions">
         <a class="btn btn-link btn-primary" href="whatif.html">Try a transfer</a>
-        <a class="btn btn-link btn-secondary" href="index.html#goals-heading">Change my plan</a>
+        <a class="btn btn-link btn-secondary" href="profile.html#goals-heading">Change my plan</a>
       </div>
     </section>
-
-    <!-- Summary: updated by transfer.js -->
-    <section class="summary summary-3" id="summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
-      <div class="stat">
-        <span class="stat-number status-counts-text" id="summary-counts">–</span>
-        <span class="stat-label">Counts</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number status-maybe-text" id="summary-maybe">–</span>
-        <span class="stat-label">Maybe</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number status-no-text" id="summary-no">–</span>
-        <span class="stat-label">Doesn't count</span>
-      </div>
-    </section>
-
     <!-- Shown if the data can't load -->
     <section class="card" id="load-error" hidden>
       <h2>Couldn't load transfer data</h2>
@@ -103,68 +42,81 @@
       <button type="button" class="btn btn-secondary" onclick="location.reload()">Try again</button>
     </section>
 
-    <div id="transfer" hidden>
-      <!-- What to do now: built by transfer.js from the results below -->
-      <section class="card" aria-labelledby="next-heading">
-        <h2 id="next-heading">Your next steps</h2>
-        <div id="next-steps"></div>
-      </section>
+    <div id="transfer" class="cols" hidden>
+      <div class="col">
+        <!-- What to do now: built by transfer.js from the results below -->
+        <section class="card lead" aria-labelledby="next-heading">
+          <h2 id="next-heading">Your next steps</h2>
+          <div id="next-steps"></div>
+        </section>
 
+        <!-- Summary: updated by transfer.js -->
+        <section class="summary summary-3" id="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+          <div class="stat">
+            <span class="stat-number status-counts-text" id="summary-counts">–</span>
+            <span class="stat-label">Counts</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number status-maybe-text" id="summary-maybe">–</span>
+            <span class="stat-label">Maybe</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number status-no-text" id="summary-no">–</span>
+            <span class="stat-label">Doesn't count</span>
+          </div>
+        </section>
 
-      <!-- BYU Marriott admission prerequisites -->
-      <section class="card" aria-labelledby="marriott-heading">
-        <h2 id="marriott-heading">BYU Marriott admission prerequisites</h2>
-        <div class="field">
-          <label for="byuProgram">BYU program you plan to apply to</label>
-          <select id="byuProgram" aria-describedby="byuProgram-hint"></select>
-          <p class="hint" id="byuProgram-hint">Business majors at BYU are limited-enrollment programs in the BYU Marriott School of Business.</p>
-        </div>
-        <div id="marriott"></div>
-      </section>
+        <!-- BYU Marriott admission prerequisites -->
+        <section class="card" aria-labelledby="marriott-heading">
+          <h2 id="marriott-heading">BYU Marriott admission prerequisites</h2>
+          <div class="field">
+            <label for="byuProgram">BYU program you plan to apply to</label>
+            <select id="byuProgram" aria-describedby="byuProgram-hint"></select>
+            <p class="hint" id="byuProgram-hint">Business majors at BYU are limited-enrollment programs in the BYU Marriott School of Business.</p>
+          </div>
+          <div id="marriott"></div>
+        </section>
+      </div>
+      <div class="col">
+        <!-- Classes already taken -->
+        <section class="card" aria-labelledby="taken-heading">
+          <h2 id="taken-heading">Classes you've taken</h2>
+          <div id="taken"></div>
+        </section>
 
-      <!-- Classes already taken -->
-      <section class="card" aria-labelledby="taken-heading">
-        <h2 id="taken-heading">Classes you've taken</h2>
-        <div id="taken"></div>
-      </section>
+        <!-- Classes in the semester plan -->
+        <section class="card" aria-labelledby="planned-heading">
+          <h2 id="planned-heading">Classes in your semester plan</h2>
+          <p class="hint" id="planned-hint">From your <a href="planner.html">Semester Planner</a>, checked for the semester you'd take each class.</p>
+          <div id="planned"></div>
+        </section>
 
-      <!-- Classes in the semester plan -->
-      <section class="card" aria-labelledby="planned-heading">
-        <h2 id="planned-heading">Classes in your semester plan</h2>
-        <p class="hint" id="planned-hint">From your <a href="planner.html">Semester Planner</a>, checked for the semester you'd take each class.</p>
-        <div id="planned"></div>
-      </section>
-
-      <section class="card" aria-labelledby="key-heading">
-        <h2 id="key-heading">What the labels mean</h2>
-        <p class="hint">This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask.</p>
-        <!-- Closed on phones, open on laptops (set in transfer.js) -->
-        <details class="settings-fold" id="key-fold">
-        <summary class="details-summary">Show all 7 labels</summary>
-        <ul class="key">
-          <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
-          <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
-          <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
-          <li><span class="badge status-counts">Covered</span> A BYU Marriott prerequisite one of your classes counts for.</li>
-          <li><span class="badge status-counts">Once you pass</span> A class you're taking or planning will cover this prerequisite after you pass it.</li>
-          <li><span class="badge status-maybe">Not covered yet</span> None of your classes counts for this prerequisite yet.</li>
-          <li><span class="badge status-take">Take at BYU</span> BYU Marriott only accepts this prerequisite from BYU itself, so plan it there.</li>
-        </ul>
-        </details>
-      </section>
-
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">About this check</h2>
-        <ul>
-          <li>BYU's transfer records are for planning and can change. BYU makes the final decision when it evaluates your transcript.</li>
-          <li>Whether an elective-credit class can fill a <strong>major</strong> requirement is decided by the BYU major advisement center.</li>
-          <li>Not evaluated yet? <a href="https://commtech.byu.edu/noauth/transferEquivalency/request/request.php">Request a BYU transfer evaluation</a>. BYU says it responds within three business days.</li>
-        </ul>
-        <p class="sources">Sources (retrieved <span id="retrieved"></span>):
-          <a href="https://commtech.byu.edu/noauth/transferEquivalency/">BYU Transfer Equivalency Search</a>,
-          <a href="https://marriott.byu.edu/advisement/applying/prerequisites/">BYU Marriott prerequisites</a>,
-          <a href="https://marriott.byu.edu/advisement/applying/application-information/">BYU Marriott application information</a>.</p>
-      </section>
+        <section class="quiet card" aria-labelledby="about-heading">
+          <details>
+            <summary class="details-summary"><h2 id="about-heading">How this works</h2></summary>
+            <p>This page never guesses. When BYU hasn't decided, it says "Maybe" and tells you who to ask. What the labels mean:</p>
+            <ul class="key">
+            <li><span class="badge status-counts">Counts</span> BYU lists an equal BYU course for it.</li>
+            <li><span class="badge status-maybe">Maybe</span> Elective credit only, not evaluated yet, outside BYU's evaluation dates, or a grade below C-. Check with BYU.</li>
+            <li><span class="badge status-no">Doesn't count</span> BYU doesn't accept it for credit, or it was failed.</li>
+            <li><span class="badge status-counts">Covered</span> A BYU Marriott prerequisite one of your classes counts for.</li>
+            <li><span class="badge status-counts">Once you pass</span> A class you're taking or planning will cover this prerequisite after you pass it.</li>
+            <li><span class="badge status-maybe">Not covered yet</span> None of your classes counts for this prerequisite yet.</li>
+            <li><span class="badge status-take">Take at BYU</span> BYU Marriott only accepts this prerequisite from BYU itself, so plan it there.</li>
+          </ul>
+          <ul>
+              <li>BYU's transfer records are for planning and can change. BYU makes the final decision when it evaluates your transcript.</li>
+              <li>Whether an elective-credit class can fill a <strong>major</strong> requirement is decided by the BYU major advisement center.</li>
+              <li>Not evaluated yet? <a href="https://commtech.byu.edu/noauth/transferEquivalency/request/request.php">Request a BYU transfer evaluation</a>. BYU says it responds within three business days.</li>
+            </ul>
+            <p class="sources">Sources (retrieved <span id="retrieved"></span>):
+              <a href="https://commtech.byu.edu/noauth/transferEquivalency/">BYU Transfer Equivalency Search</a>,
+              <a href="https://marriott.byu.edu/advisement/applying/prerequisites/">BYU Marriott prerequisites</a>,
+              <a href="https://marriott.byu.edu/advisement/applying/application-information/">BYU Marriott application information</a>.</p>
+          </details>
+        </section>
+      </div>
     </div>
 
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
@@ -177,14 +129,54 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
-  <script src="js/shared/motion.js"></script>
-  <script src="js/shared/profile-store.js"></script>
-  <script src="js/shared/data-paths.js"></script>
-  <script src="js/shared/testing.js"></script>
-  <script src="js/shared/next-step.js"></script>
-  <script src="js/engines/planner-engine.js"></script>
-  <script src="js/engines/transfer-engine.js"></script>
-  <script src="js/pages/transfer.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" aria-current="page" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html" aria-current="page">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/engines/planner-engine.js?v=97a3cda0"></script>
+  <script src="js/engines/transfer-engine.js?v=97a3cda0"></script>
+  <script src="js/pages/transfer.js?v=97a3cda0"></script>
 </body>
 </html>

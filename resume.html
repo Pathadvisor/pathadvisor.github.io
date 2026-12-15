@@ -2,65 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Résumé · AI Advisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/app-icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=97a3cda0">
 </head>
-<body>
+<body class="career">
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="app-nav" aria-label="Pages">
-    <p class="app-brand">AI Academic &amp; Career Advisor</p>
-
-    <!-- Phones and tablets: the tab bar at the bottom of the screen -->
-    <div class="tab-bar">
-      <a class="tab" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Profile</a>
-      <a class="tab" href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
-      <a class="tab" href="transfer.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
-      <a class="tab" href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
-      <button type="button" class="tab tab-more is-current" aria-expanded="false" aria-controls="nav-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
-    </div>
-
-    <!-- Every page in 3 groups: the "More" panel on phones, the sidebar on laptops -->
-    <div class="nav-menu" id="nav-menu">
-      <div class="nav-menu-head">
-        <p class="nav-menu-title">All pages</p>
-        <button type="button" class="nav-close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg>Close</button>
-      </div>
-      <!-- The AI helper sits on its own at the top, so it's easy to find -->
-      <a class="nav-ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask the Advisor</a>
-      <p class="nav-group" id="nav-plan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>Plan</p>
-      <ul aria-labelledby="nav-plan">
-        <li><a href="index.html">Goals Profile</a></li>
-        <li><a href="planner.html">Semester Planner</a></li>
-        <li><a href="transfer.html">Transfer Check</a></li>
-        <li><a href="whatif.html">What If</a></li>
-      </ul>
-      <p class="nav-group" id="nav-career"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</p>
-      <ul aria-labelledby="nav-career">
-        <li><a href="career.html">Career Timeline</a></li>
-        <li><a href="resume.html" aria-current="page">Résumé</a></li>
-        <li><a href="gap.html">Job Gap Finder</a></li>
-        <li><a href="radar.html">Recruiting Radar</a></li>
-      </ul>
-      <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
-      <ul aria-labelledby="nav-together">
-        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">AI Academic &amp; Career Advisor</p>
       <h1>Résumé</h1>
       <p class="intro">Add what you did each semester, and keep a résumé ready in BYU Marriott's format.</p>
     </div>
@@ -73,124 +31,129 @@
       <p>If you opened this page straight from a file on your computer, use the online version instead (browsers block data files opened that way).</p>
     </section>
 
-    <div id="resume-app" hidden>
-      <!-- 1. Semester check-in -->
-      <section class="card checkin" aria-labelledby="checkin-heading">
-        <h2 id="checkin-heading"></h2>
-        <div id="checkin-body"></div>
-      </section>
+    <div id="resume-app" class="cols" hidden>
+      <div class="col">
+        <!-- 1. Semester check-in -->
+        <section class="card lead checkin" aria-labelledby="checkin-heading">
+          <h2 id="checkin-heading"></h2>
+          <div id="checkin-body"></div>
+        </section>
 
-      <!-- 2. Contact details -->
-      <section class="card" aria-labelledby="details-heading">
-        <h2 id="details-heading">Your details</h2>
-        <p class="hint">Your name, major and expected graduation come from your <a href="index.html">Goals Profile</a>.</p>
-        <form id="details-form" novalidate>
-          <div class="row">
-            <div class="field">
-              <label for="rPhone">Phone</label>
-              <input id="rPhone" type="tel" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="rEmail">Email</label>
-              <input id="rEmail" type="email" autocomplete="email">
-            </div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="rLinkedin">LinkedIn (optional)</label>
-              <input id="rLinkedin" type="text" aria-describedby="linkedin-hint">
-              <p class="hint" id="linkedin-hint">For example: linkedin.com/in/yourname</p>
-            </div>
-            <div class="field">
-              <label for="rGpa">GPA (optional)</label>
-              <input id="rGpa" type="text" inputmode="decimal" aria-describedby="gpa-hint">
-              <p class="hint" id="gpa-hint">For example: 3.75</p>
-            </div>
-          </div>
-        </form>
-      </section>
+        <!-- 3. Entries -->
+        <section class="card" aria-labelledby="entries-heading">
+          <h2 id="entries-heading">What you've done</h2>
+          <p class="empty" id="entries-empty">Nothing added yet. Job, Club, Service and Skill above are the quickest way to start.</p>
+          <ul class="class-list" id="entry-list"></ul>
 
-      <!-- 3. Entries -->
-      <section class="card" aria-labelledby="entries-heading">
-        <h2 id="entries-heading">What you've done</h2>
-        <p class="empty" id="entries-empty">Nothing added yet. Add your first item below.</p>
-        <ul class="class-list" id="entry-list"></ul>
-
-        <form id="entry-form" class="class-form" novalidate>
-          <h3 id="entry-form-heading">Add to your résumé</h3>
-          <div class="field">
-            <label for="eSection">Section</label>
-            <select id="eSection"></select>
-            <p class="hint" id="eSection-hint"></p>
-          </div>
-
-          <div id="position-fields">
+          <details id="entry-details">
+            <summary class="details-summary"><h3 id="entry-form-heading">Add with dates and details</h3></summary>
+          <form id="entry-form" class="class-form" novalidate>
             <div class="field">
-              <label for="eTitle">Your title or role</label>
-              <input id="eTitle" type="text" aria-describedby="eTitle-hint">
-              <p class="hint" id="eTitle-hint">For example: Teller, Club President, Volunteer Representative</p>
+              <label for="eSection">Section</label>
+              <select id="eSection"></select>
+              <p class="hint" id="eSection-hint"></p>
+            </div>
+
+            <div id="position-fields">
+              <div class="field">
+                <label for="eTitle">Your title or role</label>
+                <input id="eTitle" type="text" aria-describedby="eTitle-hint">
+                <p class="hint" id="eTitle-hint">For example: Teller, Club President, Volunteer Representative</p>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="eOrg">Company or organization</label>
+                  <input id="eOrg" type="text">
+                </div>
+                <div class="field">
+                  <label for="eLocation">City, state or country</label>
+                  <input id="eLocation" type="text">
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="eStart">Started</label>
+                  <input id="eStart" type="month" aria-describedby="month-hint">
+                </div>
+                <div class="field">
+                  <label for="eEnd">Ended</label>
+                  <input id="eEnd" type="month" aria-describedby="month-hint">
+                  <p class="hint" id="month-hint">Leave "Ended" blank if you still do this.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="eBullets">What you did (one bullet per line)</label>
+                <textarea id="eBullets" rows="4" aria-describedby="eBullets-hint"></textarea>
+                <p class="hint" id="eBullets-hint">Say what you did, how you did it, and the result. Numbers help.</p>
+              </div>
+            </div>
+
+            <div id="line-fields" hidden>
+              <div class="field">
+                <label for="eLine">Text</label>
+                <input id="eLine" type="text" aria-describedby="eLine-hint">
+                <p class="hint" id="eLine-hint"></p>
+              </div>
+            </div>
+
+            <p class="error" id="entry-error" role="alert"></p>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="entry-submit">Add to résumé</button>
+              <button type="button" class="btn btn-secondary" id="entry-cancel" hidden>Cancel</button>
+            </div>
+          </form>
+          </details>
+        </section>
+
+        <!-- 2. Contact details -->
+        <section class="card" aria-labelledby="details-heading">
+          <h2 id="details-heading">Your details</h2>
+          <p class="hint">Your name, major and expected graduation come from your <a href="profile.html">Goals Profile</a>.</p>
+          <form id="details-form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="rPhone">Phone</label>
+                <input id="rPhone" type="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="rEmail">Email</label>
+                <input id="rEmail" type="email" autocomplete="email">
+              </div>
             </div>
             <div class="row">
               <div class="field">
-                <label for="eOrg">Company or organization</label>
-                <input id="eOrg" type="text">
+                <label for="rLinkedin">LinkedIn (optional)</label>
+                <input id="rLinkedin" type="text" aria-describedby="linkedin-hint">
+                <p class="hint" id="linkedin-hint">For example: linkedin.com/in/yourname</p>
               </div>
               <div class="field">
-                <label for="eLocation">City, state or country</label>
-                <input id="eLocation" type="text">
+                <label for="rGpa">GPA (optional)</label>
+                <input id="rGpa" type="text" inputmode="decimal" aria-describedby="gpa-hint">
+                <p class="hint" id="gpa-hint">For example: 3.75</p>
               </div>
             </div>
-            <div class="row">
-              <div class="field">
-                <label for="eStart">Started</label>
-                <input id="eStart" type="month" aria-describedby="month-hint">
-              </div>
-              <div class="field">
-                <label for="eEnd">Ended</label>
-                <input id="eEnd" type="month" aria-describedby="month-hint">
-                <p class="hint" id="month-hint">Leave "Ended" blank if you still do this.</p>
-              </div>
-            </div>
-            <div class="field">
-              <label for="eBullets">What you did (one bullet per line)</label>
-              <textarea id="eBullets" rows="4" aria-describedby="eBullets-hint"></textarea>
-              <p class="hint" id="eBullets-hint">Say what you did, how you did it, and the result. Numbers help.</p>
-            </div>
+          </form>
+        </section>
+      </div>
+      <div class="col">
+        <!-- 4. Preview -->
+        <section class="card" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Your résumé</h2>
+          <div class="actions no-print">
+            <button type="button" class="btn btn-primary" id="print-resume">Print or save as PDF</button>
+            <button type="button" class="btn btn-secondary" id="copy-resume">Copy as text</button>
           </div>
+          <p class="copy-status no-print" id="copy-status" role="status" aria-live="polite"></p>
+          <article class="resume-sheet" id="resume-preview" aria-label="Résumé preview"></article>
+        </section>
 
-          <div id="line-fields" hidden>
-            <div class="field">
-              <label for="eLine">Text</label>
-              <input id="eLine" type="text" aria-describedby="eLine-hint">
-              <p class="hint" id="eLine-hint"></p>
-            </div>
-          </div>
-
-          <p class="error" id="entry-error" role="alert"></p>
-          <div class="actions">
-            <button type="submit" class="btn btn-primary" id="entry-submit">Add to résumé</button>
-            <button type="button" class="btn btn-secondary" id="entry-cancel" hidden>Cancel</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- 4. Preview -->
-      <section class="card" aria-labelledby="preview-heading">
-        <h2 id="preview-heading">Your résumé</h2>
-        <div class="actions no-print">
-          <button type="button" class="btn btn-primary" id="print-resume">Print or save as PDF</button>
-          <button type="button" class="btn btn-secondary" id="copy-resume">Copy as text</button>
-        </div>
-        <p class="copy-status no-print" id="copy-status" role="status" aria-live="polite"></p>
-        <article class="resume-sheet" id="resume-preview" aria-label="Résumé preview"></article>
-      </section>
-
-      <!-- Guidance -->
-      <section class="card" aria-labelledby="guide-heading">
-        <h2 id="guide-heading">Résumé guidance</h2>
-        <ul id="guide-list" class="guide-list"></ul>
-        <p class="hint">Have a career mentor look it over before you apply.</p>
-      </section>
+        <!-- Guidance -->
+        <section class="card" aria-labelledby="guide-heading">
+          <h2 id="guide-heading">Résumé guidance</h2>
+          <ul id="guide-list" class="guide-list"></ul>
+          <p class="hint">Have a career mentor look it over before you apply.</p>
+        </section>
+      </div>
     </div>
 
     <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
@@ -203,12 +166,53 @@
     </div>
   </footer>
 
-  <script src="js/shared/nav.js"></script>
-  <script src="js/shared/motion.js"></script>
-  <script src="js/shared/profile-store.js"></script>
-  <script src="js/shared/data-paths.js"></script>
-  <script src="js/shared/testing.js"></script>
-  <script src="js/shared/next-step.js"></script>
-  <script src="js/pages/resume.js"></script>
+  <!-- The menu: the same on every page (nav.js) -->
+  <div class="dock">
+    <nav aria-label="Pages">
+      <a href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"/></svg>My Path</a>
+      <a href="planner.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Planner</a>
+      <!-- Students who are transferring see Transfer; everyone else sees What If -->
+      <a href="transfer.html" id="nav-transfer" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left-right"/></svg>Transfer</a>
+      <a href="whatif.html" id="nav-whatif"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#split"/></svg>What If</a>
+      <a href="career.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Career</a>
+      <button type="button" data-dialog="more" aria-current="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>More</button>
+    </nav>
+    <a class="ask" href="ask.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"/></svg>Ask</a>
+  </div>
+
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="sheet">
+      <button type="button" class="x" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+      <h2 id="more-title">All pages</h2>
+      <h3>Plan</h3>
+      <ul>
+        <li><a href="profile.html">Goals Profile</a></li>
+        <li><a href="planner.html">Semester Planner</a></li>
+        <li><a href="transfer.html">Transfer Check</a></li>
+        <li><a href="whatif.html">What If</a></li>
+      </ul>
+      <h3>Career</h3>
+      <ul>
+        <li><a href="career.html">Career Timeline</a></li>
+        <li><a href="resume.html" aria-current="page">Résumé</a></li>
+        <li><a href="gap.html">Job Gap Finder</a></li>
+        <li><a href="radar.html">Recruiting Radar</a></li>
+      </ul>
+      <h3>Together</h3>
+      <ul>
+        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="ask.html">Ask the Advisor</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="js/shared/motion.js?v=97a3cda0"></script>
+  <script src="js/shared/profile-store.js?v=97a3cda0"></script>
+  <script src="js/shared/nav.js?v=97a3cda0"></script>
+  <script src="js/shared/data-paths.js?v=97a3cda0"></script>
+  <script src="js/shared/testing.js?v=97a3cda0"></script>
+  <script src="js/shared/next-step.js?v=97a3cda0"></script>
+  <script src="js/shared/resume-kinds.js?v=97a3cda0"></script>
+  <script src="js/pages/resume.js?v=97a3cda0"></script>
 </body>
 </html>

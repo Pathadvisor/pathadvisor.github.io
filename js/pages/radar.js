@@ -89,10 +89,6 @@ function render() {
   renderGroups($('later'), later);
   $('later-section').hidden = !later.length;
 
-  const next = soon.find((r) => !profile.radarDone[r.key]);
-  $('summary-next').textContent = next ? monthKey(next.date) : '–';
-  $('summary-next-label').textContent = next ? `Next: ${next.title}` : 'Next reminder';
-  $('summary-count').textContent = String(soon.length);
   $('download-ics').disabled = !reminders.some((r) => !profile.radarDone[r.key]);
 }
 
@@ -172,11 +168,6 @@ Promise.all([
     const program = AdvisorProfile.byuProgram(profile);
     $('radar-for').textContent = `For ${profile.major}${profile.concentration ? ` (${profile.concentration})` : ''}` +
       (profile.transferTerm ? `, applying to BYU ${program}` : '') + '.';
-    $('weekly').append(...radarData.weekly.map((w) => {
-      const li = el('li');
-      li.append(el('span', 'tag tag-tip', 'Tip'), document.createTextNode(' ' + w.text));
-      return li;
-    }));
     $('download-ics').addEventListener('click', downloadCalendar);
     $('radar').hidden = false;
     render();

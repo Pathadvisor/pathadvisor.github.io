@@ -12,8 +12,6 @@
 
 const $ = (id) => document.getElementById(id);
 
-// The labels list is open on laptops and one tap away on phones
-$('key-fold').open = window.matchMedia('(min-width: 960px)').matches;
 let profile = AdvisorProfile.load();
 let requirements, equivalencies, marriott, planner, transfer;
 const defaultProgram = () => AdvisorProfile.defaultProgram(profile);
@@ -84,16 +82,17 @@ function renderNextSteps(taken, planned, required) {
   if (!all.length) {
     box.append(el('p', '', 'Add the classes you\'ve taken and pick your major, and this page will check each one against BYU\'s records.'));
     const actions = el('div', 'actions');
-    actions.append(linkButton('Go to Goals Profile', 'index.html', 'btn-primary'), linkButton('Import my classes', 'import.html', 'btn-secondary'));
+    actions.append(linkButton('Go to Goals Profile', 'profile.html', 'btn-primary'), linkButton('Import my classes', 'import.html', 'btn-secondary'));
     box.append(actions);
     return;
   }
 
-  box.append(el('p', 'hint', `Checked ${all.length} ${all.length === 1 ? 'class' : 'classes'}: ${taken.length} taken, ${planned.length} in your semester plan.`));
   const steps = el('ol', 'next-steps');
   const step = (title, text, link) => {
     const li = el('li');
-    li.append(el('strong', '', title), ' ', text);
+    const why = el('details');
+    why.append(el('summary', 'details-summary', title), el('p', 'check-detail', text));
+    li.append(why);
     if (link) {
       const row = el('div', 'next-step-action');
       row.append(link);
@@ -110,23 +109,23 @@ function renderNextSteps(taken, planned, required) {
     const why = [];
     if (doneEval.length) why.push(`BYU hasn't rated ${codes(doneEval)} yet.`);
     if (laterEval.length) why.push(`BYU has no answer yet for ${codes(laterEval)} in the semester you plan to take ${laterEval.length === 1 ? 'it' : 'them'}.`);
-    step(`Ask BYU to check ${toEvaluate.length} ${toEvaluate.length === 1 ? 'class' : 'classes'}.`,
+    step(`Ask BYU to check ${toEvaluate.length} ${toEvaluate.length === 1 ? 'class' : 'classes'}`,
       `${why.join(' ')} It's free, and BYU says it answers within three business days.`,
       linkButton('Request a BYU evaluation (BYU site)', EVALUATION_URL, 'btn-secondary btn-small'));
   }
   const atByu = required.filter((r) => r.badge === 'Take at BYU');
   if (atByu.length) {
-    step(`Plan ${atByu.map((r) => r.prereq).join(' and ')} at BYU.`,
+    step(`Plan ${atByu.map((r) => r.prereq).join(' and ')} at BYU`,
       `BYU Marriott only accepts ${atByu.length === 1 ? 'this prerequisite' : 'these prerequisites'} from BYU itself.`);
   }
   const notCovered = required.filter((r) => r.badge === 'Not covered yet');
   if (notCovered.length) {
-    step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}.`,
+    step(`Cover ${notCovered.map((r) => r.prereq).join(' and ')}`,
       'No class you\'ve taken or planned counts for it yet. Take it at BYU, or ask BYU to evaluate a BYU–Hawaii class.');
   }
   const electives = all.filter((i) => i.result.headline.startsWith('Elective credit only'));
   if (electives.length) {
-    step(`Ask the BYU major advisement center about ${electives.length} ${electives.length === 1 ? 'class' : 'classes'}.`,
+    step(`Ask the BYU major advisement center about ${electives.length} ${electives.length === 1 ? 'class' : 'classes'}`,
       `BYU counts ${codes(electives)} as extra credit, not as a set BYU course. The advisement center decides whether ${electives.length === 1 ? 'it' : 'they'} can fill a major requirement.`);
   }
   if (!steps.children.length) {
@@ -134,6 +133,7 @@ function renderNextSteps(taken, planned, required) {
   } else {
     box.append(steps);
   }
+  box.append(el('p', 'hint', `Checked ${all.length} ${all.length === 1 ? 'class' : 'classes'}: ${taken.length} taken, ${planned.length} in your semester plan.`));
 }
 
 function linkButton(text, href, kind) {
@@ -227,7 +227,7 @@ function render() {
     const p = el('p', 'empty');
     p.append('No classes yet. Add them on your ');
     const a = el('a', '', 'Goals Profile');
-    a.href = 'index.html';
+    a.href = 'profile.html';
     p.append(a, '.');
     takenBox.append(p);
   }
@@ -239,6 +239,7 @@ function render() {
     ? 'No planned classes. Your plan is complete or empty.'
     : 'Pick your major on the Goals Profile to build a semester plan.'));
 
+  $('summary').hidden = !all.length;
   const count = (s) => String(all.filter((i) => i.result.status === s).length);
   $('summary-counts').textContent = count('counts');
   $('summary-maybe').textContent = count('maybe');
@@ -275,7 +276,6 @@ function fillProgramChoice() {
 // Students who are staying don't need this page: a short card says so.
 const staying = AdvisorProfile.isStaying(profile);
 $('staying').hidden = !staying;
-$('summary').hidden = staying;
 
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
 
