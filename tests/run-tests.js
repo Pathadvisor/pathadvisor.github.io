@@ -633,6 +633,17 @@ async function main() {
         expect((await page.textContent('#resume-preview')).includes('Math tutor'), 'it is not on the résumé');
       } finally { await page.context().close(); }
     });
+    await test('the résumé prints on one page, with nothing else', async () => {
+      const page = await newPage(browser, base, 'laptop', { ...sample, resume: { entries: [{ id: 'p1', section: 'experience', title: 'Math tutor', org: 'Reading Center', location: '', start: '2026-09', end: '', bullets: ['Helped 12 students a week'] }], checkIns: {} } });
+      try {
+        await checkPage(page, base + 'resume.html');
+        const pdf = (await page.pdf({ format: 'Letter' })).toString('latin1');
+        expect((pdf.match(/\/Type\s*\/Page\b/g) || []).length === 1, 'it prints more than one page');
+        await page.emulateMedia({ media: 'print' });
+        expect(await page.getByText('Math tutor').last().isVisible(), 'the résumé is missing from the print');
+        expect(!(await page.isVisible('h1')) && !(await page.isVisible('.dock')), 'other parts of the page print too');
+      } finally { await page.context().close(); }
+    });
     await test('Goals Profile: a career goal is one tap, and the saved school stays', async () => {
       const page = await newPage(browser, base, 'phone', { ...sample, careerGoal: '', currentSchool: 'BYU–Hawaii' });
       try {
