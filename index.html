@@ -49,7 +49,7 @@
       </ul>
       <p class="nav-group" id="nav-together"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"/></svg>Together</p>
       <ul aria-labelledby="nav-together">
-        <li><a href="friends.html">Plan with Friends</a></li>
+        <li><a href="friends.html"><span>Plan with Friends<span class="nav-note">Share your plan by link</span></span></a></li>
       </ul>
     </div>
   </nav>
@@ -171,6 +171,8 @@
           </div>
         </fieldset>
       </form>
+      <!-- Shown once, when the major is first chosen (app.js) -->
+      <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or <a href="planner.html">see your semester plan</a>.</p></div>
     </section>
 
     <!-- Classes already taken -->
@@ -252,6 +254,7 @@
   <script src="js/shared/profile-store.js"></script>
   <script src="js/shared/data-paths.js"></script>
   <script src="js/shared/testing.js"></script>
+  <script src="js/shared/next-step.js"></script>
   <script src="js/pages/app.js"></script>
 </body>
 </html>

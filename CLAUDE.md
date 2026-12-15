@@ -27,7 +27,7 @@ Added after the first version (all built and live):
 | main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
 | `js/pages/` | One script per page, same name as the page (`index.html` uses `app.js`) |
 | `js/engines/` | The rule logic: planner, transfer, career, cost, import |
-| `js/shared/` | Shared by the pages: profile storage, menu, motion, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
+| `js/shared/` | Shared by the pages: profile storage, menu, motion, next-page link, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
 | `css/` | `styles.css`, one stylesheet for every page |
 | `assets/` | Icons and pictures |
 | `data/` | Official facts: `byuh/<year>/`, `byu/<year>/`, `shared/` |

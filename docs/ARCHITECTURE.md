@@ -75,6 +75,9 @@ date it was retrieved. See `data/README.md`.
   the new `pdfjs-dist` release into a new folder and change `PDFJS` in
   `js/pages/import.js`. Its paths are from the page, not from the script's folder.
 
+- **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
+  each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.
+  Students who are staying at BYU–Hawaii skip the Transfer Check.
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
   every footer and the "Try with a sample student" button. **The feedback link
   is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** It points to the
