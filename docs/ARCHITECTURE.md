@@ -17,7 +17,7 @@ The pages stay in the main folder, so their web addresses never change
 
 | Folder | What's in it |
 | --- | --- |
-| main folder | The 11 pages (`index.html`, `planner.html`, …), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| main folder | The 11 pages (`index.html`, `planner.html`, …), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
 | `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). The Goals Profile is `index.html` + `js/pages/app.js`. |
 | `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
 | `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
@@ -82,6 +82,13 @@ date it was retrieved. See `data/README.md`.
   The week starts on Monday and lists 3 items. A deadline within 14 days is always added.
   Check-offs are saved with their date in `profile.radarDone`, so checking a reminder off on either
   page counts on both. After changing it, run `node tests/check-path.js --show` to see sample weeks.
+
+- **Phone app:** students can add the site to their home screen, where it opens full screen.
+  `manifest.webmanifest` holds its name and icons, and every page links to it. The icons are
+  `assets/app-icon-*.png`, made from `assets/logo-mark.svg`; remake them if the logo changes.
+  It still needs the internet: there is no offline copy, so students always get the newest version.
+  On iPhones, the home-screen app may keep its own saved data, separate from Safari. Don't invite
+  students to install it until they can move their plan with "Back up my plan".
 
 - **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
   each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.
