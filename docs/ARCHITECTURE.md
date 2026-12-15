@@ -17,8 +17,8 @@ The pages stay in the main folder, so their web addresses never change
 
 | Folder | What's in it |
 | --- | --- |
-| main folder | The 11 pages (`index.html`, `planner.html`, …), `my-path.html` (the new home, not linked yet), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
-| `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). The Goals Profile is `index.html` + `js/pages/app.js`. |
+| main folder | The 12 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). My Path is `index.html` + `js/pages/my-path.js`, and the Goals Profile is `profile.html` + `js/pages/app.js`. |
 | `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
 | `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
 | `css/` | `styles.css`, one stylesheet for every page |
@@ -46,8 +46,9 @@ The scripts:
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `js/engines/backup-engine.js` | Turns the saved profile into a file and back, for "Back up my plan" on the Goals Profile. |
 | `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
-| `js/shared/nav.js` | Opens and closes the More menu on phones. |
-| `js/shared/motion.js` | Number count-ups, entrances and confetti (skipped when the student prefers less motion). |
+| `js/shared/nav.js` | The menu on every page: shows Transfer or What If, and opens and closes More and other pop-ups. |
+| `js/shared/resume-kinds.js` | The four résumé buttons (Job, Club, Service, Skill), shared by My Path and Résumé. |
+| `js/shared/motion.js` | Numbers that move when a change moves them, the "Saved" message, and confetti for a checked-off reminder (skipped when the student prefers less motion). |
 
 Official data lives in `data/` as JSON, each file with its sources and the
 date it was retrieved. See `data/README.md`.
@@ -82,8 +83,11 @@ date it was retrieved. See `data/README.md`.
 - **Who transfers:** `profile.path` is `'transfer'`, `'stay'`, `'unsure'` or `''` (not asked yet). Use
   `AdvisorProfile.isTransferring()` and `isStaying()`, and change it only with `setPath()`. Students who
   aren't transferring never see BYU Provo deadlines or warnings.
-- **The My Path page** (`my-path.html`, `js/pages/my-path.js`) saves every change before anything moves on
-  screen. Its styles all start with `.mp`, so they can't change another page. How to undo a step is kept in
+- **Old addresses:** the Goals Profile was `index.html` until December 2026. `index.html#classes-heading`,
+  `#goals-heading` and `#backup` still forward to `profile.html`, and `my-path.html` forwards to `index.html`.
+  The tests check these links, an old share link and an old saved plan. Don't remove them.
+- **The My Path page** (`index.html`, `js/pages/my-path.js`) saves every change before anything moves on
+  screen. Styles only it uses start with `.mp`; everything else comes from the shared styles. How to undo a step is kept in
   `sessionStorage` (`myPath`) until the tab is closed. BYU's graduation estimate only shows if
   `byu-marriott-prerequisites.json` has a sourced `graduation` block (`totalCredits`, `residencyCredits`, `source`).
 - **My Path** (`js/engines/path-engine.js`) adds no new advice: its items come from the Goals Profile,
@@ -107,10 +111,8 @@ date it was retrieved. See `data/README.md`.
   credits per semester, kept within BYU–Hawaii's official limit (`creditLimits` in
   `byuh-requirements.json`). Plans, costs, career dates and the graduation estimate all use it.
   BYU semesters use the student's own choice, because that limit isn't BYU's.
-- **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
-  each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.
-  Students who are staying at BYU–Hawaii skip the Transfer Check. Students who opened My Path in
-  the same tab get "Back to My Path" instead.
+- **The link at the end of each page** (`js/shared/next-step.js`) always goes back to My Path, or to the
+  Goals Profile when there's no major yet.
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
   every footer and the "Try with a sample student" button. **The feedback link
   is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** It points to the
@@ -164,5 +166,4 @@ Then try it by hand:
 1. Run a local server from this folder: `python3 -m http.server 8000`, then
    open http://localhost:8000.
 2. Try the change with a sample profile, including on a phone-sized screen.
-3. Work on a new branch, then open a pull request into `main`. Commit, push
-   and merge only when Preston says so.
+3. Work on a new branch, then open a pull request into `main`. CLAUDE.md says what needs Preston's OK.

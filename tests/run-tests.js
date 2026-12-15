@@ -183,7 +183,7 @@ async function testMyPath(browser, base) {
         const under = (what) => page.evaluate((sel) => Math.round(Math.max(...[...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom))
           - document.querySelector('.dock nav').getBoundingClientRect().top), what);
         await page.setViewportSize({ width: 390, height: 660 });
-        expect(await under('.tiles button > span:not(.mini)') <= 0, `the two boxes are ${await under('.tiles button > span:not(.mini)')}px under the menu`);
+        expect(await under('.tiles button') <= 0, `the two boxes are ${await under('.tiles button')}px under the menu`);
         await page.setViewportSize({ width: 375, height: 553 });
         expect(await under('.step.open .b, .step.open .gs button') <= 0, 'the open step\'s buttons are under the menu on a small phone');
       });

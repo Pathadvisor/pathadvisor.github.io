@@ -38,12 +38,12 @@ A free advisor that is always available and built on fixed rules: official catal
 Students fill in a Goals Profile once (or import classes from a degree audit, transcript or Canvas list), then return to the planner, transfer check, career timeline and recruiting radar each semester. They copy their plan into a free AI chat to ask questions, and share plans with friends by link.
 
 ## Capabilities and Constraints
-- Pages: Goals Profile, Import my classes, Semester Planner (with costs), Transfer Check, Career Timeline, Ask the Advisor (Copy for AI), What If mode, Résumé, Job Gap Finder, Recruiting Radar, Plan with Friends.
+- Pages: My Path (home), Goals Profile, Import my classes, Semester Planner (with costs), Transfer Check, Career Timeline, Ask the Advisor (Copy for AI), What If mode, Résumé, Job Gap Finder, Recruiting Radar, Plan with Friends.
 - Plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages. Data is saved only in the student's browser (localStorage key `advisorProfile`); no accounts, no server, no API keys in the browser.
 - Official data lives in `data/` with sources and retrieval dates, updated yearly.
 - **Decided (December 2026):**
   - With no official source, the app never guesses. It says so and points to the office or form that can confirm.
-  - Students will land on a "My Path" home (planned): where they are, this week's action items, their next semester, and a way to ask the advisor.
+  - Students land on My Path, the home page: where they are, this week's action items, their next semester, and a way to ask the advisor.
   - New features read school names and rules from data (`data/<school>/<year>/`, `js/shared/data-paths.js`), not from words written into pages.
 - **Open decisions:**
   - Choosing professors: there is no professor data in the app yet; any ratings would need a real, allowed source.

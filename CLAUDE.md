@@ -24,10 +24,10 @@ Added after the first version (all built and live):
 ## Folder map
 | Where | What's there |
 | --- | --- |
-| main folder | The 11 pages (`index.html` = Goals Profile, `planner.html`, …), `my-path.html` (the new home, not linked yet), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
-| `js/pages/` | One script per page, same name as the page (`index.html` uses `app.js`) |
+| main folder | The 12 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| `js/pages/` | One script per page, same name as the page (`index.html` uses `my-path.js`, `profile.html` uses `app.js`) |
 | `js/engines/` | The rule logic: planner, transfer, career, radar, path, cost, import, backup |
-| `js/shared/` | Shared by the pages: profile storage, menu, motion, next-page link, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
+| `js/shared/` | Shared by the pages: profile storage, menu, motion, the link back to My Path, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
 | `css/` | `styles.css`, one stylesheet for every page |
 | `assets/` | Icons and pictures |
 | `data/` | Official facts: `byuh/<year>/`, `byu/<year>/`, `shared/` |

@@ -239,6 +239,7 @@ function render() {
     ? 'No planned classes. Your plan is complete or empty.'
     : 'Pick your major on the Goals Profile to build a semester plan.'));
 
+  $('summary').hidden = !all.length;
   const count = (s) => String(all.filter((i) => i.result.status === s).length);
   $('summary-counts').textContent = count('counts');
   $('summary-maybe').textContent = count('maybe');

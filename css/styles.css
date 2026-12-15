@@ -195,7 +195,7 @@ dialog::backdrop { background: rgb(20 6 14 / .7); }
 .stack > .card > summary { min-height: 58px; padding: 15px 20px; }
 .stack > .card + .card > summary { padding-top: 42px; }
 .stack > .card[open] { padding-bottom: 14px; background: linear-gradient(rgb(255 255 255 / .3), transparent 120px) var(--sec); box-shadow: var(--bright); }
-.stack > [open]:not(:last-child) { padding-bottom: 40px; }
+.stack > [open]:has(+ .card) { padding-bottom: 40px; }
 .stack > [open] > summary { padding-bottom: 4px; }
 .stack > [open] > :not(summary) { margin-inline: 20px; }
 .stack h3 { margin: 0; }
@@ -314,11 +314,12 @@ input[type="file"]::file-selector-button { min-height: 36px; margin-right: 12px;
 .status-take, .badge.tip { background: var(--tip); }     /* a planning fact, not a "doesn't count" */
 
 /* ---- 10. Notices, empty states and loading ---- */
-.notice { padding: 14px 16px; background: var(--up); border-radius: 18px; }
+.notice { margin: 0; padding: 14px 16px; background: var(--up); border-radius: 18px; }
 .notice.warning { background: none; box-shadow: inset 0 0 0 1.5px var(--butter); }
 .card .notice { background: var(--box); }
 .notice + .notice { margin-top: 12px; }
 .notice p { margin: 0; }
+main > .notice { margin-bottom: 12px; }
 .notice ul { margin: 6px 0 0; padding-left: 20px; }
 .notice-fold { margin-top: 6px; }
 .notice-fold > summary { min-height: 44px; }
@@ -432,6 +433,7 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .next-steps summary, .step-item summary { min-height: 44px; }
 .next-steps summary::before, .step-item summary::before { order: 2; margin-left: auto; }
 .step-item { padding: 2px 0; }
+.step-item > [open] { padding-bottom: 12px; }
 .next-step-action { margin: 4px 0 10px; }
 .choice-names { margin: 4px 0 8px; padding-left: 20px; font-weight: 600; color: var(--soft); }
 .choice-names li { margin: 7px 0; }
@@ -439,6 +441,7 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
   /* The badge drops under the class name so the name isn't squeezed */
   .check-top { flex-wrap: wrap; gap: 6px 10px; }
   .check-top > div { flex: 1 1 100%; }
+  .radar-item .tag { margin-left: 36px; }
 }
 
 /* Career Timeline */
@@ -470,12 +473,15 @@ main:has(> div[id][hidden]):not(:has(> section:not([hidden], .sample-banner)))::
 .whatif-semesters li { margin-bottom: 6px; }
 
 /* Résumé: the sheet itself stays white paper, the way it prints */
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kinds .btn { padding-inline: 4px; }
 .short-form { display: grid; gap: 10px; }
 .short-form .error { margin: 0; }
 .short-form .btn { justify-self: start; }
 .guide-list { margin: 0; padding-left: 20px; }
 .guide-list li { margin-bottom: 8px; }
 .resume-sheet { color-scheme: light; --soft: #000; margin-top: 16px; padding: 24px 20px; color: #000; background: #fff; border-radius: 8px; font: 400 .9375rem/1.35 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.resume-sheet .hint { font-weight: 400; }
 .rs-head { margin-bottom: 8px; text-align: center; }
 .rs-name { margin: 0; font-size: 1.375rem; font-weight: 700; }
 .rs-contact { margin: 2px 0 0; }
@@ -561,6 +567,7 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
 .mp .top p { font-weight: 700; color: var(--soft); overflow-wrap: anywhere; }
 .mp .top h1 { margin-top: 2px; font-size: min(2rem, 8.1vw); }
 .mp .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.mp .col > * { margin: 0; }
 .mp .col > :empty { display: none; }
 .mp #app > * { animation: rise-in .35s var(--ease) both; }
 
@@ -762,7 +769,7 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   .mp .top p { line-height: 1.25; }
   .mp .top h1 { margin: 0; font-size: min(1.875rem, 7.8vw); }
   .mp .col { gap: 8px; }
-  .mp .step.open .hd { padding: 13px 18px 5px 20px; }
+  .mp .step.open .hd { min-height: 44px; padding: 13px 18px 5px 20px; }
   .mp .step + .step:not(.done) .hd { padding-top: 39px; }
   .mp .step.open .in { padding-bottom: 4px; }
   .mp .in > p { line-height: 1.35; }
@@ -773,7 +780,7 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   .mp .codes { margin-top: 8px; }
   .mp .gs { margin: 8px 0 10px; }
   .mp .foot { margin-top: 0; }
-  .mp .warn { min-height: 46px; padding-block: 6px; }
+  .mp .warn { grid-template-columns: 22px minmax(0, 1fr) 18px; gap: 9px; min-height: 46px; padding: 6px 12px; font-size: .9375rem; }
   .mp .tiles button { padding: 8px 14px 10px; gap: 0; }
   .mp .mini { margin-top: 5px; }
   .mp .sample-banner { flex-wrap: nowrap; margin-bottom: 8px; padding: 6px 12px; font-size: .875rem; line-height: 1.3; }

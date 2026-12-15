@@ -1,228 +1,120 @@
 ---
 name: AI Academic & Career Advisor
-description: A friendly, board-game-flavored planner that walks a student from freshman year to a first job.
+description: A calm, dark planner with one bright card per page that says what to do next.
 colors:
-  graphite-ink: "#1C1F24"
-  paper: "#F3F3F1"
-  surface: "#FFFFFF"
-  muted-graphite: "#4E535C"
-  rule-gray: "#C9CAC5"
-  tangerine: "#FF8F57"
-  tangerine-soft: "#FFE3D3"
-  mint-counts: "#BEE6DC"
-  butter-maybe: "#F8E09A"
-  coral-no: "#F5AFA6"
-  counts-text: "#1E6B58"
-  maybe-text: "#7A5800"
-  no-text: "#A63222"
-  butter-soft: "#FCF2D2"
-  tip-gray: "#E8E8E5"
-  have-green: "#2E9C7F"
-  error-red: "#B3261E"
+  ground: "#24111C"
+  panel: "#341A29"
+  edge: "#5A3549"
+  field: "#A57C92"
+  text: "#FFF3EC"
+  soft-text: "#DDBDCB"
+  sky: "#A6D3FF"
+  sky-deep: "#2B5C92"
+  coral: "#FF8A69"
+  coral-deep: "#B04633"
+  pink: "#FFB0D0"
+  pink-deep: "#9A3A68"
+  butter: "#FFD56B"
+  mint: "#A9E5C0"
+  no: "#FF9D92"
 typography:
   display:
-    fontFamily: "Unbounded, system-ui, sans-serif"
-    fontSize: "2.5rem"
-    fontWeight: 800
-    lineHeight: 1.1
-  headline:
-    fontFamily: "Unbounded, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 700
-    lineHeight: 1.2
-  title:
-    fontFamily: "Unbounded, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 700
-    lineHeight: 1.2
-  stat:
-    fontFamily: "Unbounded, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "2rem"
+    fontWeight: 900
+    lineHeight: 1.14
+  headline:
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 900
+    lineHeight: 1.14
+  title:
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "1.1875rem"
     fontWeight: 800
-    lineHeight: 1.1
-    fontFeature: "tnum"
+    lineHeight: 1.14
   body:
-    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.55
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.45
   label:
-    fontFamily: "DM Sans, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    lineHeight: 1.4
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
-  sm: "12px"
-  md: "16px"
-  button: "14px"
-  pill: "999px"
+  card: "26px"
+  small: "16px"
+  field: "14px"
+  badge: "10px"
 spacing:
   base: "16px"
   tap: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.graphite-ink}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.button}"
-    padding: "10px 20px"
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.ground}"
+    rounded: "{rounded.small}"
     height: "48px"
-  button-secondary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.button}"
-    padding: "10px 20px"
-    height: "48px"
+  lead-card:
+    backgroundColor: "{colors.sky}"
+    textColor: "{colors.ground}"
+    rounded: "{rounded.card}"
   card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.md}"
-    padding: "20px 16px"
-  input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.sm}"
-    padding: "10px 12px"
-    height: "48px"
-  badge-counts:
-    backgroundColor: "{colors.mint-counts}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px"
-  badge-maybe:
-    backgroundColor: "{colors.butter-maybe}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px"
-  badge-no:
-    backgroundColor: "{colors.coral-no}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px"
-  nav-current:
-    backgroundColor: "{colors.tangerine}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
 ---
 
 # Design System: AI Academic & Career Advisor
 
-<!-- Captured from css/styles.css and assets/ by /impeccable document (scan mode).
-     The North Star name and mood words below are inferred from the code
-     ("Level Up" look, board-game art) because the run was fully automatic;
-     change them if they don't fit. -->
+One look for every page, set in `css/styles.css`. My Path (`index.html`) is the model.
+Nothing here is official: never use BYU or BYU–Hawaii logos, seals or branding.
 
-## Overview
-**Creative North Star: "The Level Up Board"**
+## The idea
+A student opens the app to find out what to do next. So each page is quiet and dark, with **one bright
+card** holding the thing to do, and everything else waiting on calmer panels below it.
 
-College is a board game the student is already playing: every semester is a tile, the token moves forward, and the finish line is a first job. The interface is the board itself: chunky graphite outlines, cards that sit on the table with a hard offset shadow, and one tangerine token that always says "you are here". It should feel like a friendly, well-made tabletop game, never a school portal or a bank dashboard.
-
-The look stays playful in shape and serious in content. Official facts (catalogs, transfer rules, costs) are shown plainly in DM Sans; the personality lives in the Unbounded headings, the slight tilt of badges, the springy press of buttons and the hand-drawn art. Color carries meaning first (counts, maybe, doesn't count) and decoration second.
-
-**Key Characteristics:**
-- Graphite outlines (2–2.5px) on every card, button, input and badge.
-- Hard offset shadows (4px, 2px small) in graphite: objects on a game table, not floating glass.
-- One tangerine highlight for "where you are" and focus; never used as text color.
-- Status shown by word plus color (Counts, Maybe, Doesn't count), never color alone.
-- Phone first: 48px tap targets, bottom tab bar on phones, sticky sidebar at 960px and up.
+## Rules
+1. **One bright card per page.** It takes the section's color. If two cards are bright, one is wrong.
+   In a stack, the open one is the bright one.
+2. **Color means where you are.** Plan is sky, Career is coral, Together is pink, Ask is cream.
+   Set it with the class on `<body>`: `plan`, `career`, `together` or `ask-page`.
+3. **Butter yellow means a warning or "maybe", and nothing else.** Mint means done or "counts".
+   Every status shows its word, never color alone.
+4. **The useful part first.** On phones: the bright card, then numbers, then settings, then "How this works".
+   One clear thing to do shows without scrolling on a 390 x 660 screen.
+5. **Fold the explanation, never the warning.** Reasons and rules can sit behind one tap. Anything that
+   changes a decision, a source or official wording stays in the page.
+6. **No typing where a tap would do.**
 
 ## Colors
-A warm-neutral board (paper and white) drawn in graphite, with one tangerine token and three soft status fills.
+- Ground `#24111C`, panels `#341A29`, thin lines `#5A3549`, outlines of fields `#A57C92`.
+- Text `#FFF3EC`, secondary text `#DDBDCB`. On a bright card, text is the ground color.
+- Each section has a bright color for the open card and a deep one for closed cards in a stack.
+- All text passes 4.5:1 contrast, and field outlines pass 3:1.
 
-### Primary
-- **Graphite Ink** (#1C1F24): all text, every outline and every shadow; also the primary button fill.
-- **Tangerine** (#FF8F57): the "you are here" token: current tab or sidebar item, checked boxes, focus glow on inputs, toggles' arrow discs, confetti. Always paired with graphite text.
-- **Soft Tangerine** (#FFE3D3): changed or active states (a class being edited, the selected import source, the résumé check-in card, text selection).
-
-### Secondary (status)
-- **Mint Counts** (#BEE6DC) with **Counts Text** (#1E6B58): a class that counts at BYU.
-- **Butter Maybe** (#F8E09A) with **Maybe Text** (#7A5800) and **Butter Soft** (#FCF2D2): needs checking; gentle warnings.
-- **Coral No** (#F5AFA6) with **No Text** (#A63222): doesn't count.
-- **Have Green** (#2E9C7F): marker for skills the student already has.
-- **Error Red** (#B3261E): form errors and the Remove button's text.
-
-### Neutral
-- **Paper** (#F3F3F1): page background.
-- **Surface** (#FFFFFF): cards, inputs, header.
-- **Muted Graphite** (#4E535C): hints, labels inside stats, secondary text (passes AA on white and paper).
-- **Rule Gray** (#C9CAC5): thin lines inside tables only.
-- **Tip Gray** (#E8E8E5): neutral tags.
-
-### Named Rules
-**The One Token Rule.** Tangerine marks exactly one "you are here" per group (one current tab, one selected option). If two things are tangerine side by side, one of them is wrong.
-
-**The Word-and-Color Rule.** Every status color ships with its word. A mint, butter or coral fill without "Counts", "Maybe" or "Doesn't count" next to it is a bug.
-
-## Typography
-**Display Font:** Unbounded (700–800), a wide, rounded geometric face that gives headings their game-box personality.
-**Body Font:** DM Sans (400 and 700), calm and very readable on phones for long official explanations.
-
-### Hierarchy
-- **Display** (Unbounded 800, 1.75rem on phones / 2.5rem from 768px, line-height 1.1): page titles (h1) only.
-- **Headline** (Unbounded 700, 1.25rem / 1.375rem): card headings (h2).
-- **Title** (Unbounded 700, 1.0625rem): sub-headings (h3).
-- **Stat** (Unbounded 800, 1.75rem / 2rem, tabular numbers): summary numbers; a smaller 1.125–1.25rem version for dates and words.
-- **Body** (DM Sans 400, 17px, line-height 1.55): everything else; long text stays inside the 720–800px column.
-- **Label** (DM Sans 700, 0.875–0.9375rem): form labels, badges, buttons, tab labels; hints in Muted Graphite at 0.875rem.
+## Type
+Nunito everywhere, 500 to 900. Page titles are 32px on phones and 44px on laptops. Supporting text is
+15px or larger, because small text is harder to read on dark. Numbers line up (tabular).
+The résumé sheet is the exception: white paper, black Georgia, exactly as it prints.
 
 ## Layout
-- One centered column (max 720px; 800px beside the sidebar), 16px side padding.
-- Phones and tablets: fixed bottom tab bar (Profile, Planner, Transfer, Career, More); More opens a grouped sheet (Plan / Career / Together).
-- 960px and up: a 272px sticky left sidebar with the same grouped menu; the tab bar disappears.
-- Page header is white with a graphite bottom edge; pages with summary numbers let the stat cards straddle that edge (the line shows outside the cards, not between them).
-- Cards stack with 20px between them; form rows use two equal columns that never overflow (`minmax(0, 1fr)`).
-- Breakpoints: 360px (smallest tweaks), 768px (bigger type), 960px (sidebar).
+- **Phones:** one column, up to 430px, with the menu floating at the bottom.
+- **Laptops (960px and up):** the menu on the left and two columns. The left column holds the bright card.
+- Fits every width from 320 to 1440 with no sideways scrolling. Anything you tap is at least 44px tall.
 
-## Elevation & Depth
-Flat colors lifted by hard, unblurred graphite shadows: every object sits on the table, offset down and to the right.
+## Parts
+- **Card** (`.card`): a panel. Add `.lead` for the bright one, `.quiet` for text with no panel.
+- **Stack** (`.stack`): semesters and dates overlap like My Path's steps. Only the first starts open.
+- **Fold** (`.details-summary`): a line with an arrow. One step is open at a time in Career Timeline.
+- **Menu** (`.dock`): My Path, Planner, Transfer (or What If for students who are staying), Career and More,
+  with Ask beside it. It's the only see-through piece, because the page scrolls under it.
+- **Buttons** (`.btn`): filled for the main action, outlined for the rest. One filled button per card.
+- **Notice** (`.notice`): a panel; `.warning` adds a butter outline.
+- **Badges** (`.badge`, `.tag`): Counts, Maybe, Doesn't count, Official, Tip.
 
-**Shadow Vocabulary**
-- `4px 4px 0 #1C1F24`: cards, stat cards, primary-size buttons, notices.
-- `2px 2px 0 #1C1F24`: small buttons, badges, tags, the current nav item.
-- `5px 5px 0` on hover (mouse only): buttons lift by 1px.
-- `1px 1px 0` while pressed: buttons push down 3px into the table.
-- `4px 4px 0 #FF8F57`: input focus glow (tangerine); `4px 4px 0 #F5AFA6` for invalid inputs.
-
-**The Table Rule.** Shadows are never blurred, colored for decoration, or used without an outline. If something casts a shadow, it also has a graphite border.
-
-## Shapes
-- Rounded but not bubbly: 16px cards, 14px buttons, 12px inputs and small panels, full pills for badges.
-- Badges tilt −2° like stickers placed by hand.
-- Dashed graphite dividers (2px) separate items inside a card; thin Rule Gray lines only inside tables.
-- Hand-drawn SVG art (logo mark, game board, empty class list, load error) uses the same outline weight and palette.
-
-## Components
-**Buttons**: chunky and tactile.
-- Primary: graphite fill, white text; Secondary: white fill, graphite text; Danger: white fill, error-red text; Small: 6px 14px with the small shadow.
-- All: 48px tall minimum, 2.5px outline, 14px corners, 700 weight; lift on hover, press on tap, 50% opacity when disabled.
-
-**Cards**: the board's tiles. White, 2.5px outline, 16px corners, 4px shadow, 20px/16px padding; they slide up softly on page load (reduced-motion off).
-
-**Stat cards**: summary numbers in Unbounded with a muted label; Transfer's three totals fill with their status colors.
-
-**Inputs and selects**: white, 2px outline, 12px corners, 48px tall; labels always visible above; tangerine offset glow on focus; selects use a drawn chevron. The file picker's button matches a small secondary button.
-
-**Badges and tags**: pill stickers tilted −2° with a word inside (Counts, Maybe, Doesn't count, Official, Tip, Check schedule).
-
-**Navigation**: bottom tab bar with Lucide icons; the current tab is a tangerine tile with a small shadow. The sidebar marks the current page the same way.
-
-**Fold toggles**: "Show more" lines with a tangerine arrow disc that turns 90° when opened.
-
-**Save toast**: "Saved ✓" pops above the tab bar and fades.
-
-**Signature: the game board**: the hand-drawn board on setup cards and the logo's rising tiles and token.
-
-## Do's and Don'ts
-### Do:
-- **Do** outline every card, button, input and badge in graphite (#1C1F24, 2–2.5px).
-- **Do** use hard offset shadows only (4px or 2px, no blur) in graphite.
-- **Do** keep tangerine (#FF8F57) for "you are here", checked and focus states, with graphite text on it.
-- **Do** pair every status color with its word.
-- **Do** keep tap targets at 48px and test at 360–375px wide.
-- **Do** turn off motion and confetti when "reduce motion" is on.
-
-### Don't:
-- **Don't** blur shadows, add glows for decoration, or use glass effects.
-- **Don't** use tangerine as a text color or for more than one "current" item in a group.
-- **Don't** add gradients or gradient text.
-- **Don't** use BYU or BYU–Hawaii logos, seals or official branding.
-- **Don't** set long official explanations in Unbounded; it is for headings and numbers.
+## Motion
+Under 0.4 seconds, and only to show that something changed. Confetti is only for something the student
+just did. "Reduce motion" turns all of it off.
