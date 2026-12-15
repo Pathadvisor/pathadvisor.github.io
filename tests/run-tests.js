@@ -179,18 +179,23 @@ async function testMyPath(browser, base) {
           @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
         const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
         expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
-        const gap = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top - document.querySelector('.tiles').getBoundingClientRect().bottom);
-        expect(gap >= 0, `the two boxes end ${Math.round(-gap)}px under the menu`);
+        // iPhone Safari's visible size, then a small iPhone SE.
+        const under = (what) => page.evaluate((sel) => Math.round(Math.max(...[...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().bottom))
+          - document.querySelector('.dock nav').getBoundingClientRect().top), what);
+        await page.setViewportSize({ width: 390, height: 660 });
+        expect(await under('.tiles button > span:not(.mini)') <= 0, `the two boxes are ${await under('.tiles button > span:not(.mini)')}px under the menu`);
+        await page.setViewportSize({ width: 375, height: 553 });
+        expect(await under('.step.open .b, .step.open .gs button') <= 0, 'the open step\'s buttons are under the menu on a small phone');
       });
     }
   });
   await test('grades: one tap for each class, saved to the Goals Profile, and undo takes them back', () =>
     on('2027-05-04', ALEX_STAYS, async (page) => {
-      expect((await page.locator('.gs button').allTextContents()).join() === 'A,A-,B+,B,B-,C+,C,C-,D+,D,D-,E,P', 'the grades are not the app\'s grades');
-      for (const g of ['A', 'B', 'E']) await page.locator('.gs').getByText(g, { exact: true }).click();
+      expect((await page.locator('.gs button[data-grade]').evaluateAll((all) => all.map((b) => b.dataset.grade))).join() === 'A,A-,B+,B,B-,C+,C,C-,D+,D,D-,E,P', 'the grades are not the app\'s grades');
+      for (const g of ['A', 'B', 'E']) await page.locator(`.gs button[data-grade=\"${g}\"]`).click();
       await page.reload();      // half-finished answers stay
       await page.getByText('4 of 5').waitFor();
-      for (const g of ['P', 'C-']) await page.locator('.gs').getByText(g, { exact: true }).click();
+      for (const g of ['P', 'C-']) await page.locator(`.gs button[data-grade=\"${g}\"]`).click();
       expect((await page.textContent('.tally')).trim() === '24 credits finished', `an E should earn nothing: ${await page.textContent('.tally')}`);
       expect((await saved(page)).classesTaken.filter((c) => c.grade === 'In progress').length === 5, 'grades were saved before the student said so');
       await tap(page, 'Save my grades');
@@ -206,7 +211,7 @@ async function testMyPath(browser, base) {
       expect(!(await titles(page)).includes('Add Winter grades'), 'grades are still asked for');
       await page.locator('#away button').click();
       expect((await titles(page))[0] === 'Add Winter grades', 'undo did not bring the step back');
-      for (let i = 0; i < 5; i++) await page.locator('.gs').getByText('A-', { exact: true }).click();
+      for (let i = 0; i < 5; i++) await page.locator(`.gs button[data-grade=\"${'A-'}\"]`).click();
       await tap(page, 'Save my grades');
       await page.goto(base + 'index.html');
       expect(!(await page.textContent('main')).includes('BUSM 186 · In progress') && (await saved(page)).classesTaken[5].grade === 'A-', 'the grade is not on the Goals Profile');
@@ -569,6 +574,19 @@ async function main() {
         expect(await page.getAttribute('#next-page', 'href') === 'planner.html', 'the next page should be the planner');
         await page.reload();
         expect(!(await page.isVisible('#goals-saved')), 'the saved message came back after reloading');
+      } finally { await page.context().close(); }
+    });
+
+    await test('a new student who starts on My Path is led back to it', async () => {
+      const page = await newPage(browser, base, 'phone', null);
+      try {
+        await checkPage(page, base + MY_PATH);
+        await Promise.all([page.waitForURL('**/index.html*'), page.click('#welcome .b.p')]);
+        await page.selectOption('#major', 'Accounting');
+        expect(await page.getAttribute('#goals-saved-link', 'href') === MY_PATH, 'the saved message does not lead back');
+        expect(await page.getAttribute('#next-page', 'href') === MY_PATH, 'the link at the end does not lead back');
+        await Promise.all([page.waitForURL('**/' + MY_PATH), page.click('#goals-saved-link')]);
+        await page.locator('#deck .step').first().waitFor();
       } finally { await page.context().close(); }
     });
 

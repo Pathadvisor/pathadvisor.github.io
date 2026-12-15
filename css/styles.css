@@ -1223,7 +1223,8 @@ html:has(.mp dialog[open]) { overflow: hidden; }
 .mp .gs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
 .mp .gs button { min-height: 46px; font-size: 1.0625rem; font-weight: 900; background: rgb(255 255 255 / .4); border: 2px solid var(--ink); border-radius: 13px; transition: transform .1s, background-color .15s; }
 .mp .gs button:active, .mp .gs .hit { color: #fff; background: var(--ink); transform: scale(.94); }
-.mp .gs span { grid-column: span 2; align-self: center; padding-left: 4px; font-size: .875rem; font-weight: 700; line-height: 1.25; }
+.mp .gs small { display: block; font-size: .75rem; font-weight: 700; line-height: 1; }
+.mp .gs button.lk { grid-column: span 2; min-height: 46px; padding: 0 0 0 4px; font-size: .9375rem; font-weight: 800; line-height: 1.2; color: inherit; background: none; border: 0; transform: none; }
 .mp .tally { display: flex; align-items: baseline; gap: 9px; font-weight: 700; }
 .mp .tally b { font-size: 2.75rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
 .mp .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 10px; }
@@ -1370,6 +1371,32 @@ html:has(.mp dialog[open]) { overflow: hidden; }
 .mp #more ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mp #more li a { display: flex; align-items: center; min-height: 50px; padding: 8px 14px; font-weight: 800; line-height: 1.2; text-decoration: none; background: var(--up); border-radius: 15px; }
 
+/* Phones: tight enough that the two boxes show above the menu in iPhone Safari (390 x 660) */
+@media (max-width: 959.98px) {
+  .mp main { padding-top: 10px; }
+  .mp .top { margin-bottom: 10px; }
+  .mp .top p { line-height: 1.25; }
+  .mp .top h1 { margin: 0; font-size: min(1.875rem, 7.8vw); }
+  .mp .col { gap: 8px; }
+  .mp .step.open .hd { padding: 13px 18px 5px 20px; }
+  .mp .step + .step:not(.done) .hd { padding-top: 39px; }
+  .mp .step.open .in { padding-bottom: 4px; }
+  .mp .in > p { line-height: 1.35; }
+  .mp .in .acts { margin-top: 10px; }
+  .mp .in .b { min-height: 46px; }
+  .mp .codes { margin-top: 8px; }
+  .mp .gs { margin: 8px 0 10px; }
+  .mp .foot { margin-top: 0; }
+  .mp .warn { min-height: 46px; padding-block: 6px; }
+  .mp .tiles button { padding: 8px 14px 10px; gap: 0; }
+  .mp .mini { margin-top: 5px; }
+  .mp .dock { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .mp .dock nav { padding: 5px 4px 4px; }
+  .mp .ask { width: 60px; height: 60px; border-radius: 22px; }
+  .mp .sample-banner { flex-wrap: nowrap; margin-bottom: 8px; padding: 6px 12px; font-size: .875rem; line-height: 1.3; }
+  .mp .sample-banner p { flex: 1 1 0; }
+  .mp .sample-banner .btn { flex: none; }
+}
 @media (max-width: 359px) {
   .mp .tiles b { font-size: 1.25rem; }
   .mp .step.open .hd { font-size: 1.3125rem; }

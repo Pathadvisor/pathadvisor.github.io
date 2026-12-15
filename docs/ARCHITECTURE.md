@@ -105,7 +105,8 @@ date it was retrieved. See `data/README.md`.
 
 - **Next link** (`js/shared/next-step.js`, loaded on every page): the "Next: …" link at the end of
   each page. The order of the pages and their short reasons are in `PAGES` at the top of that file.
-  Students who are staying at BYU–Hawaii skip the Transfer Check.
+  Students who are staying at BYU–Hawaii skip the Transfer Check. Students who opened My Path in
+  the same tab get "Back to My Path" instead.
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in
   every footer and the "Try with a sample student" button. **The feedback link
   is set in one place: `FEEDBACK_URL` at the top of `js/shared/testing.js`.** It points to the

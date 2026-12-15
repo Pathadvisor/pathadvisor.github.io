@@ -4,6 +4,7 @@
      go after the page they're on.
    - Skips what doesn't apply: no Transfer Check for students
      who are staying.
+   - Students who came from My Path go back there instead.
    Load after profile-store.js and data-paths.js.
    ========================================================= */
 (() => {
@@ -28,6 +29,10 @@
   const SIDE = { 'import.html': 'index.html', 'whatif.html': 'planner.html', 'ask.html': 'planner.html' };
 
   const here = location.pathname.split('/').pop() || 'index.html';
+
+  // Set by my-path.js for this tab only.
+  let fromMyPath = false;
+  try { fromMyPath = sessionStorage.getItem('fromMyPath') === '1'; } catch { /* storage blocked */ }
 
   function nextPage(profile) {
     if (SIDE[here]) return SIDE[here];
@@ -59,10 +64,14 @@
       // These pages already show a "set up your profile" card.
       if (document.getElementById('setup-needed')) next = null;
     }
+    if (profile.major && fromMyPath) {
+      next = 'my-path.html';
+      reason = 'See what to do this week.';
+    }
     link.hidden = !next;
     if (!next) return;
     link.href = next;
-    title.textContent = `Next: ${PAGES[next][0]}`;
+    title.textContent = next === 'my-path.html' ? 'Back to My Path' : `Next: ${PAGES[next][0]}`;
     why.textContent = reason;
   }
 

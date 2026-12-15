@@ -23,6 +23,8 @@ const KINDS = [
   { id: 'Skill', section: 'skills', what: 'Skill, language or award' }
 ];
 
+try { sessionStorage.setItem('fromMyPath', '1'); } catch { /* storage blocked */ }   // other pages link back (next-step.js)
+
 let data;              // the official data files
 let profile;
 let path;              // from path-engine.js
@@ -216,12 +218,16 @@ function linkBody(item) {
 // --- Next semester's classes
 function classesBody(item) {
   const count = (status) => item.classes.filter((c) => c.byu === status).length;
-  const said = [[count('counts'), (n) => `count${n === 1 ? 's' : ''} at BYU`], [count('maybe'), () => 'might not'], [count('no'), () => 'won\'t count']]
-    .filter(([n]) => n).map(([n, text], i) => `${i ? word(n).toLowerCase() : word(n)} ${text(n)}`);
-  // "One might not" needs something before it.
-  const atByu = !said.length ? '' : count('counts') ? ` ${and(said)}.` : ` ${and(said).replace('might not', 'might not count at BYU').replace(/won't count$/, 'won\'t count at BYU')}.`;
+  const [yes, maybe, no] = ['counts', 'maybe', 'no'].map(count);
+  const atByu = yes + maybe + no > 0;
+  // Short, so the page fits a phone. Only says "all" when BYU's records cover every class.
+  const said = maybe && no ? `${word(maybe)} might not count at BYU and ${word(no).toLowerCase()} won't.`
+    : maybe ? `${word(maybe)} might not count at BYU.`
+    : no ? `${word(no)} won't count at BYU.`
+    : yes ? `${yes === item.classes.length ? 'All' : word(yes)} count${yes === 1 && item.classes.length > 1 ? 's' : ''} at BYU.`
+    : 'In the right order for your degree.';
   return [
-    h('p', {}, `${item.credits} credits${atByu ? '.' : ' toward your degree, in the right order.'}${atByu} Check with your advisor before you register.`),
+    h('p', {}, `${item.credits} credits. ${said} Check with your advisor first.`),
     h('ul.codes', {}, item.classes.map((c) => h(`li${c.byu === 'maybe' || c.byu === 'no' ? '.not' : ''}`, { title: c.title },
       c.code + ({ maybe: ' might not', no: ' won\'t' }[c.byu] || '')))),
     h('div.acts', {}, button('Looks right', () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), 'b.p'), link('Change classes', 'planner.html')),
@@ -241,8 +247,8 @@ function gradesBody(item) {
       h('div.gq', {}, h('b', {}, next.code), h('span', {}, `${given.length + 1} of ${list.length}`)),
       h('p', {}, next.title || 'Your final grade'),
       h('div.gs', { role: 'group', 'aria-label': `Grade for ${next.code}` }, GRADES.map((g) => h('button', { type: 'button', onclick: (e) => pickGrade(e.currentTarget, item, next, g),
-        'aria-label': { E: 'E, failed', P: 'P, pass' }[g] }, g)), h('span', { 'aria-hidden': 'true' }, 'E is a fail. P is a pass.')),
-      h('div.foot', {}, given.length ? button('Back', back, 'lk') : button('I don\'t have them yet', () => finish(item, () => path.putAway(item)), 'lk'))
+        'aria-label': { E: 'E, fail', P: 'P, pass' }[g], 'data-grade': g }, g, { E: h('small', {}, 'fail'), P: h('small', {}, 'pass') }[g])),
+      given.length ? button('Back', back, 'lk') : button('I don\'t have them yet', () => finish(item, () => path.putAway(item)), 'lk'))
     ];
   }
   const before = AdvisorProfile.creditsCompleted(profile);
@@ -477,7 +483,7 @@ function warningDetails(w, title) {
    6. The next dates
    --------------------------------------------------------- */
 
-const SHORT = { 'application-deadline': 'to apply to BYU Marriott', 'application-opens': 'until applications open', 'byu-recruiting-season': 'to BYU recruiting',
+const SHORT = { 'application-deadline': 'to apply to Marriott', 'application-opens': 'until applications open', 'byu-recruiting-season': 'to BYU recruiting',
   'byuh-career-fair': 'Career Fair', 'finance-recruiting': 'to finance recruiting', 'full-time-search': 'to your job search', 'internship-eligible': 'to internships' };
 
 function drawDates() {
