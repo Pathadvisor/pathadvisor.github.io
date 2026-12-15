@@ -618,6 +618,12 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 4px;
   background: none; border: 0;
 }
+.mp .about summary { display: flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.mp .about summary::-webkit-details-marker { display: none; }
+.mp .about p { font-weight: 600; line-height: 1.35; }
+.mp .in .about { margin: -4px 0; }
+.mp .about[open] { padding-bottom: 8px; }
+.mp .foot .from .lk { font-size: 1rem; }
 .mp .change { padding: 11px 0; font-weight: 800; white-space: nowrap; }   /* tall enough to tap, without moving the lines */
 .mp .src { font-weight: 800; text-decoration: underline; }
 .mp .fine { margin-top: 14px; font-size: .875rem; color: var(--soft); max-width: 60ch; }
@@ -802,15 +808,15 @@ dialog[open] { animation: sheet-in .34s var(--ease); }
   .mp .welcome-mp ol li { padding-block: 10px; }
   .mp .welcome-mp ol li::before { top: 7px; }
   .mp .welcome-mp .acts { margin-top: 0; }
-  .mp .top { margin-bottom: 10px; }
+  .mp .top { margin-bottom: 8px; }
   .mp .top p { line-height: 1.25; }
   .mp .top h1 { margin: 0; font-size: min(1.875rem, 7.8vw); }
   .mp .col { gap: 8px; }
-  .mp .step.open .hd { min-height: 44px; padding: 13px 18px 5px 20px; }
+  .mp .step.open .hd { min-height: 44px; padding: 13px 18px 5px 20px; font-size: 1.4375rem; }   /* "Meet your peer counselor" fits on one line */
   .mp .step + .step:not(.done) .hd { padding-top: 39px; }
   .mp .step.open .in { padding-bottom: 4px; }
   .mp .in > p { line-height: 1.35; }
-  .mp .in .acts { margin-top: 10px; }
+  .mp .in .acts { margin-top: 8px; }
   .mp .in .b { min-height: 46px; }
   .mp .in .acts.two { flex-wrap: wrap; gap: 8px; }
   .mp .in .acts.two .b { flex: 1 1 auto; padding-inline: 8px; font-size: .9375rem; }   /* both fit on one line from 360 wide */

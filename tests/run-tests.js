@@ -257,7 +257,7 @@ async function testMyPath(browser, base) {
       await page.locator('.step .hd').nth(1).click();
       await page.evaluate(async () => {
         for (let i = 0; i < 40; i++) {
-          const b = [...document.querySelectorAll('.step.open .acts button')].pop();
+          const b = [...document.querySelectorAll('.step.open .in button')].find((x) => /^(Done|I've met them|I've checked these|It's set up)$/.test(x.textContent));
           if (b && i < 12) b.click();
           const hd = document.querySelectorAll('.step .hd')[i % 3];
           if (hd && hd.tagName === 'BUTTON' && i >= 12) hd.click();
@@ -361,6 +361,33 @@ async function testMyPath(browser, base) {
       expect(/Check that they're open first/.test(await page.locator('.pt-note').textContent()), 'a campus office needs the opening-hours reminder');
       await tap(page, 'Pick a time');
       expect(await page.locator('.pt').count() === 0, 'a second tap should close it');
+    });
+    // The peer counselor step: what to do first, the rest one tap away, and every official word kept.
+    for (const who of [ALEX_MOVES, ALEX_STAYS]) {
+      await on('2027-01-12', who, async (page) => {
+        const step = page.locator('.step.open');
+        const [about, toDo, full] = await step.evaluate((li) => [li.querySelector('.about p').textContent, li.querySelector('.in > p').textContent,
+          steps().items.find((i) => i.id === 'peer-counselor').text]);
+        expect(toDo === 'Schedule with your assigned peer counselor from the Career Services homepage.', toDo);
+        expect(`${about} ${toDo}` === full, `some official words are missing: ${about} ${toDo}`);
+        const menu = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top);
+        const boxes = await page.evaluate(() => document.querySelector('.tiles').getBoundingClientRect().bottom);
+        expect(boxes < menu, `the two boxes end at ${boxes}, under the menu at ${menu}`);
+        await tap(page, 'Pick a time');
+        const file = await page.locator('.pt-go').boundingBox();
+        expect(file.y > 0 && file.y + file.height < menu, `"Get the calendar file" ends at ${file.y + file.height}, the menu starts at ${menu}`);
+      }, { size: { width: 390, height: 660 } });
+    }
+    // People who aren't a campus office may be free on a Saturday.
+    await on('2027-01-12', ALEX_MOVES, async (page) => {
+      const said = await page.evaluate(() => {
+        const picker = planTime({ key: 'x', title: 'x' });
+        const day = picker.querySelector('input');
+        day.value = '2027-01-16';
+        day.dispatchEvent(new Event('change'));
+        return [picker.querySelector('.pt-said').textContent, picker.querySelector('.pt-note').textContent].join('|');
+      });
+      expect(said === '|This is a reminder for you. It doesn\'t book anything.', `a Saturday with a person: ${said}`);
     });
   });
   await test('Ask copies the question with the plan, without the student\'s name', () =>
@@ -1007,6 +1034,19 @@ async function main() {
       expect(/How could I still graduate in Fall 2027\?/.test(late) && !/Can I finish/.test(late), late);
       const full = await copied({ ...ALEX_STAYS, plannerSettings: { creditsPerSemester: 14, terms: { F: false, W: false, S: true } } });
       expect(/How can I fit in [A-Z]+ \d+/.test(full) && !/Can I finish|still graduate/.test(full), full);
+
+      const one = await newPage(browser, base, 'phone', ALEX_STAYS);
+      await checkPage(one, base + 'advisor.html');
+      const fits = await one.evaluate(async () => {
+        const [requirements, equivalencies] = await Promise.all([getJSON(DataFiles.byuhRequirements), getJSON(DataFiles.byuTransfer)]);
+        const planner = createPlanner(profile, requirements);
+        const plan = planner.buildPlan();
+        const unplaced = ['FIN 432', 'ECON 353', 'FIN 360'].map((code) => ({ code }));
+        return [1, 2, 3].map((n) => createAdvisorQuestions(profile, { requirements, equivalencies, planner: { ...planner, buildPlan: () => ({ ...plan, unplaced: unplaced.slice(0, n) }) } })
+          .questions().find((q) => q.id === 'no-room').title).join('|');
+      });
+      expect(fits === 'How can I fit in FIN 432?|How can I fit in FIN 432 and ECON 353?|How can I fit in FIN 432, ECON 353 and FIN 360?', fits);
+      await one.context().close();
 
       // Already at BYU: nothing about next semester at BYU–Hawaii
       const there = await copied({ ...ALEX_MOVES, transferTerm: 'W-2027' });

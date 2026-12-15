@@ -8,7 +8,7 @@
    Use: element.append(planTime({ key, title, text, office }));
      key     makes the event's id, so the same time isn't added twice
      title   the event's name; text: its notes
-     office  true: a campus office, so remind the student to check it's open
+     office  true: a campus office, so weekdays only, with a reminder to check it's open
    ========================================================= */
 
 function planTime({ key, title, text = '', office = false }) {
@@ -40,7 +40,7 @@ function planTime({ key, title, text = '', office = false }) {
     chooseDay(d);
   } }, make('small', {}, d.toLocaleDateString('en-US', { weekday: 'short' })), String(d.getDate())));
 
-  // Any other weekday, from today on
+  // Any other day from today on. Campus offices: weekdays only.
   const pad = (n) => String(n).padStart(2, '0');
   const now = today();
   const other = make('input', { type: 'date', 'aria-label': 'Another day', min: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` });
@@ -55,7 +55,7 @@ function planTime({ key, title, text = '', office = false }) {
     const [y, m, d] = other.value.split('-').map(Number);
     const chosen = other.value ? new Date(y, m - 1, d) : null;
     const problem = !chosen ? '' : chosen < today() ? 'That day has passed. Choose a later one.'
-      : isWeekend(chosen) ? `That's a ${chosen.toLocaleDateString('en-US', { weekday: 'long' })}. Choose a weekday.` : '';
+      : office && isWeekend(chosen) ? `That's a ${chosen.toLocaleDateString('en-US', { weekday: 'long' })}. Choose a weekday.` : '';
     chooseDay(problem ? null : chosen, problem);
   });
 
@@ -83,6 +83,7 @@ function planTime({ key, title, text = '', office = false }) {
     CalendarFile.download('reminder.ics', CalendarFile.build('Pick a time', [{ date, title, text, minutes: 30, remind: 'PT30M',
       uid: `${key}-${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${hour}@ai-advisor-pick-a-time` }]));
     status.textContent = `${dayName(date)} at ${hourName(hour)}. Open the file to add it to your calendar.`;
+    status.scrollIntoView({ block: 'nearest' });
   }
 
   return make('div', { class: 'pt' },

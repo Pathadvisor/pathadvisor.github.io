@@ -192,17 +192,23 @@ function linkBody(item) {
   const own = { 'setup-major': 'Choose my major', 'setup-classes': 'Add my classes', 'setup-path': 'Choose now', 'setup-transfer': 'Choose my semester',
     'setup-graduation': 'Add my date', 'setup-goal': 'Add my goal', 'setup-concentration': 'Choose now' }[item.key];
   const doneWord = { 'application-deadline': 'I\'ve applied', 'application-opens': 'I\'ve started', 'peer-counselor': 'I\'ve met them', handshake: 'It\'s set up' }[item.id] || 'Done';
+  const done = (look) => item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), look);
+  // With an official page to open and a time to pick, "Done" moves to the last line so the step stays short.
+  const doneLast = official && item.meet;
+  // A campus office: what to do first, word for word, and the rest one tap away.
+  const [, about, toDo] = (item.meet === 'office' && /^(.+\.) ([^.]+\.)$/.exec(item.text)) || [];
   const actions = [
     official && link('Open official page', item.url, 'b.p'),
     !official && item.href && link(own || 'Open my résumé', item.href, 'b.p'),
     item.meet && h(`button.b${official ? '' : '.p'}`, { type: 'button', 'aria-expanded': 'false', onclick: (e) => pickTime(e.currentTarget, item) }, 'Pick a time'),
-    item.checkable && button(doneWord, () => finish(item, () => AdvisorProfile.setDone(profile, item.key, true)), official || item.href || item.meet ? 'b' : 'b.p')
+    !doneLast && done(official || item.href || item.meet ? 'b' : 'b.p')
   ];
   return [
     item.dateLabel && h('p.date', {}, item.dateLabel),
-    h('p', {}, item.text),
+    h('p', {}, toDo || item.text),
+    about && h('details.about', {}, h('summary', {}, 'What they help with'), h('p', {}, about)),
     h('div.acts', {}, actions),
-    footLine(item, official ? link(siteName(item.url), item.url, 'src') : item.type === 'tip' ? 'Tip' : 'From your plan')
+    footLine(item, doneLast ? done('lk') : official ? link(siteName(item.url), item.url, 'src') : item.type === 'tip' ? 'Tip' : 'From your plan')
   ].filter(Boolean);
 }
 
@@ -213,7 +219,9 @@ function pickTime(opener, item) {
   opener.setAttribute('aria-expanded', String(!isOpen));
   if (isOpen) { acts.nextElementSibling.remove(); return; }
   acts.after(planTime({ key: item.key, title: item.title, office: item.meet === 'office', text: `${item.text}${item.url ? ` Source: ${item.url}` : ''}` }));
-  acts.nextElementSibling.querySelector('button').focus({ preventScroll: true });
+  const picker = acts.nextElementSibling;
+  picker.querySelector('button').focus({ preventScroll: true });
+  picker.querySelector('.pt-go').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });   // clear of the menu
 }
 
 // --- Next semester's classes
