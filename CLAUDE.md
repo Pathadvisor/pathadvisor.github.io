@@ -47,3 +47,14 @@ When a source is missing, it tells the student to confirm with their advisor.
 - Ask for Preston's approval before deleting files or installing new tools.
 - Keep things simple: avoid overcomplicating the setup or adding unnecessary features.
 - Whenever a working feature is finished, remind Preston to save progress to GitHub.
+- Roadmap and working style: `docs/plans/2026-12-14-roadmap.md` (decided 2026-12-14).
+  It is kept only on Preston's Mac because this repo is public. Never commit anything in `docs/plans/`.
+- Standing OK: move on to the next roadmap stage without waiting, unless it needs a design choice or money.
+  While a PR waits for Preston, start the next stage on its own branch built on the previous one.
+- Always ask Preston first (send a phone notification if he may be away):
+  - committing, opening a PR, merging, or deleting a branch;
+  - spending money or signing up for a new service;
+  - sending anything outside the project;
+  - deleting files;
+  - changing official data in `data/`;
+  - choosing between design mockups.
