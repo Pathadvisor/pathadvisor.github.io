@@ -202,3 +202,14 @@ async function copyForAI(text, box) {
   box.select();
   try { return document.execCommand('copy'); } catch { return false; }
 }
+
+// After copying, scroll just enough to show the next step above the menu, with
+// the "Copied" message still on screen. Nothing moves if it already fits.
+function showNext(button, status, next) {
+  button.focus({ preventScroll: true });
+  const menu = document.querySelector('.dock').getBoundingClientRect();
+  const bottom = menu.top > innerHeight / 2 ? menu.top : innerHeight;   // on laptops the menu is on the side
+  const hidden = next.getBoundingClientRect().bottom + 12 - bottom;
+  const room = status.getBoundingClientRect().top - 12;
+  if (hidden > 0) scrollBy({ top: Math.min(hidden, room), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}

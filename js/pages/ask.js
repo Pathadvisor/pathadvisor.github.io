@@ -81,17 +81,7 @@ async function copy() {
   const copied = await copyForAI(buildText(), $('preview'));
   $('copy-status').textContent = copied ? 'Copied. Now paste it into an AI chat.'
     : 'Couldn\'t copy automatically. The text to copy is selected: copy it with your keyboard or long-press.';
-  if (copied) showChats();
-}
-
-// The next step is the AI chats: scroll just enough to show them above the menu.
-function showChats() {
-  $('copy').focus({ preventScroll: true });
-  const menu = document.querySelector('.dock').getBoundingClientRect();
-  const bottom = menu.top > innerHeight / 2 ? menu.top : innerHeight;   // on laptops the menu is on the side
-  const hidden = document.querySelector('.ai-links').getBoundingClientRect().bottom + 12 - bottom;
-  const room = $('copy-status').getBoundingClientRect().top - 12;       // "Copied" stays on screen too
-  if (hidden > 0) scrollBy({ top: Math.min(hidden, room), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (copied) showNext($('copy'), $('copy-status'), document.querySelector('.ai-links'));
 }
 
 
