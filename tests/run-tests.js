@@ -262,7 +262,7 @@ async function testFirstVisit(browser, base) {
     expect(/Accounting and Business Management/.test(said), said);
     expect(await page.plan() === null && await page.marker() === null, 'something was saved');
     await Promise.all([page.waitForURL('**/index.html'), page.getByRole('link', { name: 'Go back' }).click()]);
-    expect(await page.locator('#welcome').isVisible(), 'the welcome should still be there');
+    await page.locator('#welcome').waitFor();   // the welcome is still there
   }));
 
   await test('anyone with a saved plan goes to My Path, and nothing in the plan changes', async () => {
