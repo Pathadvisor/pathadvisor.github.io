@@ -250,6 +250,9 @@ async function testFirstVisit(browser, base) {
       const list = (grade) => p.classesTaken.filter((c) => c.grade === grade).map((c) => c.code).join();
       expect(list('') === s.done.join() && list('In progress') === s.now.join(), `saved: ${JSON.stringify(p.classesTaken)}`);
       expect(await page.marker() === null, 'a finished first visit should leave no marker');
+      // The graduation estimate is the reward for finishing. Only a missing first semester at BYU holds it back.
+      const tile = await page.textContent('#tile-grad');
+      expect(s.who === 'transferring, not sure when' ? /Add your first semester at BYU/.test(tile) : /20\d\d/.test(tile), `graduation: ${tile}`);
       const steps = await page.locator('#deck .step h3').allTextContents();
       expect(/^Check Winter classes/.test(steps[0]), `first step: ${steps}`);
       expect(s.second ? steps.slice(1, 3).some((t) => t.includes(s.second)) : !steps.some((t) => /concentration|semester at BYU|Add the classes|graduation|career goal|major/i.test(t)), `steps: ${steps}`);
@@ -705,8 +708,33 @@ async function testMyPath(browser, base) {
     }, { noByuTotal: true });
     await on('2027-04-06', { ...ALEX, path: 'stay', classesTaken: [], graduation: {} }, async (page) => {
       await page.click('#tile-grad');
-      expect((await page.textContent('#sheet')).includes('Add your classes and your graduation date'), 'missing answers should be asked for');
+      expect((await page.textContent('#sheet')).includes('Add your classes to see an estimate'), 'missing answers should be asked for');
     });
+  });
+  await test('without a goal date: the same estimate, what it assumes, and no comparison', async () => {
+    const path = (who) => ({ ...who, graduation: { month: '', year: '' } });
+    for (const [who, tile, says] of [
+      [ALEX_STAYS, 'est. graduation', 'Add your graduation goal to compare.'],
+      [{ ...ALEX_STAYS, path: 'unsure' }, 'est. if you stay', 'This assumes you stay at BYU–Hawaii. Add your graduation goal to compare.'],
+      [ALEX_MOVES, 'est. graduation', 'This assumes every credit transfers. Add your graduation goal to compare.']]) {
+      let when;
+      await on('2027-04-06', who, async (page) => { when = await page.textContent('#when'); }, { size: 'laptop' });
+      await on('2027-04-06', path(who), async (page) => {
+        expect(await page.textContent('#when') === when, `${who.path}: ${await page.textContent('#when')}, expected ${when}`);
+        expect((await page.textContent('#sub')).trim() === says, `${who.path}: ${await page.textContent('#sub')}`);
+        expect(await page.getAttribute('#sub a', 'href') === 'profile.html', 'the goal link should open the Goals Profile');
+        expect(!/\$|sooner|later|costs|null|NaN/.test(await page.textContent('#grad')), `${who.path}: ${await page.textContent('#grad')}`);
+        await page.getByRole('button', { name: 'One credit fewer' }).click();
+        expect(/20\d\d$/.test(await page.textContent('#when')), 'the slider stopped working');
+      }, { size: 'laptop' });
+      await on('2027-04-06', path(who), async (page) => {
+        expect((await page.textContent('#tile-grad')) === `${when.replace('December', 'Dec.')}${tile}`, `${who.path}: ${await page.textContent('#tile-grad')}`);
+        expect(await page.locator('#tile-grad .mini').isVisible(), 'the progress bar is missing');
+      });
+    }
+    await on('2027-04-06', path(ALEX_MOVES), async (page) => {
+      expect(!/undefined|20\d\d/.test(await page.textContent('#tile-grad')), `made something up: ${await page.textContent('#tile-grad')}`);
+    }, { noByuTotal: true });
   });
   await test('in-between moments: new visitor, damaged plan, all done, already at BYU', async () => {
     await on('2027-04-06', null, async (page) => {

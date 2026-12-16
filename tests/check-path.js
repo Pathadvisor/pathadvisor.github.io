@@ -284,7 +284,15 @@ const ALEX_UNSURE = { ...ALEX, path: 'unsure' };
   // Once Spring starts, its classes only count after the student adds them, and the page says so.
   check(est(ALEX_STAYS, 14).notAdded === null && est(ALEX_STAYS, 14, '2027-05-04').notAdded === 'Spring 2027', 'a semester with no classes added should be pointed out');
   // Anything missing is asked for, not guessed.
-  check(est({ ...ALEX_STAYS, graduation: {}, classesTaken: [] }, 14).missing.join() === 'classes,graduation', 'missing answers should be asked for');
+  check(est({ ...ALEX_STAYS, graduation: {}, classesTaken: [] }, 14).missing.join() === 'classes', 'missing classes should be asked for');
+  check(est({ ...ALEX_MOVES, graduation: {}, transferTerm: '' }, 14).missing.join() === 'transfer', 'a missing first semester at BYU should be asked for');
+  // No goal date: the same estimate, with nothing to compare and no goal made up.
+  for (const who of [ALEX_MOVES, ALEX_STAYS, ALEX_UNSURE]) for (const n of [12, 14, 18]) {
+    const { difference, cost, ...same } = est(who, n);
+    const without = est({ ...who, graduation: { month: '', year: '' } }, n);
+    check(without.difference === null && without.cost === null, `${who.path}: compared with a goal that isn't there`);
+    check(typeof difference === 'number' && JSON.stringify({ ...without, difference: 0, cost: 0 }) === JSON.stringify({ ...est(who, n), difference: 0, cost: 0 }) && same.finish, `${who.path}, ${n} credits: the estimate changed without a goal date`);
+  }
   check(est({ version: 2 }, 14).missing.includes('major'), 'a missing major should be asked for');
   check(open('2027-04-06', ALEX_MOVES, { byu: null }).path.graduationEstimate(14).unknown, 'without an official BYU total there should be no estimate');
 }

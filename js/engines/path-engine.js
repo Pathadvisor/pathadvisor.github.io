@@ -388,7 +388,6 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const missing = [];
     if (!planner) missing.push('major');
     if (AdvisorProfile.needsClasses(profile)) missing.push('classes');
-    if (!profile.graduation.month || !profile.graduation.year) missing.push('graduation');
     if (transferring && !profile.transferTerm) missing.push('transfer');
     if (missing.length) return { missing };
     const total = transferring ? totals.byu && totals.byu.totalCredits : totals.byuh;
@@ -436,16 +435,16 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const heldByPlan = Boolean(last && planner.termIndex(last) > planner.termIndex(finish));
     if (heldByPlan) finish = { term: last.term, year: last.year };
 
-    // Compared with the student's goal, in semesters they'd attend.
+    // Compared with the student's goal, in semesters they'd attend. No goal date, nothing to compare.
     const goal = planner.graduationTerm();
-    const later = planner.termIndex(finish) > planner.termIndex(goal);
-    const [from, to] = later ? [goal, finish] : [finish, goal];
+    const later = goal && planner.termIndex(finish) > planner.termIndex(goal);
+    const [from, to] = later ? [goal, finish] : [finish, goal || finish];
     const between = [];
     for (let x = planner.nextTerm(from); planner.termIndex(x) <= planner.termIndex(to); x = planner.nextTerm(x)) {
       const here = !transferring || planner.beforeTransfer(x);
       if (here ? profile.plannerSettings.terms[x.term] : x.term !== 'S') between.push({ ...x, byu: !here });
     }
-    const cost = costs ? between.map((x) => (x.byu ? costs.byuSemester(credits) : costs.byuhSemester(x.term, credits)).total)
+    const cost = costs && goal ? between.map((x) => (x.byu ? costs.byuSemester(credits) : costs.byuhSemester(x.term, credits)).total)
       .reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : null;
 
     return {
@@ -457,7 +456,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       next: segments.find((x) => x.kind === 'next') || null,
       toGo: segments.filter((x) => x.kind === 'later').reduce((n, x) => n + x.credits, 0),
       finish: { ...finish, label: `${END[finish.term][0]} ${finish.year}` },
-      difference: later ? between.length : -between.length,      // semesters after (+) or before (-) the goal
+      difference: !goal ? null : later ? between.length : -between.length,   // semesters after (+) or before (-) the goal
       cost                                                       // of those semesters, [low, high]
     };
   }

@@ -521,7 +521,7 @@ function drawDates() {
    7. The graduation estimate
    --------------------------------------------------------- */
 
-const MISSING = { major: ['your major', 'start.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'profile.html'],
+const MISSING = { major: ['your major', 'start.html'], classes: ['your classes', 'import.html'],
   transfer: ['your first semester at BYU', 'profile.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
 const LIVING = { onCampus: 'on-campus', offCampus: 'off-campus', family: 'living-with-family' };
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -532,13 +532,14 @@ function drawGraduation() {
   const tile = $('tile-grad');
   if (!ready) {
     const what = e.unknown ? null : MISSING[e.missing[0]];
-    const goal = e.unknown && `${MONTH[profile.graduation.month - 1]} ${profile.graduation.year}`;
-    tile.replaceChildren(h('b', {}, goal ? goal.replace(/^(\w{3})\w{2,}/, (m, a) => (m.length > 5 ? `${a}.` : m)) : 'Graduation'), h('span', {}, goal ? 'your goal' : `Add ${what[0]} to see it`));
+    const { month, year } = profile.graduation;
+    const goal = e.unknown && month && year ? `${MONTH[month - 1]} ${year}` : '';
+    tile.replaceChildren(h('b', {}, goal ? goal.replace(/^(\w{3})\w{2,}/, (m, a) => (m.length > 5 ? `${a}.` : m)) : 'Graduation'), h('span', {}, goal ? 'your goal' : what ? `Add ${what[0]} to see it` : 'No estimate yet'));
     $('h-grad').replaceChildren(h('section.grad', { id: 'grad' }, h('h2', {}, goal ? 'Your graduation goal' : 'When you\'d graduate'),
       goal && h('p.when', {}, goal),
-      h('p.sub', {}, goal ? `${AdvisorProfile.creditsCompleted(profile)} credits finished so far. This app doesn't have BYU's official credit total yet, so it won't guess if you're on track. Ask BYU Marriott advisement to check.`
+      h('p.sub', {}, e.unknown ? `${AdvisorProfile.creditsCompleted(profile)} credits finished so far. This app doesn't have BYU's official credit total yet, so it won't guess if you're on track. Ask BYU Marriott advisement to check.`
         : `Add ${and(e.missing.map((m) => MISSING[m][0]))} to see an estimate.`),
-      h('div.acts', {}, goal ? link('See my plan', 'planner.html') : link(`Add ${what[0]}`, what[1], 'b'))));
+      h('div.acts', {}, e.unknown ? link('See my plan', 'planner.html') : link(`Add ${what[0]}`, what[1], 'b'))));
     return;
   }
   if (!$('rule')) {
@@ -570,17 +571,22 @@ function drawEstimate(e) {
     if (changed && !calm.matches) when.firstChild.animate([{ transform: 'translateY(12px)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: EASE });
   }
 
-  // Against the student's goal
+  // Against the student's goal, if there is one
+  const notAdded = e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'profile.html', 'src')] : [];
   const n = Math.abs(e.difference);
   const many = n === 1 ? 'One semester' : `${word(n)} semesters`;
   const hundred = (x) => `$${(Math.round(x / 100) * 100).toLocaleString('en-US')}`;
   const [low, high] = (e.cost || [0, 0]).map(hundred);
   const cost = low === high ? low : `${low} to ${high}`;
   const if_ = e.transferring && !path.whereAmI().atByu ? ', if every credit transfers' : profile.path === 'unsure' || !profile.path ? ', if you stay at BYU–Hawaii' : '';
-  $('sub').className = e.difference > 0 ? 'sub late' : 'sub ok';
-  $('sub').replaceChildren(h('b', {}, n ? `${many} ${e.difference > 0 ? 'later' : 'sooner'} than your goal` : 'Right on your goal'),
+  const noGoal = e.difference === null;
+  $('sub').className = noGoal ? 'sub' : e.difference > 0 ? 'sub late' : 'sub ok';
+  if (noGoal) {
+    $('sub').replaceChildren(if_ ? `${if_.replace(', if', 'This assumes')}. ` : '', link('Add your graduation goal', 'profile.html', 'src'), ' to compare.',
+      ...notAdded);
+  } else $('sub').replaceChildren(h('b', {}, n ? `${many} ${e.difference > 0 ? 'later' : 'sooner'} than your goal` : 'Right on your goal'),
     `${if_}.${n && e.cost ? ` ${e.difference > 0 ? 'Adds' : 'Saves'} about ${cost}.` : ''}`,
-    ...(e.notAdded ? [` ${e.notAdded} isn't counted yet. `, link('Add those classes', 'profile.html', 'src')] : []));
+    ...notAdded);
 
   // One line for each credit, grouped by semester
   const groups = e.segments.map((s) => ({ kind: s.kind, n: Math.round(s.credits) })).filter((s) => s.n > 0);
@@ -604,14 +610,15 @@ function drawEstimate(e) {
   const costs = profile.costSettings;
   const source = e.transferring ? (data.marriott.graduation || {}).source : data.requirements.university.source;
   $('grad-fine').replaceChildren(...['An estimate from ', source ? link(`${e.total} total credits`, source, 'src') : `${e.total} total credits`,
-    ` and ${DataFiles.year.replace('-', '–')} costs (${costs.tuitionRate === 'nonMember' ? 'non-member' : 'member'} tuition, ${LIVING[costs.living] || 'on-campus'}). `,
+    noGoal ? '. ' : ` and ${DataFiles.year.replace('-', '–')} costs (${costs.tuitionRate === 'nonMember' ? 'non-member' : 'member'} tuition, ${LIVING[costs.living] || 'on-campus'}). `,
     ...(e.limited ? [`Spring counts ${data.requirements.creditLimits.perTerm.S} credits at most, `, link('BYU–Hawaii\'s limit', data.requirements.creditLimits.source, 'src'), ' without your program dean\'s approval. '] : []),
     e.heldByPlan ? 'Your class order sets this date, so more credits may not move it. ' : 'Your major\'s class order can change it. ',
     'Moving this doesn\'t change your plan.']);
 
   // The small box on phones
-  const [b, , mini] = $('tile-grad').children;
+  const [b, assumes, mini] = $('tile-grad').children;
   b.textContent = label.replace('December', 'Dec.');
+  assumes.textContent = noGoal && !e.transferring && if_ ? 'est. if you stay' : 'est. graduation';
   const have = sum('waiting') + sum('now') + sum('next');
   [sum('done'), have, e.toGo].forEach((q, i) => { mini.children[i].style.flex = `${q} 0 0`; });
 }
