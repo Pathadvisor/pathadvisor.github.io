@@ -506,6 +506,20 @@ async function testFirstVisit(browser, base) {
     await page.waitForTimeout(500);
     expect(/Question 2 /.test(await page.ask()) && !(await page.plan()).path, 'the second tap answered the next question');
   }, { motion: true }));
+  await test('if the class data can\'t load, it says so, with a readable way to try again', async () => {
+    const page = await newPage(browser, base, small, null, { motion: false });
+    try {
+      await page.route('**/byuh-requirements.json*', (r) => r.abort());
+      await page.goto(START);
+      const again = page.getByRole('button', { name: 'Try again' });
+      await again.waitFor();
+      const look = await again.evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+      expect(look[0] !== look[1], `"Try again" can't be read: ${look}`);
+      await page.unroute('**/byuh-requirements.json*');
+      await again.click();
+      await atQuestion(page, 1);
+    } finally { await page.context().close(); }
+  });
   await test('if the browser blocks saving, it says so and stays on the question', () => visit(null, async (page) => {
     await checkPage(page, START);
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
