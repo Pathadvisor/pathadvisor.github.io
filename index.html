@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=7c4e1e75">
+  <link rel="stylesheet" href="css/styles.css?v=4fd49eb6">
   <script>
     // The Goals Profile used to be at this address. Old links to a part of it still work.
     if (/^#(goals-heading|classes-heading|backup|backup-heading)$/.test(location.hash)) location.replace('profile.html' + location.search + location.hash);
@@ -28,15 +28,23 @@
       <h1>Know what to do next, from here to graduation</h1>
       <p>A free planner for <span data-school="from">BYU–Hawaii</span> students majoring in Accounting or Business Management, whether you're transferring to <span data-school="to">BYU Provo</span> or staying to graduate.</p>
       <ol>
-        <li><strong>Fill in your goals</strong> and the classes you've taken.</li>
+        <li><strong>Answer a few questions</strong> about your major and classes.</li>
         <li><strong>See your next steps</strong> each week, right here.</li>
         <li><strong>Plan every semester</strong> you have left.</li>
       </ol>
-      <div class="acts"><a class="b p" href="profile.html#goals-heading">Fill in my goals</a></div>
+      <div class="acts"><a class="b p" href="start.html">Find my next step</a></div>
       <div id="sample-try">
         <button type="button" class="lk" id="sample-load">Try with a sample student</button>
       </div>
       <p class="fine">Already made a plan on another device? <a href="profile.html#backup">Bring it here</a>.</p>
+    </section>
+
+    <!-- Left partway through the first questions (first-visit.js) -->
+    <section class="welcome-mp" id="halfway" hidden>
+      <h1>Pick up where you left off</h1>
+      <p><span id="halfway-next"></span>Your answers so far are saved.</p>
+      <div class="acts"><a class="b p" href="start.html">Keep going</a></div>
+      <button type="button" class="lk" id="halfway-skip">Skip to My Path</button>
     </section>
 
     <!-- Something went wrong: the saved plan or the data couldn't be read -->
@@ -127,20 +135,21 @@
     </div>
   </dialog>
 
-  <script src="js/shared/profile-store.js?v=7c4e1e75"></script>
-  <script src="js/shared/nav.js?v=7c4e1e75"></script>
-  <script src="js/shared/data-paths.js?v=7c4e1e75"></script>
-  <script src="js/shared/testing.js?v=7c4e1e75"></script>
-  <script src="js/engines/planner-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/transfer-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/career-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/radar-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/cost-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/ask-engine.js?v=7c4e1e75"></script>
-  <script src="js/engines/path-engine.js?v=7c4e1e75"></script>
-  <script src="js/shared/resume-kinds.js?v=7c4e1e75"></script>
-  <script src="js/shared/calendar.js?v=7c4e1e75"></script>
-  <script src="js/shared/plan-time.js?v=7c4e1e75"></script>
-  <script src="js/pages/my-path.js?v=7c4e1e75"></script>
+  <script src="js/shared/profile-store.js?v=4fd49eb6"></script>
+  <script src="js/shared/first-visit.js?v=4fd49eb6"></script>
+  <script src="js/shared/nav.js?v=4fd49eb6"></script>
+  <script src="js/shared/data-paths.js?v=4fd49eb6"></script>
+  <script src="js/shared/testing.js?v=4fd49eb6"></script>
+  <script src="js/engines/planner-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/transfer-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/career-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/radar-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/cost-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/ask-engine.js?v=4fd49eb6"></script>
+  <script src="js/engines/path-engine.js?v=4fd49eb6"></script>
+  <script src="js/shared/resume-kinds.js?v=4fd49eb6"></script>
+  <script src="js/shared/calendar.js?v=4fd49eb6"></script>
+  <script src="js/shared/plan-time.js?v=4fd49eb6"></script>
+  <script src="js/pages/my-path.js?v=4fd49eb6"></script>
 </body>
 </html>

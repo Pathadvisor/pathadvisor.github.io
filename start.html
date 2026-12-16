@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Find my next step · AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="AI Advisor">
+  <meta name="theme-color" content="#24111C">
+  <link rel="stylesheet" href="css/styles.css?v=4fd49eb6">
+</head>
+<!-- The first visit: a few questions answered by tapping. No menu here, so there's one thing to do. -->
+<body class="mp setup">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+    <header class="top">
+      <p><span id="count" role="status"></span><a href="index.html">Finish later</a></p>
+      <h1>Let's find your next step</h1>
+    </header>
+    <div id="stack"></div>
+    <section class="card" id="problem" hidden>
+      <h2>Couldn't load the questions</h2>
+      <p>Check your connection and try again. Any answers so far are saved.</p>
+      <button type="button" class="btn btn-primary" onclick="location.reload()">Try again</button>
+    </section>
+  </main>
+
+  <!-- On the class questions: the running count and the way on, always in view -->
+  <div class="tray" id="tray" hidden>
+    <p role="status"><b id="tray-credits"></b><span id="tray-classes"></span></p>
+    <button type="button" class="btn btn-primary" id="tray-go"></button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Your information stays in this browser on this device. Nothing is sent anywhere.</p>
+      <p>Not affiliated with BYU or BYU–Hawaii.</p>
+    </div>
+  </footer>
+
+  <script src="js/shared/profile-store.js?v=4fd49eb6"></script>
+  <script src="js/shared/first-visit.js?v=4fd49eb6"></script>
+  <script src="js/shared/data-paths.js?v=4fd49eb6"></script>
+  <script src="js/shared/testing.js?v=4fd49eb6"></script>
+  <script src="js/engines/start-engine.js?v=4fd49eb6"></script>
+  <script src="js/pages/start.js?v=4fd49eb6"></script>
+</body>
+</html>

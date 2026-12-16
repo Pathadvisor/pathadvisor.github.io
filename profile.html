@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="AI Advisor">
   <meta name="theme-color" content="#24111C">
-  <link rel="stylesheet" href="css/styles.css?v=7c4e1e75">
+  <link rel="stylesheet" href="css/styles.css?v=4fd49eb6">
 </head>
 <body class="plan">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -107,7 +107,9 @@
             </fieldset>
           </form>
           <!-- Shown once, when the major is first chosen (app.js) -->
-          <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or <a id="goals-saved-link" href="index.html">see your next steps on My Path</a>.</p></div>
+          <div role="status"><p class="goals-saved" id="goals-saved" hidden><strong>Your goals are saved.</strong> Next, add the classes you've taken below, or see your path now.</p></div>
+          <!-- The way on, once there's a major (app.js) -->
+          <div class="see-path"><a class="btn btn-primary btn-link" href="index.html" id="see-path" hidden>See my path</a><p class="hint">Choose your major to see your path.</p></div>
         </section>
       </div>
       <div class="col">
@@ -173,6 +175,7 @@
               <button type="button" class="btn btn-secondary" id="class-cancel" hidden>Cancel</button>
             </div>
           </form>
+          <div class="see-path"><a class="btn btn-secondary btn-link" href="index.html" hidden>See my path</a><p class="hint">Choose your major to see your path.</p></div>
         </section>
 
         <!-- Save the plan to a file, or bring one in from another device -->
@@ -241,13 +244,14 @@
     </div>
   </dialog>
 
-  <script src="js/shared/motion.js?v=7c4e1e75"></script>
-  <script src="js/shared/profile-store.js?v=7c4e1e75"></script>
-  <script src="js/shared/nav.js?v=7c4e1e75"></script>
-  <script src="js/shared/data-paths.js?v=7c4e1e75"></script>
-  <script src="js/shared/testing.js?v=7c4e1e75"></script>
-  <script src="js/shared/next-step.js?v=7c4e1e75"></script>
-  <script src="js/engines/backup-engine.js?v=7c4e1e75"></script>
-  <script src="js/pages/app.js?v=7c4e1e75"></script>
+  <script src="js/shared/motion.js?v=4fd49eb6"></script>
+  <script src="js/shared/profile-store.js?v=4fd49eb6"></script>
+  <script src="js/shared/first-visit.js?v=4fd49eb6"></script>
+  <script src="js/shared/nav.js?v=4fd49eb6"></script>
+  <script src="js/shared/data-paths.js?v=4fd49eb6"></script>
+  <script src="js/shared/testing.js?v=4fd49eb6"></script>
+  <script src="js/shared/next-step.js?v=4fd49eb6"></script>
+  <script src="js/engines/backup-engine.js?v=4fd49eb6"></script>
+  <script src="js/pages/app.js?v=4fd49eb6"></script>
 </body>
 </html>

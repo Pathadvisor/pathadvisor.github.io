@@ -100,12 +100,12 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
   function setupItems() {
     const item = (key, title, text, href) => ({ key: `setup-${key}`, type: 'app', title, text, href, checkable: false, action: 'link' });
     // Nothing else works without a major, so ask for that alone.
-    if (!planner) return [item('major', 'Choose your major', 'Every plan in the app starts from it.', 'profile.html')];
+    if (!planner) return [item('major', 'Choose your major', 'Every plan in the app starts from it.', 'start.html')];
     const list = [];
     if (profile.major === 'Business Management' && !profile.concentration) {
       list.push(item('concentration', 'Choose your concentration', 'It decides which classes you need.', 'profile.html'));
     }
-    if (!profile.classesTaken.length) {
+    if (AdvisorProfile.needsClasses(profile)) {
       list.push(item('classes', 'Add the classes you\'ve taken', 'Import them so your plan skips what you\'ve finished.', 'import.html'));
     }
     if (!profile.path) {
@@ -222,8 +222,12 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const setup = setupItems();
     if (!planner) return setup;
     const dated = dateItems(today);
-    return [...dated.filter((i) => i.urgent), ...setup, ...semesterItems(today), ...dated.filter((i) => !i.urgent),
-      ...anytimeItems(today), ...weeklyItems(today)]
+    // The answers the class plan depends on, then everything else. A graduation date and a
+    // career goal can wait until the end. thisWeek() puts one real step before all of them.
+    const steps = [...dated.filter((i) => i.urgent), ...semesterItems(today), ...dated.filter((i) => !i.urgent),
+      ...anytimeItems(today), ...weeklyItems(today)];
+    const canWait = (i) => ['setup-graduation', 'setup-goal'].includes(i.key);
+    return [...setup.filter((i) => !canWait(i)), ...steps, ...setup.filter(canWait)]
       .map((i) => ({ ...i, done: Boolean(profile.radarDone[i.key]) && !(i.action === 'grades' && i.classes.length) }));
   }
 
@@ -253,9 +257,14 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const all = allItems(today);
     const thisWeekOnly = (day) => typeof day === 'string' && day >= monday;   // older check-offs are just "true"
     const doneNow = all.filter((i) => i.done && thisWeekOnly(profile.radarDone[i.key]));
-    const open = all.filter((i) => !i.done && !awayOn(i));
+    const waiting = all.filter((i) => !i.done && !awayOn(i));
+    const first = waiting.filter((i) => !/^setup-/.test(i.key)).slice(0, 1);
+    const open = [...first, ...waiting.filter((i) => !first.includes(i))];
     const room = Math.max(0, WEEK_SIZE - doneNow.length);
-    const picked = open.filter((i, n) => n < room || i.urgent);
+    // A missing concentration or first semester at BYU always gets a spot, however many steps are done.
+    const held = open.filter((i) => ['setup-concentration', 'setup-transfer'].includes(i.key)).slice(0, room > 1 ? room - 1 : room);
+    const others = open.filter((i) => !held.includes(i)).slice(0, room - held.length);
+    const picked = open.filter((i) => held.includes(i) || others.includes(i) || i.urgent);
     return {
       weekOf: monday,
       items: [...picked, ...doneNow],
@@ -378,8 +387,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
   function graduationEstimate(credits = BYUH_LOAD()) {
     const missing = [];
     if (!planner) missing.push('major');
-    if (!profile.classesTaken.length) missing.push('classes');
-    if (!profile.graduation.month || !profile.graduation.year) missing.push('graduation');
+    if (AdvisorProfile.needsClasses(profile)) missing.push('classes');
     if (transferring && !profile.transferTerm) missing.push('transfer');
     if (missing.length) return { missing };
     const total = transferring ? totals.byu && totals.byu.totalCredits : totals.byuh;
@@ -427,16 +435,16 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
     const heldByPlan = Boolean(last && planner.termIndex(last) > planner.termIndex(finish));
     if (heldByPlan) finish = { term: last.term, year: last.year };
 
-    // Compared with the student's goal, in semesters they'd attend.
+    // Compared with the student's goal, in semesters they'd attend. No goal date, nothing to compare.
     const goal = planner.graduationTerm();
-    const later = planner.termIndex(finish) > planner.termIndex(goal);
-    const [from, to] = later ? [goal, finish] : [finish, goal];
+    const later = goal && planner.termIndex(finish) > planner.termIndex(goal);
+    const [from, to] = later ? [goal, finish] : [finish, goal || finish];
     const between = [];
     for (let x = planner.nextTerm(from); planner.termIndex(x) <= planner.termIndex(to); x = planner.nextTerm(x)) {
       const here = !transferring || planner.beforeTransfer(x);
       if (here ? profile.plannerSettings.terms[x.term] : x.term !== 'S') between.push({ ...x, byu: !here });
     }
-    const cost = costs ? between.map((x) => (x.byu ? costs.byuSemester(credits) : costs.byuhSemester(x.term, credits)).total)
+    const cost = costs && goal ? between.map((x) => (x.byu ? costs.byuSemester(credits) : costs.byuhSemester(x.term, credits)).total)
       .reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : null;
 
     return {
@@ -448,7 +456,7 @@ function createMyPath(profile, { radarData, planner, timeline, radar, transfer =
       next: segments.find((x) => x.kind === 'next') || null,
       toGo: segments.filter((x) => x.kind === 'later').reduce((n, x) => n + x.credits, 0),
       finish: { ...finish, label: `${END[finish.term][0]} ${finish.year}` },
-      difference: later ? between.length : -between.length,      // semesters after (+) or before (-) the goal
+      difference: !goal ? null : later ? between.length : -between.length,   // semesters after (+) or before (-) the goal
       cost                                                       // of those semesters, [low, high]
     };
   }
