@@ -17,7 +17,7 @@ The pages stay in the main folder, so their web addresses never change
 
 | Folder | What's in it |
 | --- | --- |
-| main folder | The 13 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
+| main folder | The 14 pages (`index.html` = My Path, the home page; `start.html` = the first-visit questions; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links), `manifest.webmanifest` (phone app details), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md |
 | `js/pages/` | One script per page, with the same name (`planner.html` → `js/pages/planner.js`). My Path is `index.html` + `js/pages/my-path.js`, and the Goals Profile is `profile.html` + `js/pages/app.js`. |
 | `js/engines/` | The rule logic, with no page drawing: `*-engine.js` |
 | `js/shared/` | Code every page loads: profile, menu, motion, friend testing |
@@ -46,6 +46,8 @@ The scripts:
 | `js/shared/calendar.js` | Makes calendar files (.ics), for the Recruiting Radar and "Pick a time". |
 | `js/shared/plan-time.js` | "Pick a time", on My Path and Ready for My Advisor. Which My Path steps offer it is the `MEET` list in `path-engine.js`. |
 | `js/engines/path-engine.js` | My Path: this week's short list, the one warning that matters, the next dates and a graduation estimate. |
+| `js/engines/start-engine.js` | The first visit (`start.html`): which majors and classes to offer, all from the official requirements, and the safe way to add or take back a class. |
+| `js/shared/first-visit.js` | Which of the first questions are answered, for someone partway through. Kept in this browser only, never in the plan or a backup file. |
 | `js/engines/cost-engine.js` | Tuition, living costs and lost income for each semester. |
 | `js/engines/backup-engine.js` | Turns the saved profile into a file and back, for "Back up my plan" on the Goals Profile. |
 | `js/engines/import-engine.js` | Reads pasted text from a degree audit, transcript or Canvas course list and lists the classes it finds (used by `import.html` + `js/pages/import.js`). |
@@ -117,6 +119,11 @@ date it was retrieved. See `data/README.md`.
 - **File versions:** browsers keep files for about 10 minutes, so every page asks for `styles.css?v=…`
   and `….js?v=…`. **After changing anything in `css/` or `js/`, run `node tests/set-version.js`.**
   The tests fail if you forget.
+- **The first visit** (`start.html`, `js/pages/start.js`) asks up to five questions, then opens My Path.
+  Only someone with no major and no classes sees it. The marker in `first-visit.js` is set with the first
+  answer and cleared when they finish, skip, restore a backup or tap "See my path" on the Goals Profile.
+  It may only change classes it added itself that still have no grade. July and August skip "classes now".
+  "No finished classes" is saved as `noClassesAsOf` (a semester, such as "Fall 2026") and asked again the next semester.
 - **The link at the end of each page** (`js/shared/next-step.js`) always goes back to My Path, or to the
   Goals Profile when there's no major yet.
 - **Friend testing** (`js/shared/testing.js`, loaded on every page): the feedback line in

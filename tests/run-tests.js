@@ -143,6 +143,390 @@ const ALEX = {
 const ALEX_MOVES = { ...ALEX, path: 'transfer', transferSchool: 'BYU Provo', transferTerm: 'F-2027' };
 const ALEX_STAYS = { ...ALEX, path: 'stay' };
 
+// For tests that measure what fits on a phone.
+async function useStandInFont(page) {
+  // Tests run without the real font (see newPage), and each computer's stand-in has its own
+  // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
+  await page.addStyleTag({ content: `
+    @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
+    @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
+  const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
+  expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
+}
+
+/* ---------- The first visit (start.html) ---------- */
+async function testFirstVisit(browser, base) {
+  const createStart = require('../js/engines/start-engine.js');
+  const requirements = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuhRequirements), 'utf8'));
+  const start = createStart(requirements);
+  const START = base + 'start.html';
+  const DAY = '2026-12-15T10:00:00';
+  const small = { width: 390, height: 660 };
+
+  async function visit(profile, run, { size = small, day = DAY, motion = false } = {}) {
+    const page = await newPage(browser, base, size, profile, { motion });
+    page.setDefaultTimeout(8000);
+    page.taps = 0;
+    page.tap = async (target) => { page.taps++; await target.click(); };
+    page.pick = (label) => page.tap(page.getByRole('button', { name: label, exact: true }));
+    page.check1 = (code) => page.tap(page.locator('.pick-row').filter({ hasText: code }));
+    page.ask = () => page.textContent('#count');
+    page.plan = () => page.evaluate(() => JSON.parse(localStorage.getItem('advisorProfile')));
+    page.marker = () => page.evaluate(() => localStorage.getItem('advisorFirstVisit'));
+    try {
+      await page.clock.setFixedTime(new Date(day));
+      await run(page);
+      expect(page.errors.length === 0, `console errors:\n${page.errors.join('\n')}`);
+    } finally { await page.context().close(); }
+  }
+  const atQuestion = (page, n) => page.waitForFunction((x) => document.getElementById('count').textContent.startsWith(`Question ${x} `), n);
+
+  await test('the class lists come from the official data, with nothing missing or listed twice', () => {
+    for (const m of start.majors()) {
+      const groups = start.groups(m);
+      const codes = groups.flatMap((g) => g.codes);
+      for (const code of ['STDEV 101', 'ENGL 101', 'MATH 107', 'MATH 110', 'MATH 121', 'REL 121', 'REL 122', 'REL 275', 'ENGL 315']) expect(codes.includes(code), `${m.label}: ${code} is missing`);
+      expect(new Set(codes).size === codes.length, `${m.label}: a class is listed twice: ${codes}`);
+      expect(codes.every((c) => requirements.courses[c] && requirements.courses[c].title), `${m.label}: a class has no official title`);
+      const program = requirements.majors[m.major];
+      const own = [...program.groups, ...(m.concentration ? program.concentrations[m.concentration].groups : [])];
+      own.flatMap((g) => [...(g.courses || []), ...(g.chooseOne || [])]).filter((c) => requirements.courses[c.course]).forEach((c) => expect(codes.includes(c.course), `${m.label}: required ${c.course} is missing`));
+    }
+    expect(start.groups(start.majors()[0]).some((g) => g.codes.includes('CS 311')), 'Accounting needs CS 311, a prerequisite');
+  });
+
+  await test('only classes these questions added, still without a grade, can be taken back', () => {
+    const p = { major: 'Accounting', classesTaken: [{ id: 'x1', code: 'acct 200', name: 'Mine', credits: 3, grade: 'B+', semester: 'Fall 2025' }, { id: 'x2', code: 'ART 105', name: 'Art', credits: 3, grade: '', semester: '' }] };
+    const before = JSON.stringify(p.classesTaken);
+    for (const when of ['done', 'now', '']) for (const code of ['ACCT 200', 'ART 105']) expect(start.choose(p, code, when) === false, `${code} could be changed`);
+    expect(JSON.stringify(p.classesTaken) === before, 'a class added elsewhere changed');
+    expect(start.others(p).join() === 'ART 105', 'a class outside the lists should still show');
+    start.choose(p, 'REL 200', 'done');
+    start.choose(p, 'REL 200', 'now', 'Fall 2026');
+    expect(p.classesTaken.length === 3 && p.classesTaken[2].grade === 'In progress' && p.classesTaken[2].semester === 'Fall 2026', 'finished could not become in progress');
+    start.choose(p, 'REL 200', '');
+    expect(JSON.stringify(p.classesTaken) === before, 'taking it back left something behind');
+    start.choose(p, 'REL 200', 'done');
+    p.classesTaken[2].grade = 'A';   // added later on the Goals Profile
+    expect(start.choose(p, 'REL 200', '') === false && p.classesTaken[2].grade === 'A', 'a grade was erased');
+    p.classesTaken[2] = { ...p.classesTaken[2], grade: '', semester: 'Fall 2025' };
+    expect(start.choose(p, 'REL 200', '') === false, 'a semester added later was erased');
+  });
+
+  const EIGHT = ['STDEV 101', 'ENGL 101', 'MATH 110', 'REL 200', 'REL 225', 'BUSM 186', 'ACCT 200', 'ECON 200'];
+  const STUDENTS = [
+    { who: 'transferring', major: 'Accounting', where: 'Transfer to BYU Provo', when: 'Fall 2027', done: EIGHT.slice(0, 5), now: EIGHT.slice(5), taps: 14,
+      saved: { major: 'Accounting', concentration: '', path: 'transfer', transferSchool: 'BYU Provo', transferTerm: 'F-2027', noClassesAsOf: '' } },
+    { who: 'staying', major: 'Finance', where: 'Stay at BYU–Hawaii', when: 'April 2030', done: EIGHT, now: [], taps: 14,
+      saved: { major: 'Business Management', concentration: 'Finance', path: 'stay', transferSchool: '', transferTerm: '', noClassesAsOf: '' } },
+    { who: 'undecided', major: 'Business Management, still choosing', where: 'Not sure yet', when: 'Not sure yet', done: ['STDEV 101'], now: [], taps: 7, second: 'Choose your concentration',
+      saved: { major: 'Business Management', concentration: '', path: 'unsure', transferTerm: '', noClassesAsOf: '' } },
+    { who: 'no classes', major: 'Marketing', where: 'Stay at BYU–Hawaii', when: 'December 2030', done: [], now: [], taps: 6,
+      saved: { major: 'Business Management', concentration: 'Marketing', path: 'stay', noClassesAsOf: 'Fall 2026' } },
+    { who: 'transferring, not sure when', major: 'Finance', where: 'Transfer to BYU Provo', when: 'Not sure yet', done: [], now: ['ENGL 101'], taps: 7, second: 'Choose your first semester at BYU',
+      saved: { path: 'transfer', transferSchool: 'BYU Provo', transferTerm: '', noClassesAsOf: 'Fall 2026' } }
+  ];
+  for (const s of STUDENTS) {
+    await test(`${s.who}: ${s.taps} taps from the home page to a useful first step, nothing typed`, () => visit(null, async (page) => {
+      await checkPage(page, base + MY_PATH);
+      await page.tap(page.getByRole('link', { name: 'Find my next step' }));
+      await atQuestion(page, 1);
+      await page.pick(s.major);
+      await atQuestion(page, 2);
+      await page.pick(s.where);
+      await atQuestion(page, 3);
+      await page.pick(s.when);
+      await atQuestion(page, 4);
+      for (const c of s.done) await page.check1(c);
+      await page.tap(page.locator('#tray-go'));
+      await atQuestion(page, 5);
+      for (const c of s.done) expect(await page.locator('.pick-row').filter({ hasText: c }).count() === 0, `${c} is finished, so it shouldn't be offered again`);
+      for (const c of s.now) await page.check1(c);
+      await page.tap(page.locator('#tray-go'));
+      await page.locator('#deck .step').first().waitFor();
+      expect(page.taps === s.taps, `it took ${page.taps} taps`);
+      const p = await page.plan();
+      for (const [key, value] of Object.entries(s.saved)) expect(p[key] === value, `${key} was saved as "${p[key]}"`);
+      const list = (grade) => p.classesTaken.filter((c) => c.grade === grade).map((c) => c.code).join();
+      expect(list('') === s.done.join() && list('In progress') === s.now.join(), `saved: ${JSON.stringify(p.classesTaken)}`);
+      expect(await page.marker() === null, 'a finished first visit should leave no marker');
+      const steps = await page.locator('#deck .step h3').allTextContents();
+      expect(/^Check Winter classes/.test(steps[0]), `first step: ${steps}`);
+      expect(s.second ? steps.slice(1, 3).some((t) => t.includes(s.second)) : !steps.some((t) => /concentration|semester at BYU|Add the classes|graduation|career goal|major/i.test(t)), `steps: ${steps}`);
+    }));
+  }
+  await test('"Something else" says which majors there are, and saves nothing', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    await page.pick('Something else');
+    const said = await page.textContent('.note:not([hidden])');
+    expect(/Accounting and Business Management/.test(said), said);
+    expect(await page.plan() === null && await page.marker() === null, 'something was saved');
+    await Promise.all([page.waitForURL('**/index.html'), page.getByRole('link', { name: 'Go back' }).click()]);
+    expect(await page.locator('#welcome').isVisible(), 'the welcome should still be there');
+  }));
+
+  await test('anyone with a saved plan goes to My Path, and nothing in the plan changes', async () => {
+    const one = { version: 2, classesTaken: [{ id: 'a', code: 'ART 105', name: 'Art', credits: 3, grade: 'A', semester: 'Fall 2025' }] };
+    for (const plan of [{ version: 2, major: 'Accounting' }, one, OLD_PROFILE, ALEX_STAYS]) {
+      await visit(plan, async (page) => {
+        await page.goto(START + '#q4');
+        await page.waitForURL('**/index.html');
+        await page.locator('#app').waitFor();
+        expect(JSON.stringify(await page.plan()) === JSON.stringify(plan), 'the plan changed');
+        expect(await page.marker() === null && !await page.locator('#halfway').isVisible(), 'an old plan looks unfinished');
+      });
+    }
+  });
+  await test('a name or a friend\'s plan alone isn\'t a plan, and both are kept', () => {
+    const friends = [{ id: 'f1', name: 'Kai', major: 'Accounting', concentration: '', sharedOn: '2026-12-01', semesters: [] }];
+    return visit({ version: 2, name: 'Alex', friends }, async (page) => {
+      await checkPage(page, base + MY_PATH);
+      await Promise.all([page.waitForURL('**/start.html*'), page.getByRole('link', { name: 'Choose my major' }).click()]);
+      await atQuestion(page, 1);
+      await page.pick('Finance');
+      await atQuestion(page, 2);
+      const p = await page.plan();
+      expect(p.name === 'Alex' && JSON.stringify(p.friends) === JSON.stringify(friends) && p.concentration === 'Finance', 'the name or friend was lost');
+    });
+  });
+  await test('a saved plan that can\'t be read is never written over', () => visit(null, async (page) => {
+    await page.goto(base + 'profile.html');
+    await page.evaluate(() => localStorage.setItem('advisorProfile', '{"major":"Acc'));
+    await page.goto(START);
+    await page.waitForURL('**/index.html');
+    await page.getByText('We couldn\'t read your saved plan').waitFor();
+    expect(await page.evaluate(() => localStorage.getItem('advisorProfile')) === '{"major":"Acc', 'it was changed');
+  }));
+
+  await test('left halfway: My Path offers to keep going or skip, and the marker never reaches the plan or backup', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    await page.pick('Finance');
+    await atQuestion(page, 2);
+    await checkPage(page, base + MY_PATH);
+    expect(await page.locator('#halfway').isVisible() && !await page.locator('#app').isVisible(), 'the halfway card is missing');
+    expect(/Question 2 of 5/.test(await page.textContent('#halfway')), await page.textContent('#halfway'));
+    await page.getByRole('link', { name: 'Keep going' }).click();
+    await atQuestion(page, 2);
+    await page.pick('Stay at BYU–Hawaii');
+    await atQuestion(page, 3);
+    await page.pick('Not sure yet');
+    await atQuestion(page, 4);
+    await page.check1('REL 200');
+    // A class ticked just before leaving is kept too
+    await checkPage(page, START);
+    expect(/Question 4 of 5/.test(await page.ask()) && await page.locator('.pick-row').filter({ hasText: 'REL 200' }).locator('input').isChecked(), 'it did not pick up at question 4');
+    const raw = JSON.stringify(await page.plan());
+    expect(!/FirstVisit|answered/.test(raw), 'the marker is in the plan');
+    expect(await page.evaluate(() => Object.keys(AdvisorProfile.blank()).sort().join()) === Object.keys(JSON.parse(raw)).sort().join(), 'the plan has an unknown part');
+    await checkPage(page, base + MY_PATH);
+    await page.getByRole('button', { name: 'Skip to My Path' }).click();
+    await page.locator('#deck .step').first().waitFor();
+    expect(await page.marker() === null && (await page.plan()).classesTaken.length === 1, 'skipping should clear the marker and keep the answers');
+    await page.goto(START);
+    await page.waitForURL('**/index.html');
+  }));
+  await test('a restored plan, "See my path" and the sample student all end or hide a halfway visit', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    await page.pick('Accounting');
+    await atQuestion(page, 2);
+    await checkPage(page, base + 'profile.html');
+    const file = { kind: 'ai-advisor-plan', savedOn: '2026-12-01', profile: ALEX_STAYS };
+    await Promise.all([page.waitForEvent('load'), page.setInputFiles('#backup-file', { name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) })]);
+    expect(await page.marker() === null, 'the restored plan looks unfinished');
+    const half = () => page.evaluate(() => localStorage.setItem('advisorFirstVisit', '["major"]'));
+    await half();
+    await page.evaluate(() => localStorage.setItem('advisorSampleActive', '1'));
+    await checkPage(page, base + MY_PATH);
+    expect(await page.locator('#app').isVisible(), 'the sample student got the halfway card');
+    await page.evaluate(() => localStorage.removeItem('advisorSampleActive'));
+    await checkPage(page, base + 'profile.html');
+    await page.locator('#see-path').click();
+    await page.locator('#deck .step').first().waitFor();
+    expect(await page.marker() === null, '"See my path" should end it');
+  }));
+  await test('"See my path" on the Goals Profile waits for a major, and says so', () => visit(null, async (page) => {
+    await checkPage(page, base + 'profile.html');
+    expect(await page.locator('.see-path a:visible').count() === 0 && await page.getByText('Choose your major to see your path.').count() === 2, 'it should say what is missing');
+    await page.selectOption('#major', 'Accounting');
+    expect(await page.locator('.see-path a:visible').count() === 2 && await page.locator('.see-path p:visible').count() === 0, 'both buttons should show');
+  }));
+
+  await test('phone Back goes to the question before, and changing answers never loses a class or a grade', () => visit(null, async (page) => {
+    await checkPage(page, base + MY_PATH);
+    await page.getByRole('link', { name: 'Find my next step' }).click();
+    await atQuestion(page, 1);
+    await page.pick('Accounting');
+    await atQuestion(page, 2);
+    await page.pick('Transfer to BYU Provo');
+    await atQuestion(page, 3);
+    await page.pick('Fall 2027');
+    await atQuestion(page, 4);
+    for (const c of ['ACCT 200', 'REL 200', 'CS 250'].slice(0, 2)) await page.check1(c);
+    for (const n of [3, 2, 1]) { await page.goBack(); await atQuestion(page, n); }
+    expect(await page.getByRole('button', { name: 'Accounting', exact: true }).getAttribute('aria-pressed') === 'true', 'the answer is not shown as chosen');
+    await page.goForward();
+    await atQuestion(page, 2);
+    // Staying asks the date again; the classes stay
+    await page.pick('Stay at BYU–Hawaii');
+    await atQuestion(page, 3);
+    expect((await page.plan()).transferTerm === '', 'the BYU start should be cleared');
+    await page.pick('June 2030');
+    await atQuestion(page, 4);
+    // A grade and a class added on the Goals Profile in between
+    await page.evaluate(() => { const p = AdvisorProfile.load(); p.classesTaken.find((c) => c.code === 'ACCT 200').grade = 'B+'; p.classesTaken.push({ id: 'mine', code: 'ART 105', name: 'Art', credits: 3, grade: 'A', semester: 'Fall 2025' }); AdvisorProfile.save(p); });
+    await page.locator('.hd').first().click();
+    await atQuestion(page, 1);
+    await page.pick('Marketing');
+    await atQuestion(page, 4);
+    const row = (code) => page.locator('.pick-row').filter({ hasText: code });
+    expect(await row('ACCT 200').locator('input').isDisabled() && await row('ART 105').locator('input').isDisabled(), 'a graded class can be unticked');
+    expect(await row('REL 200').locator('input').isEnabled(), 'an ungraded class from here should stay changeable');
+    await row('REL 200').click();
+    await page.locator('#tray-go').click();
+    await atQuestion(page, 5);
+    await page.locator('#tray-go').click();
+    await page.locator('#deck .step').first().waitFor();
+    let p = await page.plan();
+    expect(p.concentration === 'Marketing' && p.classesTaken.map((c) => c.code + c.grade).join() === 'ACCT 200B+,ART 105A' && p.graduation.month === '6', JSON.stringify(p.classesTaken));
+    // Back from My Path, in the same tab, can still fix an answer
+    await page.goBack();
+    await atQuestion(page, 5);
+    await page.check1('REL 200');
+    await page.locator('#tray-go').click();
+    await page.locator('#deck .step').first().waitFor();
+    p = await page.plan();
+    expect(p.classesTaken.length === 3 && p.classesTaken[2].grade === 'In progress' && await page.marker() === null, 'the change after Back was not saved');
+  }));
+
+  // The real clock here: Playwright's fake one hides how a page was opened.
+  await test('after finishing, Back reopens the last question, and a new visit goes to My Path', async () => {
+    const page = await newPage(browser, base, small, null, { motion: false });
+    page.setDefaultTimeout(8000);
+    try {
+      await checkPage(page, START);
+      const total = await page.evaluate(() => FirstVisit.questions().length);
+      for (const label of ['Finance', 'Not sure yet', 'Not sure yet']) await page.getByRole('button', { name: label, exact: true }).click();
+      for (let n = 4; n <= total; n++) { await atQuestion(page, n); await page.locator('#tray-go').click(); }
+      await page.locator('#deck .step').first().waitFor();
+      await page.goBack();
+      await atQuestion(page, total);
+      await page.goto(base + MY_PATH);
+      await page.goto(START);
+      await page.waitForURL('**/index.html');
+      await page.locator('#deck .step').first().waitFor();
+      expect(page.errors.length === 0, page.errors.join());
+    } finally { await page.context().close(); }
+  });
+
+  await test('July and August: four questions from the start, and no "classes now"', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    expect(await page.ask() === 'Question 1 of 4', await page.ask());
+    for (const [n, label] of [[2, 'Finance'], [3, 'Not sure yet'], [4, 'Not sure yet']]) { await page.pick(label); await atQuestion(page, n); }
+    expect(await page.textContent('#tray-go') === 'Show my path', 'question 4 should be the last');
+    await page.locator('#tray-go').click();
+    await page.locator('#deck .step').first().waitFor();
+  }, { day: '2027-07-20T10:00:00' }));
+  await test('graduation dates start with the next one that hasn\'t passed', async () => {
+    for (const [day, first] of [['2026-12-15', 'December 2026'], ['2027-01-12', 'April 2027'], ['2027-05-04', 'June 2027']]) {
+      await visit(null, async (page) => {
+        await checkPage(page, START);
+        await page.pick('Accounting');
+        await atQuestion(page, 2);
+        await page.pick('Stay at BYU–Hawaii');
+        await atQuestion(page, 3);
+        expect(await page.locator('.years .opt').first().getAttribute('aria-label') === first, `${day}: starts with ${await page.locator('.years .opt').first().getAttribute('aria-label')}`);
+      }, { day: `${day}T10:00:00` });
+    }
+  });
+
+  await test('on a phone, every answer and the Next button are in view, while the class list scrolls', async () => {
+    for (const where of ['Stay at BYU–Hawaii', 'Transfer to BYU Provo']) {
+      await visit(null, async (page) => {
+        await checkPage(page, START);
+        await useStandInFont(page);
+        const last = () => page.evaluate(() => Math.round([...document.querySelectorAll('.opt')].pop().getBoundingClientRect().bottom));
+        for (const [n, label] of [[2, 'Business Management, still choosing'], [3, where], [4, 'Not sure yet']]) {
+          expect(await last() <= 660, `question ${n - 1}: the last answer ends at ${await last()}`);
+          await page.pick(label);
+          await atQuestion(page, n);
+        }
+        for (const y of [0, 300, 9999]) {
+          await page.evaluate((to) => scrollTo(0, to), y);
+          const go = await page.locator('#tray-go').boundingBox();
+          expect(go.y > 500 && go.y + go.height <= 660, `scrolled to ${y}: Next is at ${go.y}`);
+        }
+        const hint = await page.evaluate(() => [...document.querySelectorAll('.ask-body > .hint')].pop().getBoundingClientRect().bottom - document.getElementById('tray').getBoundingClientRect().top);
+        expect(hint <= 0, `the end of the list is ${hint}px under the Next button`);
+      });
+    }
+  });
+  await test('no question scrolls sideways from 320 to 1440 wide', async () => {
+    for (const width of [320, 375, 430, 768, 960, 1440]) {
+      await visit(null, async (page) => {
+        await checkPage(page, START);
+        for (const [n, label] of [[2, 'Business Management, still choosing'], [3, 'Stay at BYU–Hawaii'], [4, 'Not sure yet'], [5, null]]) {
+          if (label) await page.pick(label); else await page.locator('#tray-go').click();
+          await atQuestion(page, n);
+          const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          expect(wide <= 0, `${width} wide, question ${n}: ${wide}px too wide`);
+        }
+      }, { size: { width, height: 700 } });
+    }
+  });
+  await test('works by keyboard alone, and the new question is read out', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    const tabTo = async (name) => {
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press('Tab');
+        if (await page.evaluate((x) => { const e = document.activeElement; return (e.closest('.pick-row') || e).textContent.trim().startsWith(x); }, name)) return;
+      }
+      throw new Error(`Tab never reached "${name}"`);
+    };
+    for (const [n, label] of [[2, 'Accounting'], [3, 'Not sure yet'], [4, 'Not sure yet']]) {
+      await tabTo(label);
+      await page.keyboard.press('Enter');
+      await atQuestion(page, n);
+      expect(await page.evaluate(() => document.activeElement.id) === 'question', 'focus should move to the new question');
+    }
+    await tabTo('ENGL 101');
+    await page.keyboard.press('Space');
+    expect(await page.textContent('#tray-credits') === '3 credits', await page.textContent('#tray-credits'));
+    await tabTo('Next');
+    await page.keyboard.press('Enter');
+    await atQuestion(page, 5);
+    await tabTo('Show my path');
+    await page.keyboard.press('Enter');
+    await page.locator('#deck .step').first().waitFor();
+    expect((await page.plan()).classesTaken.map((c) => c.code).join() === 'ENGL 101', 'the class was not saved');
+  }));
+  await test('a quick double tap answers one question, not two', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    const box = await page.getByRole('button', { name: 'Finance', exact: true }).boundingBox();
+    await page.mouse.dblclick(box.x + 80, box.y + 20, { delay: 20 });
+    await page.waitForTimeout(500);
+    expect(/Question 2 /.test(await page.ask()) && !(await page.plan()).path, 'the second tap answered the next question');
+  }, { motion: true }));
+  await test('if the browser blocks saving, it says so and stays on the question', () => visit(null, async (page) => {
+    await checkPage(page, START);
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+    await page.pick('Finance');
+    expect(await page.getByText('Couldn\'t save that.').isVisible() && /Question 1 /.test(await page.ask()), 'it did not say the answer wasn\'t saved');
+  }));
+
+  await test('"No finished classes" is safe in older plans, backups and share links', () => visit({ ...ALEX_STAYS, classesTaken: [], noClassesAsOf: 'Fall 2026' }, async (page) => {
+    await checkPage(page, base + MY_PATH);
+    expect(!/Add the classes/.test(await page.textContent('#app')), 'it was asked again');
+    const r = await page.evaluate((old) => ({ old: AdvisorProfile.upgrade(old).noClassesAsOf }), OLD_PROFILE);
+    expect(r.old === '', 'an older plan should get a blank answer');
+    await page.addScriptTag({ url: 'js/engines/backup-engine.js' });
+    expect(await page.evaluate(() => PlanBackup.read(PlanBackup.write(AdvisorProfile.load())).profile.noClassesAsOf) === 'Fall 2026', 'the backup lost it');
+    expect(await page.evaluate(() => PlanBackup.read(JSON.stringify({ kind: 'ai-advisor-plan', profile: { major: 'Accounting', noClassesAsOf: 5 } })).profile.noClassesAsOf) === '', 'a damaged answer was kept');
+    await checkPage(page, base + 'friends.html');
+    const link = await page.evaluate(() => atob(shareLink().split('plan=')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    expect(!/noClasses|Fall 2026/.test(link), 'it is in the share link');
+  }));
+}
+
 async function testMyPath(browser, base) {
   // Open My Path on a pretend day, run the test, and make sure nothing went wrong on the way.
   async function on(day, profile, run, { size = 'phone', motion = false, noByuTotal = false, saved } = {}) {
@@ -169,17 +553,6 @@ async function testMyPath(browser, base) {
       for (const student of students) await on('2027-04-06', student, async () => {}, { size: { width, height: 800 } });
     }
   });
-  // For tests that measure what fits on a phone.
-  async function useStandInFont(page) {
-    // Tests run without the real font (see newPage), and each computer's stand-in has its own
-    // widths. Arial and Liberation Sans (GitHub) are the same width; 93% is close to Nunito.
-    await page.addStyleTag({ content: `
-      @font-face { font-family: Nunito; font-weight: 400 600; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; }
-      @font-face { font-family: Nunito; font-weight: 700 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 93%; }` });
-    const loaded = await page.evaluate(async () => (await Promise.all([document.fonts.load('600 16px Nunito'), document.fonts.load('900 16px Nunito')])).every((f) => f.length));
-    expect(loaded, 'the stand-in font (Arial or Liberation Sans) is not on this computer');
-  }
-
   await test('on a phone, a normal week fits above the menu', async () => {
     for (const [day, who] of [['2027-04-06', ALEX_MOVES], ['2027-04-06', ALEX_STAYS], ['2027-05-04', ALEX_STAYS]]) {
       await on(day, who, async (page) => {
@@ -907,19 +1280,6 @@ async function main() {
       } finally { await page.context().close(); }
     });
 
-    await test('a new student who starts on My Path is led back to it', async () => {
-      const page = await newPage(browser, base, 'phone', null);
-      try {
-        await checkPage(page, base + MY_PATH);
-        await Promise.all([page.waitForURL('**/profile.html*'), page.click('#welcome .b.p')]);
-        await page.selectOption('#major', 'Accounting');
-        expect(await page.getAttribute('#goals-saved-link', 'href') === MY_PATH, 'the saved message does not lead back');
-        expect(await page.getAttribute('#next-page', 'href') === MY_PATH, 'the link at the end does not lead back');
-        await Promise.all([page.waitForURL('**/' + MY_PATH), page.click('#goals-saved-link')]);
-        await page.locator('#deck .step').first().waitFor();
-      } finally { await page.context().close(); }
-    });
-
     await test('Transfer Check: choices a student doesn\'t need carry no warning, and staying students can skip it', async () => {
       // The example class comes from BYU's real records, so it stays right when they change.
       const eq = JSON.parse(fs.readFileSync(path.join(ROOT, DataFiles.byuTransfer), 'utf8')).classes;
@@ -1285,6 +1645,9 @@ async function main() {
         for (const key of Object.keys(old)) expect(JSON.stringify(now[key]) === JSON.stringify(old[key]), `${key} changed: ${JSON.stringify(now[key])}`);
       } finally { await page.context().close(); }
     });
+
+    console.log('\nThe first visit (start.html)');
+    await testFirstVisit(browser, base);
 
     console.log('\nMy Path, the one-screen home (index.html)');
     await testMyPath(browser, base);

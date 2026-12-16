@@ -521,7 +521,7 @@ function drawDates() {
    7. The graduation estimate
    --------------------------------------------------------- */
 
-const MISSING = { major: ['your major', 'profile.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'profile.html'],
+const MISSING = { major: ['your major', 'start.html'], classes: ['your classes', 'import.html'], graduation: ['your graduation date', 'profile.html'],
   transfer: ['your first semester at BYU', 'profile.html'], semesters: ['the semesters you\'ll attend', 'planner.html'] };
 const LIVING = { onCampus: 'on-campus', offCampus: 'off-campus', family: 'living-with-family' };
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -712,13 +712,7 @@ function draw() {
 }
 
 // The saved plan is there but can't be read. Nothing is saved over it.
-function damaged() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(AdvisorProfile.STORAGE_KEY));
-    return saved !== null && (typeof saved !== 'object' || Array.isArray(saved));
-  } catch (e) { return e instanceof SyntaxError; }
-}
-function showOnly(id) { ['welcome', 'problem', 'app'].forEach((x) => { $(x).hidden = x !== id; }); }
+function showOnly(id) { ['welcome', 'halfway', 'problem', 'app'].forEach((x) => { $(x).hidden = x !== id; }); }
 function problem(title, text, label, href) {
   $('problem-title').textContent = title;
   $('problem-text').textContent = text;
@@ -743,12 +737,19 @@ function openAtTop() {
 }
 
 function start() {
-  if (damaged()) { cantRead(); return; }
+  if (AdvisorProfile.damaged()) { cantRead(); return; }
   $('ask-open').hidden = false;
   try {
     closeSheet();
     build();
     if (!AdvisorProfile.isStarted(profile)) { showOnly('welcome'); return; }
+    const answered = FirstVisit.unfinished();
+    if (answered) {
+      const questions = FirstVisit.questions();
+      $('halfway-next').textContent = `Question ${questions.findIndex((q) => !answered.includes(q)) + 1 || questions.length} of ${questions.length} is next. `;
+      showOnly('halfway');
+      return;
+    }
     if (!$('deck')) frame();
     const { toDo } = steps();
     if (!toDo.some((i) => i.key === openKey)) openKey = toDo[0] ? toDo[0].key : null;
@@ -761,6 +762,7 @@ function start() {
   }
 }
 
+$('halfway-skip').addEventListener('click', () => { FirstVisit.end(); start(); $('headline').focus({ preventScroll: true }); });
 $('ask-open').addEventListener('click', openAsk);   // nav.js opens and closes the other pop-ups
 $('sheet').addEventListener('close', putBack);
 $('ask-form').addEventListener('submit', copyQuestion);

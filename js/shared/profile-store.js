@@ -26,6 +26,7 @@ const AdvisorProfile = (() => {
       careerGoal: '',
       graduation: { month: '', year: '' },  // month is '1'–'12'
       classesTaken: [],               // list of { id, code, name, credits, grade, semester }
+      noClassesAsOf: '',              // "no finished classes yet", and when they said so, e.g. 'Fall 2026'
       plannerSettings: {              // used by the semester planner
         creditsPerSemester: 15,
         terms: { F: true, W: true, S: true },   // which semesters the student plans to attend
@@ -161,7 +162,18 @@ const AdvisorProfile = (() => {
     return options;
   }
 
-  return { STORAGE_KEY, blank, upgrade, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isTransferring, setPath, isStarted, dayKey, setDone, currentSemester };
+  // Finished classes are asked for again each semester, until there are some.
+  const needsClasses = (profile) => !profile.classesTaken.length && profile.noClassesAsOf !== currentSemester().label;
+
+  // Saved, but unreadable? Then nothing should write over it.
+  function damaged() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved !== null && (typeof saved !== 'object' || Array.isArray(saved));
+    } catch (e) { return e instanceof SyntaxError; }
+  }
+
+  return { STORAGE_KEY, needsClasses, damaged, blank, upgrade, load, save, creditsCompleted, defaultProgram, byuProgram, byuTermOptions, isStaying, isTransferring, setPath, isStarted, dayKey, setDone, currentSemester };
 })();
 
 window.AdvisorProfile = AdvisorProfile;

@@ -54,12 +54,34 @@ const keys = (list) => list.map((i) => i.key).join(', ');
   check(keys(week.items) === 'setup-major', `new student should only be asked for a major, got: ${keys(week.items)}`);
 }
 
-// 2. Missing goals come first, and the list stays short.
+// 2. A real step comes first, then the answers the class plan depends on, and the list stays short.
 {
   const { path: p } = open('2027-02-10', { version: 2, major: 'Business Management' });
   const week = p.thisWeek();
-  check(keys(week.items) === 'setup-concentration, setup-classes, setup-path', `setup should come first, got: ${keys(week.items)}`);
+  check(/^todo-[\w-]+, setup-concentration, setup-classes$/.test(keys(week.items)), `a real step, then setup, got: ${keys(week.items)}`);
+  check(keys(week.more).endsWith('setup-graduation, setup-goal'), `the date and goal should come after everything else, got: ${keys(week.more)}`);
   check(week.more.some((i) => i.key === 'setup-graduation'), 'the rest of the setup should be waiting in "more"');
+}
+
+// 2b. A missing concentration or first semester at BYU keeps its spot, after one real step, until it's answered.
+for (const [missing, who] of [['setup-concentration', { ...DONE_SETUP, major: 'Business Management', path: 'stay' }], ['setup-transfer', { ...DONE_SETUP, path: 'transfer' }]]) {
+  for (const day of ['2026-12-15', '2027-01-12', '2027-04-06', '2027-07-20', '2027-10-05']) {
+    const now = open(day, who);
+    for (let done = 0; done < 3; done++) {
+      const open3 = now.path.thisWeek().items.filter((i) => !i.done);
+      check(open3.some((i) => i.key === missing), `${day}, ${done} done: ${missing} lost its spot: ${keys(open3)}`);
+      check(done === 2 || !/^setup-/.test(open3[0].key), `${day}, ${done} done: setup came first: ${keys(open3)}`);
+      now.setDone(open3.find((i) => !/^setup-/.test(i.key))?.key || 'none');
+    }
+  }
+}
+// 2c. "No finished classes" isn't asked again until the next semester.
+{
+  const none = { ...DONE_SETUP, path: 'stay', classesTaken: [], noClassesAsOf: 'Fall 2026' };
+  const all = (day) => { const week = open(day, none).path.thisWeek(); return keys([...week.items, ...week.more]); };
+  check(!all('2026-12-15').includes('setup-classes'), 'asked for classes right after "no finished classes"');
+  check(all('2027-01-12').includes('setup-classes'), 'a new semester should ask for finished classes again');
+  check(open('2026-12-15', none).path.graduationEstimate().when || !open('2026-12-15', none).path.graduationEstimate().missing?.includes('classes'), 'the estimate still waits for classes');
 }
 
 // 3. Students who are staying are never sent toward BYU Provo.
@@ -150,8 +172,8 @@ for (const who of [MOVER, STAYER, { ...MOVER, major: 'Business Management', conc
   check(unclear.path === '' && unclear.transferSchool === 'BYU Provo', 'a plan that only had the filled-in school should be asked, with nothing lost');
   check(pathOf({ ...STAYER, path: 'unsure' }).path === 'unsure', '"not sure yet" was not kept');
   const asks = (p) => keys(open('2027-02-10', p).path.thisWeek().items);
-  check(asks({ ...DONE_SETUP, transferSchool: 'BYU Provo' }).startsWith('setup-path'), 'an unanswered plan should be asked where they will graduate');
-  check(asks({ ...DONE_SETUP, path: 'transfer' }).startsWith('setup-transfer'), 'a transferring student should be asked for a first semester');
+  check(asks({ ...DONE_SETUP, transferSchool: 'BYU Provo' }).includes(', setup-path'), 'an unanswered plan should be asked where they will graduate');
+  check(asks({ ...DONE_SETUP, path: 'transfer' }).includes(', setup-transfer'), 'a transferring student should be asked for a first semester');
   check(!/setup-/.test(asks({ ...DONE_SETUP, path: 'unsure' })), 'a student who is not sure should not be asked again');
 }
 

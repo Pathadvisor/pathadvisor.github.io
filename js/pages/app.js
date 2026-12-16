@@ -52,6 +52,7 @@ function fillProfileForm() {
   $('gradMonth').value = profile.graduation.month;
   $('gradYear').value = profile.graduation.year;
   renderGoalIdeas();
+  showSeePath();
 }
 
 
@@ -86,9 +87,19 @@ profileForm.addEventListener('input', () => {
   profile.careerGoal = $('careerGoal').value.trim();
   profile.graduation = { month: $('gradMonth').value, year: $('gradYear').value };
   renderGoalIdeas();
+  showSeePath();
   persist();
   if (!goalsWereReady && goalsReady()) $('goals-saved').hidden = false;
 });
+
+// "See my path", at the end of each part of the form. It also ends an unfinished first visit.
+function showSeePath() {
+  document.querySelectorAll('.see-path').forEach((box) => {
+    box.querySelector('a').hidden = !profile.major;
+    box.querySelector('p').hidden = Boolean(profile.major);
+  });
+}
+document.querySelectorAll('.see-path a').forEach((a) => a.addEventListener('click', () => FirstVisit.end()));
 
 // The Concentration dropdown only appears for Business Management.
 function showConcentration() {
@@ -357,6 +368,7 @@ async function restoreBackup(file) {
     backupStatus('Could not restore your plan. Your browser may be blocking storage.');
     return;
   }
+  FirstVisit.end();   // the restored plan replaces the answers from an unfinished first visit
   try { sessionStorage.setItem(RESTORED, '1'); } catch { /* only the message is skipped */ }
   location.reload();
 }

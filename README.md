@@ -11,6 +11,7 @@ BYU Provo.
 
 | Page | What it does |
 | --- | --- |
+| First visit | Up to five questions, answered by tapping, that end on My Path. |
 | My Path | The home page: what to do this week, the one thing to watch, the next dates and a graduation estimate. |
 | Goals Profile | Major, transfer plans, career goal, graduation date and classes taken. |
 | Semester Planner | A class plan for each remaining semester, prerequisites in order, with the cost of each semester. |
@@ -37,7 +38,7 @@ BYU Provo.
 
 | Where | What's there |
 | --- | --- |
-| main folder | The 13 pages (`index.html` = My Path, the home page; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
+| main folder | The 14 pages (`index.html` = My Path, the home page; `start.html` = the first-visit questions; `profile.html` = Goals Profile; `planner.html`, …), `my-path.html` (only forwards old links to My Path), README.md, CLAUDE.md, PRODUCT.md, DESIGN.md. Pages stay here so web addresses and share links never change. |
 | `js/pages/` | One script per page, same name as the page (`index.html` uses `my-path.js`, `profile.html` uses `app.js`) |
 | `js/engines/` | The rule logic: planner, transfer, career, radar, path, advisor, cost, import, backup |
 | `js/shared/` | Shared by the pages: profile storage, menu, motion, the link back to My Path, friend testing, and `data-paths.js` (data file paths and catalog year, set in one place) |
