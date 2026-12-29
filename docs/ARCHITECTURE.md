@@ -26,7 +26,7 @@ The pages stay in the main folder, so their web addresses never change
 | `data/` | Official facts as JSON (see `data/README.md`) |
 | `vendor/` | PDF.js, pinned |
 | `tests/` | The automated tests and import samples |
-| `docs/` | This file, DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `docs/` | This file, DATA-CHECK.md, TESTING-GUIDE.md |
 | `.github/workflows/` | Runs the tests on GitHub for every pull request |
 
 PRODUCT.md and DESIGN.md stay in the main folder because the Impeccable
@@ -73,8 +73,8 @@ date it was retrieved. See `data/README.md`.
 
 - **Import my classes** (`import.html`) reads a pasted degree audit,
   transcript or Canvas course list, or a PDF, all in the browser. There is
-  no Canvas connection: that needs a developer key from BYU–Hawaii (see
-  `docs/archive/CANVAS-IT-EMAIL-DRAFT.md`). The pasted text is never saved; only the
+  no Canvas connection: that needs a developer key from
+  BYU–Hawaii. The pasted text is never saved; only the
   classes the student checks are added, in the same shape as typed ones.
   The reader guesses at layouts, so when a real audit is read wrong, add a
   fake-data copy of that layout to `tests/import-samples/` and to

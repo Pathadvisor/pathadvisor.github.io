@@ -47,7 +47,7 @@ BYU Provo.
 | `data/` | Official facts: `byuh/<year>/`, `byu/<year>/`, `shared/` |
 | `vendor/` | PDF.js, pinned |
 | `tests/` | `node tests/run-tests.js` runs every check |
-| `docs/` | ARCHITECTURE.md (code and yearly upkeep), DATA-CHECK.md, TESTING-GUIDE.md; finished prompts in `docs/archive/` |
+| `docs/` | ARCHITECTURE.md (code and yearly upkeep), DATA-CHECK.md, TESTING-GUIDE.md |
 | `.github/workflows/` | Runs the tests on GitHub for every pull request |
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
